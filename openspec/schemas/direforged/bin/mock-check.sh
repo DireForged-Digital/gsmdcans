@@ -9,10 +9,11 @@
 # Exit 1 listing every problem. Usage: mock-check.sh <change>
 set -euo pipefail
 change=${1:?usage: mock-check.sh <change>}
+here=$(cd "$(dirname "$0")" && pwd)
 cd "$(git rev-parse --show-toplevel)"
 d=openspec/changes/$change; m=$d/mocks.md
 [ -f "$m" ] || { echo "mock-check: no $m" >&2; exit 1; }
-head -1 "$m" | grep -q '^Skipped — ' && exit 0
+"$here/skipped.sh" "$m" && exit 0
 problems=$(awk -v d="$d" '
   function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
   function norm(s) { s = tolower(s); gsub(/[^a-z0-9]+/, " ", s); return " " trim(s) " " }

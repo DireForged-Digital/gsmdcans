@@ -1,4 +1,4 @@
-<!-- Not needed? Replace this whole file with one line: Skipped — <reason> -->
+<!-- Not needed? Replace this whole file with: `# Design`, a blank line, `Skipped — <reason>` -->
 # Design
 
 ## Context

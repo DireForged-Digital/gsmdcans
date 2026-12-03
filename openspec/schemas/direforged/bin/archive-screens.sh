@@ -6,12 +6,13 @@
 # Usage: archive-screens.sh <change>
 set -euo pipefail
 change=${1:?usage: archive-screens.sh <change>}
+here=$(cd "$(dirname "$0")" && pwd)
 cd "$(git rev-parse --show-toplevel)"
 src=$(ls -d openspec/changes/archive/*-"$change" 2>/dev/null | tail -1 || true)
 [ -n "$src" ] || src=openspec/changes/$change
 m=$src/mocks.md
 [ -f "$m" ] || { echo "archive-screens: no mocks.md in $src" >&2; exit 1; }
-head -1 "$m" | grep -q '^Skipped — ' && exit 0
+"$here/skipped.sh" "$m" && exit 0
 lib=openspec/design/screens; mkdir -p "$lib"
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
 canvas=$(sed -n 's/^Canvas: *//p' "$m" | head -1)

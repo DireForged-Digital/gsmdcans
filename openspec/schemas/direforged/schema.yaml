@@ -71,8 +71,8 @@ artifacts:
     description: Wireframes, then mockups, of every screen the change touches, approved by the human
     template: mocks.md
     instruction: |
-      Proposal Screens is `none` → mocks.md is exactly one line:
-      `Skipped — no screens`. Patch tier still mocks its screens.
+      Proposal Screens is `none` → mocks.md is `# Mocks`, a blank line,
+      then `Skipped — no screens`. Patch tier still mocks its screens.
 
       Otherwise load the `direforged:mock` skill now and follow it. It owns
       the canvas, the baseline from the screen library, the two approvals
@@ -90,13 +90,13 @@ artifacts:
 
   - id: design
     generates: design.md
-    description: HOW, only when needed; otherwise a one-line skip
+    description: HOW, only when needed; otherwise a skip
     template: design.md
     instruction: |
       Write a design only when the change is cross-cutting, adds a
       dependency, changes a data model or public interface, or the HOW is
-      not obvious from the specs. Otherwise design.md is exactly one line:
-      `Skipped — <reason>`.
+      not obvious from the specs. Otherwise design.md is `# Design`, a
+      blank line, then `Skipped — <reason>`.
 
       When written:
       - Context, Goals / Non-Goals.
@@ -118,7 +118,8 @@ artifacts:
     description: Fresh-context adversarial review that gates test-plan and apply
     template: review.md
     instruction: |
-      Patch tier: review.md is exactly one line: `Skipped — patch tier`.
+      Patch tier: review.md is `# Review`, a blank line, then
+      `Skipped — patch tier`.
 
       Full tier: never review in the authoring context. Spawn a
       fresh-context, read-only subagent (Agent tool). It returns Findings

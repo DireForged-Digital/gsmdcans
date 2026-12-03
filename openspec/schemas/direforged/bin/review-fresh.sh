@@ -7,6 +7,7 @@
 set -euo pipefail
 mode=check; [ "${1:-}" = --hash ] && { mode=hash; shift; }
 change=${1:?usage: review-fresh.sh [--hash] <change>}
+here=$(cd "$(dirname "$0")" && pwd)
 cd "$(git rev-parse --show-toplevel)"
 d=openspec/changes/$change
 [ -d "$d" ] || { echo "review-fresh: no change folder $d" >&2; exit 1; }
@@ -25,7 +26,7 @@ now=$(hash_inputs)
 
 r=$d/review.md
 [ -f "$r" ] || { echo "review-fresh: no review.md yet" >&2; exit 1; }
-head -1 "$r" | grep -q '^Skipped — patch tier' && exit 0
+"$here/skipped.sh" "$r" 'patch tier' && exit 0
 grep -qx 'VERDICT: APPROVE' "$r" || { echo "review-fresh: review.md has no VERDICT: APPROVE" >&2; exit 1; }
 was=$(sed -n 's/^REVIEWED_SHA: *\([0-9a-f]\{64\}\).*/\1/p' "$r" | tail -1)
 [ -n "$was" ] || { echo "review-fresh: review.md has no REVIEWED_SHA (approved before this check existed): run a new review round" >&2; exit 1; }

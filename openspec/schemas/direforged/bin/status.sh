@@ -18,7 +18,7 @@ fi
 d=openspec/changes/$change
 [ -d "$d" ] || exit 0
 
-skipped() { [ -f "$1" ] && head -1 "$1" | grep -q '^Skipped — '; }
+skipped() { "$(dirname "$0")/skipped.sh" "$1"; }
 field() { sed -n "s/^$1: *\([^ <]*\).*/\1/p" "$2" 2>/dev/null | tail -1 || true; } # last `Key: value`, placeholders dropped
 
 tier=$(awk '/^## Tier/{f=1;next} /^## /{f=0} f && NF && !/^<!--/{t=tolower($1); gsub(/[^a-z]/,"",t); print t; exit}' "$d/proposal.md" 2>/dev/null || true)

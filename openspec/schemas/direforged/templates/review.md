@@ -1,4 +1,4 @@
-<!-- Patch tier? Replace this whole file with one line: Skipped — patch tier -->
+<!-- Patch tier? Replace this whole file with: `# Review`, a blank line, `Skipped — patch tier` -->
 # Review
 
 Round: <!-- 1, 2, … -->

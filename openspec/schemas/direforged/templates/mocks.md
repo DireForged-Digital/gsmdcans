@@ -1,4 +1,4 @@
-<!-- Proposal Screens is "none"? Replace this whole file with one line: Skipped — no screens -->
+<!-- Proposal Screens is "none"? Replace this whole file with: `# Mocks`, a blank line, `Skipped — no screens` -->
 # Mocks
 
 Canvas: <!-- Claude Design link of this change's canvas -->
