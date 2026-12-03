@@ -28,9 +28,17 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/jest-runner": "^10.1.1",
+    "@testing-library/react-native": "^14.1.1",
+    "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
     "eslint-config-expo": "~58.0.4",
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.16",
+    "markdownlint-cli2": "^0.24.2",
+    "test-renderer": "^1.3.2",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -38,8 +46,31 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint --max-warnings 0",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "lint:docs": "markdownlint-cli2",
+    "test:mutation": "stryker run"
   },
   "private": true,
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.26.0",
+  "jest": {
+    "preset": "jest-expo",
+    "collectCoverage": true,
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "lines": 80,
+        "branches": 80,
+        "functions": 80,
+        "statements": 80
+      }
+    },
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/.stryker-tmp/"
+    ]
+  }
 }

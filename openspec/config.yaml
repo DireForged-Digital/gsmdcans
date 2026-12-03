@@ -1,4 +1,4 @@
-schema: spec-driven
+schema: direforged
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
@@ -30,3 +30,15 @@ schema: spec-driven
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+context: |
+  direforged standing rules, for every artifact and operation:
+  - Every question to the human uses the AskUserQuestion tool (the exceptions are below). Never ask in prose. Never pick silently between interpretations. Batch related questions, up to 4 per call.
+  - KISS and appropriately concise.
+  - Facts about libraries, frameworks, SDKs and tools follow `direforged:sources`: check version-sensitive facts before relying on them; they live in tests, call-site comments and design.md citations, never from memory.
+  - Reuse ladder for any code or test: what the codebase already has, then the standard library, then an installed dependency, then new code. Never add a dependency for a few lines.
+  - A deliberate shortcut gets a code comment: `shortcut: <the limit>, <when to upgrade>`. It is debt, listed by `direforged:audit`.
+  - Every handoff and every verify ends with 1-2 lines: what was not checked, and any risk the human must know. "None" is a valid answer.
+  - A question option about code, test output or a diff shows it in that option's `preview`: at most 15 lines, file:line header.
+  - Show the human what they need, only at the moments the `direforged:visuals` skill names (guide mode adds its workflow notes): plan brief, GREEN packet, verify report, commit blocked, Your turn. Each lists its documents as links first. A message that waits on the human ends with one Your-turn card and nothing after it; every other message ends with Working or Done.
+  - Guide mode on (`git config --local --bool --get direforged.guide` prints `true`): load `direforged:guide`. It adds a Guide me option at the GREEN handoff, short explanations of suggested changes and verify findings, and teaches in depth only when asked or stuck; it never changes a gate or an artifact. Its `on` question and scaffold choice are open, so they are asked in chat.
+  - The plan brief, the GREEN packet, the verify report and the mock approvals end the turn with no question dialog (it would hide them): the human replies in chat. All other questions use AskUserQuestion, except the guide-mode ones above.

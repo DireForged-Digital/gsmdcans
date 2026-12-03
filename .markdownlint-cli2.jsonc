@@ -1,0 +1,8 @@
+{
+  "config": {
+    // Docs wrap at 120; tables and code blocks keep their natural width
+    "MD013": { "line_length": 120, "tables": false, "code_blocks": false }
+  },
+  "globs": ["*.md", "docs/**/*.md", "spec/**/*.md", "openspec/**/*.md"],
+  "ignores": ["node_modules/**", "openspec/schemas/**", ".claude/**", "CLAUDE.md"]
+}

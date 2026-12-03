@@ -1,0 +1,12 @@
+# direforged jobs for repos that use lefthook. Add to the repo's lefthook.yml:
+#   extends:
+#     - openspec/schemas/direforged/lefthook.yml
+# Never pair with `stage_fixed: true` jobs: re-staging after verify breaks DIFF_SHA.
+pre-commit:
+  jobs:
+    - name: direforged-gate
+      run: openspec/schemas/direforged/bin/commit-gate.sh
+commit-msg:
+  jobs:
+    - name: direforged-commitlint
+      run: openspec/schemas/direforged/bin/commitlint.sh --edit {1}
