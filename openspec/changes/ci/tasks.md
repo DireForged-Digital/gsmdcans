@@ -36,9 +36,9 @@ and the human confirms before group 2 runs.
   record the `GET …/rulesets/<id>` output.
 - [x] 3.4 Enable CodeQL default setup; poll `GET …/code-scanning/default-setup` until `state` is `configured`;
   record its `languages` (`javascript-typescript` required).
-- [ ] 3.5 Enable Dependabot alerts and security updates (design 11); confirm the dependency graph lists the npm
+- [x] 3.5 Enable Dependabot alerts and security updates (design 11); confirm the dependency graph lists the npm
   packages (`gh api repos/{owner}/{repo}/dependency-graph/sbom --jq '.sbom.packages | length'` > 1).
-- [ ] 3.6 Run the three alert commands from design 11 against the live repo; confirm each prints a number, `0`.
+- [x] 3.6 Run the three alert commands from design 11 against the live repo; confirm each prints a number, `0`.
 
 ## 4. CI on a pull request
 

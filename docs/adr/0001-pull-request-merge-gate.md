@@ -33,6 +33,9 @@ checks run on a clean machine before anything reaches `main`.
 ## Consequences
 
 - `wip/<change>` branches are pushed to the public repo.
+- The same change removed the `packageManager` pin from `package.json` so Dependabot can read `pnpm-lock.yaml`; CI
+  fails if the lockfile becomes two documents again. To roll that back, restore `"packageManager": "pnpm@12.26.0"`
+  and regenerate the lockfile, which leaves Dependabot alerts blind to npm packages.
 - The local commit gate does not run on GitHub's merge commit; verify on the branch and CI on the pull request
   cover it. GitHub appends `(#N)` to the subject, which still passes commitlint.
 - direforged's own schema text and `bin/commit-gate.sh` still describe the local squash merge; `AGENTS.md` records
