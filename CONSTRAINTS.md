@@ -26,10 +26,12 @@ Checked in `/direforged:verify`'s review of the staged diff; secrets also by the
 | Tests | All pass | `pnpm test` (Jest, `jest-expo` preset) | task end, verify, CI |
 | Coverage | ≥ 80% lines, branches, functions and statements over `src/**` | `pnpm test` (`coverageThreshold.global`) | task end, verify, CI |
 | Mutation | ≥ 60% score on the `src/` files the change adds or modifies | command below | verify |
-| Docs | Zero markdownlint issues | `pnpm lint:docs` (`markdownlint-cli2`, `.markdownlint-cli2.jsonc`) | Docs task group, verify |
-| Dependency vulnerabilities | No open alert at high or critical | GitHub Dependabot alerts, command below | GitHub, from the CI change |
-| Code scanning | No open alert at high or critical | GitHub CodeQL default setup, command below | GitHub, from the CI change |
-| Secrets (remote) | No open alert | GitHub secret scanning with push protection | GitHub, from the CI change |
+| Docs | Zero markdownlint issues | `pnpm lint:docs` (`markdownlint-cli2`, `.markdownlint-cli2.jsonc`) | Docs task group, verify, CI |
+| Expo config | `expo-doctor` reports no issue (package versions match the Expo SDK, config valid) | `pnpm expo-doctor` | CI |
+| Web build | The web bundle builds | `pnpm expo export --platform web --output-dir dist` | CI |
+| Dependency vulnerabilities | No open alert at high or critical; `pnpm-lock.yaml` is one YAML document | GitHub Dependabot alerts, command below | GitHub |
+| Code scanning | No open alert at high or critical | GitHub CodeQL default setup, command below | GitHub |
+| Secrets (remote) | No open alert | GitHub secret scanning with push protection | GitHub |
 
 Why these numbers:
 
@@ -47,13 +49,19 @@ files=$(git diff --cached --name-only --diff-filter=AM -- 'src/*.ts' 'src/*.tsx'
 [ -z "$files" ] || pnpm test:mutation --mutate "$files"
 ```
 
-GitHub alerts, once the repo is on GitHub (each prints `0` when the rule holds):
+GitHub alerts on `DireForged-Digital/gsmdcans`, run from the repo root (each prints `0` when the rule holds). The
+code-scanning `severity` filter takes one value, so it is one call per severity, summed:
 
 ```bash
 gh api 'repos/{owner}/{repo}/dependabot/alerts?state=open&severity=high,critical' --jq length
-gh api 'repos/{owner}/{repo}/code-scanning/alerts?state=open&severity=high,critical' --jq length
+a='repos/{owner}/{repo}/code-scanning/alerts?state=open&severity'
+echo $(( $(gh api "$a=critical" --jq length) + $(gh api "$a=high" --jq length) ))
 gh api 'repos/{owner}/{repo}/secret-scanning/alerts?state=open' --jq length
 ```
+
+CI (`.github/workflows/ci.yml`, job `checks`) runs on every pull request to `main` and every push to `main`:
+typecheck, lint, test, docs lint, `expo-doctor`, web build. The `main` ruleset requires `checks` to pass before a
+pull request merges.
 
 External checks (not judged by this project's own tests): Dependabot (GitHub Advisory Database), CodeQL, GitHub
 secret scanning, `betterleaks`. They cover security without local overlap: no `osv-scanner` or Semgrep locally,
@@ -78,6 +86,15 @@ since the public repo gets GitHub's equivalents free.
   that runs it.
 - **Docs:** markdownlint's default line length is 80; this repo wraps at 120 (`MD013`). `CLAUDE.md` is excluded:
   it is an `@AGENTS.md` import line, not a document. An issue exits 1.
+- **CI:** a lint warning alone fails CI: `✖ 1 problem (0 errors, 1 warning)`, exit 1, and the pull request shows
+  `BLOCKED` (PR #2, 2026-12-04). The `checks` job takes about 1 minute.
+- **Dependency graph:** when `pnpm-lock.yaml` is two YAML documents (pnpm 12 writes a leading boot document when
+  `packageManager` or `devEngines.packageManager` pins pnpm), Dependabot's dependency graph does not read it, and
+  alerts read 0 whatever the risk (Dependabot docs, supported ecosystems › pnpm). Removing the pin does not remove an
+  existing boot document; regenerate the lockfile. `mise.toml` pins pnpm instead.
+- **Expo config:** `expo-doctor` compares each package with the versions the installed SDK expects
+  (`node_modules/expo/bundledNativeModules.json`) and reports major, minor and patch mismatches. `.github/dependabot.yml`
+  ignores the bumps it would reject.
 - **Speed:** types, lint and tests together finish well under the 90-second task-end budget (tests about 9 s).
 
 ## Planned rows
@@ -96,4 +113,4 @@ released 2024-11-04, peers ESLint ≤ 8), so accessibility is enforced through t
 
 | ID | Rule | Path | Reason | Owner | Expires |
 | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | — |
+| E1 | CI rows: `checks` must pass before merge | `main` ruleset | A repository admin may merge a pull request past a failing `checks` (bypass mode pull request only), for a fix that cannot wait; never a direct push to `main`. Approved by Alyssa Nash, 2026-12-03 | Alyssa Nash | Review 2027-12-03 |

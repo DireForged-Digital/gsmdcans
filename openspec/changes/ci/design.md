@@ -131,8 +131,8 @@ At plan time:
 
 ## Risks / Trade-offs
 
-- [The admin bypass `actor_id` is wrong or not allowed on a personal repo] → the API rejects it or the UI shows
-  another role; task 3.3 checks it, and the human sets it in the UI if needed.
+- [The admin bypass `actor_id` is wrong] → the API rejects it or the UI shows another role; task 3.3 checks it,
+  and the human sets it in the UI if needed.
 - [Without `packageManager`, EAS and Corepack no longer read a pnpm version from `package.json`] → the
   release-pipeline change pins pnpm for EAS another way (`mise.toml` or an EAS build setting).
 - [A future `packageManager` or `devEngines.packageManager` pin brings the boot document back, and Dependabot goes
@@ -144,6 +144,12 @@ At plan time:
   run commitlint, and those commits are machine-written.
 - [The next SDK upgrade changes which packages are exact pins] → that change re-derives the `ignore` list from its
   `bundledNativeModules.json`.
+- [The repo lives in the `DireForged-Digital` organization (free plan; the developer is admin, read 2026-12-03 with
+  `gh api orgs/DireForged-Digital/memberships/alyssa-nash`), and an organization setting can override a repo's
+  Actions permissions: the `PUT` returns 409 "when changing a setting is prevented by the owning organization"] →
+  task 3.2 reads both settings back; a 409 means setting the same values at the organization level.
+- [The organization separates ownership, not authorship: commits still name `alyssa-nash` through its noreply
+  address] → accepted; the Gmail address is what stays private.
 - [`expo-doctor` queries Expo's servers; a network failure fails CI] → re-run the job; a repeated failure is a real
   finding.
 - [No pnpm store cache: each run downloads packages] → acceptable at this size; add one if the job passes 10 minutes.

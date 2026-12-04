@@ -13,8 +13,8 @@ full: adds dependencies (GitHub Actions, `expo-doctor`) and changes how commits 
 ## What Changes
 
 - Publish the repo, in this order: scan the full git history with `betterleaks`; create the public repo
-  `alyssa-nash/gsmdcans` empty; turn on secret scanning and push protection; push `main`. `wip/<change>` branches are
-  pushed from then on.
+  `DireForged-Digital/gsmdcans` empty (a GitHub organization, free plan, the developer is admin); turn on secret
+  scanning and push protection; push `main`. `wip/<change>` branches are pushed from then on.
 - Add `.github/workflows/ci.yml`: on every pull request to `main` and every push to `main`, job `checks` installs
   Node and pnpm from `mise.toml`, runs `pnpm install --frozen-lockfile`, then `pnpm typecheck`, `pnpm lint`,
   `pnpm test` (coverage threshold), `pnpm lint:docs`, `pnpm expo-doctor` and `pnpm expo export --platform web`.

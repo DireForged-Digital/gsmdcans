@@ -1,6 +1,6 @@
 # Review
 
-Round: 6
+Round: 7
 
 ## Findings
 
@@ -10,12 +10,13 @@ None
 
 ### Advisory
 
-None
+- A1 · design.md · "The admin bypass `actor_id` is wrong or not allowed on a personal repo" · Stale since the repo
+  moved to an organization, where the `RepositoryRole` admin bypass is supported. · Reword to "is wrong".
 
 ## Verdict
 
 VERDICT: APPROVE
-REVIEWED_SHA: 5d971522f6218e59338505fe352658cec1d03203cd30f77d4a3c96c12291b9a2
+REVIEWED_SHA: aa23ee3f1709dd9be9568b2965da5203ac4eeca54371adc1b7dce802159a0534
 
 ## Rebuttals
 
@@ -77,3 +78,8 @@ Round 5 (during apply: design 12 rewritten from SDK 58's `bundledNativeModules.j
   modules add `expo-*` packages).
 - A1: fixed. "`expo` (the SDK itself, `~58.1.1`)".
 - A2: no plan change: task 1.4 is the human's guided step, in progress.
+
+Round 7 (during apply: the human moved the repo to the `DireForged-Digital` organization; advisory applied before
+the hash was taken):
+
+- A1: fixed. Design Risks: "The admin bypass `actor_id` is wrong".
