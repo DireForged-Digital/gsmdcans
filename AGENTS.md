@@ -65,7 +65,14 @@ Conventional Commits, enforced by commitlint (repo `commitlint.config.*`, else d
 - One commit per OpenSpec change, using the message recorded in its verify.md. The human makes it; the agent
   commits only when asked.
 - Checkpoint commits only on a `wip/<change>` branch, made by the agent after each green group, with a
-  message such as `chore(<capability>): checkpoint, <slice>`. Verify runs on the branch; after PASS it lands by
-  `git merge --squash` and the one commit.
+  message such as `chore(<capability>): checkpoint, <slice>`. `wip/<change>` branches are pushed to the public repo:
+  a credential that reaches a pushed branch is public and must be rotated, not only removed.
+- Verify runs on the branch. After PASS the change lands through a pull request to `main`, which the agent opens
+  when asked and the human squash-merges on GitHub. The PR title is the verify.md commit subject and the PR body
+  its body, so the squash commit is that message. This replaces direforged's local `git merge --squash` (see
+  `docs/adr/0001-pull-request-merge-gate.md`).
+- `main` is protected by the `main` ruleset: pull request required, squash merge only, check `checks` must pass, no
+  force-push or deletion. A repository admin may merge a PR past a failing check (`CONSTRAINTS.md` Exceptions, E1);
+  nobody pushes to `main` directly.
 - Validate first: `printf '%s' "<msg>" | openspec/schemas/direforged/bin/commitlint.sh` (exit 0 = valid).
 - Hook rejects → fix the rules named in brackets (e.g. `[subject-case]`) and retry. Never `--no-verify`.

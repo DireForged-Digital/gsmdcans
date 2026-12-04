@@ -1,5 +1,14 @@
 # Welcome to your Expo app 👋
 
+[![CI](https://github.com/DireForged-Digital/gsmdcans/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DireForged-Digital/gsmdcans/actions/workflows/ci.yml)
+
+## How a change reaches `main`
+
+Each change is an OpenSpec change, built on a `wip/<change>` branch and verified with `/direforged:verify`. It lands
+through a pull request to `main`, squash-merged on GitHub once the `checks` job passes. Nobody pushes to `main`
+directly. The checks and their thresholds are in [CONSTRAINTS.md](CONSTRAINTS.md); the merge rules are in
+[AGENTS.md](AGENTS.md#commits) and [ADR 0001](docs/adr/0001-pull-request-merge-gate.md).
+
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
 ## Get started
