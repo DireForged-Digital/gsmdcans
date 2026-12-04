@@ -29,7 +29,7 @@ Checked in `/direforged:verify`'s review of the staged diff; secrets also by the
 | Docs | Zero markdownlint issues | `pnpm lint:docs` (`markdownlint-cli2`, `.markdownlint-cli2.jsonc`) | Docs task group, verify, CI |
 | Expo config | `expo-doctor` reports no issue (package versions match the Expo SDK, config valid) | `pnpm expo-doctor` | CI |
 | Web build | The web bundle builds | `pnpm expo export --platform web --output-dir dist` | CI |
-| Dependency vulnerabilities | No open alert at high or critical; `pnpm-lock.yaml` is one YAML document | GitHub Dependabot alerts, command below | GitHub |
+| Dependency vulnerabilities | No open alert at high or critical; `pnpm-lock.yaml` is one YAML document | GitHub Dependabot alerts, command below | GitHub, CI |
 | Code scanning | No open alert at high or critical | GitHub CodeQL default setup, command below | GitHub |
 | Secrets (remote) | No open alert | GitHub secret scanning with push protection | GitHub |
 
@@ -60,8 +60,8 @@ gh api 'repos/{owner}/{repo}/secret-scanning/alerts?state=open' --jq length
 ```
 
 CI (`.github/workflows/ci.yml`, job `checks`) runs on every pull request to `main` and every push to `main`:
-typecheck, lint, test, docs lint, `expo-doctor`, web build. The `main` ruleset requires `checks` to pass before a
-pull request merges.
+lockfile is one document, frozen install, typecheck, lint, test, docs lint, `expo-doctor`, web build. The `main`
+ruleset requires `checks` to pass before a pull request merges.
 
 External checks (not judged by this project's own tests): Dependabot (GitHub Advisory Database), CodeQL, GitHub
 secret scanning, `betterleaks`. They cover security without local overlap: no `osv-scanner` or Semgrep locally,
