@@ -1,67 +1,78 @@
-# Welcome to your Expo app 👋
+# GSMDCA Nationals app
 
 [![CI](https://github.com/DireForged-Digital/gsmdcans/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DireForged-Digital/gsmdcans/actions/workflows/ci.yml)
 
-## How a change reaches `main`
+An iOS, Android and web app for the GSMDCA National Specialty. Organizers push announcements and enter live results;
+attendees and people at home see results, the schedule and event info. Most users are exhibitors, breeders and
+owners, many of them not confident with technology, so the app aims for plain English and WCAG 2.2 AA at minimum.
+See the [intent](docs/intent/gsmdca-nationals-app.md) and the [capability map](spec/capability-map.md) for the
+modules and their build order.
 
-Each change is an OpenSpec change, built on a `wip/<change>` branch and verified with `/direforged:verify`. It lands
-through a pull request to `main`, squash-merged on GitHub once the `checks` job passes. Nobody pushes to `main`
-directly. The checks and their thresholds are in [CONSTRAINTS.md](CONSTRAINTS.md); the merge rules are in
-[AGENTS.md](AGENTS.md#commits) and [ADR 0001](docs/adr/0001-pull-request-merge-gate.md).
+Built with [Expo](https://docs.expo.dev/) and [Expo Router](https://docs.expo.dev/router/introduction/), in
+TypeScript.
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Prerequisites
 
-## Get started
+- [mise](https://mise.jdx.dev/), which installs the Node and pnpm versions pinned in [`mise.toml`](mise.toml).
+- For a device: an Android emulator, the iOS simulator, or a development build. See
+  [Expo's development builds](https://docs.expo.dev/develop/development-builds/introduction/).
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+mise install
+pnpm install
+pnpm expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where
-you can start developing.
+`pnpm expo start` prints options to open the app on Android, iOS or the web.
 
-### Other setup steps
+## Scripts
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+| Command | Does |
+| --- | --- |
+| `pnpm expo start` | Starts the dev server. |
+| `pnpm typecheck` | Type-checks with `tsc --noEmit`. |
+| `pnpm lint` | Lints with zero warnings allowed. |
+| `pnpm test` | Runs Jest with the coverage threshold. |
+| `pnpm test:mutation --mutate <files>` | Mutation-tests the given `src/` files; verify runs it on the files a change touches. |
+| `pnpm lint:docs` | Lints the Markdown docs. |
+| `pnpm expo-doctor` | Checks package versions against the Expo SDK. |
+| `pnpm expo install <package>` | Adds a dependency at the version the Expo SDK expects. |
 
-## Learn more
+The thresholds behind these checks are in [CONSTRAINTS.md](CONSTRAINTS.md).
 
-To learn more about developing your project with Expo, look at the following resources:
+## Layout
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll
-  create a project that runs on Android, iOS, and the web.
+| Path | Holds |
+| --- | --- |
+| `src/app/` | Screens: every file is a route, `_layout.tsx` files are navigators. |
+| `__tests__/` | Tests. Never in `src/app/`, where every file is a route. |
+| `openspec/` | Planned and archived changes (proposal, tasks, verify report), and living specs. |
+| `spec/` | The capability map. |
+| `docs/` | Intent and architecture decision records ([`docs/adr/`](docs/adr/)). |
 
-## Join the community
+## How a change reaches `main`
 
-Join our community of developers creating universal apps.
+1. Each change is an [OpenSpec](https://github.com/Fission-AI/OpenSpec) change, planned under `openspec/changes/`
+   and built on a `wip/<change>` branch.
+2. `/direforged:verify` checks it on the branch: secrets, every [CONSTRAINTS.md](CONSTRAINTS.md) check, a code and
+   security review, and spec and docs. It writes the change's `verify.md`, with the commit message.
+3. The change is archived, then the branch's checkpoint commits collapse into one commit with the verify.md
+   message.
+4. A pull request to `main` carries the review record: the [pull request
+   template](.github/pull_request_template.md) links the change and its verify report, and records each verify
+   stage's result. CI's `checks` job must pass.
+5. The pull request is squash-merged with GitHub's button; the commit on `main` keeps the branch commit's message.
+   The pull request body never enters `main`'s history.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Nobody pushes to `main` directly. The merge rules are in [AGENTS.md](AGENTS.md#commits),
+[ADR 0001](docs/adr/0001-pull-request-merge-gate.md) and [ADR 0002](docs/adr/0002-one-commit-per-change.md).
+
+## Commit messages
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) (`feat:`, `fix:`, `docs:`,
+`chore:` …), checked by commitlint on every commit. Each change is one squash commit on `main`, so release notes
+can be generated from the history by a tool such as
+[release-please](https://github.com/googleapis/release-please). A breaking change says so with `!` after the type
+or a `BREAKING CHANGE:` footer in the body.

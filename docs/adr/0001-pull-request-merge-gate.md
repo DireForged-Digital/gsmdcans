@@ -1,6 +1,6 @@
 # ADR 0001: Changes reach `main` through a pull request with required CI
 
-- Status: accepted
+- Status: accepted, amended by [ADR 0002](0002-one-commit-per-change.md) (the squash commit's message)
 - Date: 2026-12-03
 - Change: `openspec/changes/ci`
 
