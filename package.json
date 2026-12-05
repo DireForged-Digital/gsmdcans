@@ -70,7 +70,7 @@
     },
     "testPathIgnorePatterns": [
       "/node_modules/",
-      "/.stryker-tmp/"
+      "<rootDir>/.stryker-tmp/"
     ]
   }
 }

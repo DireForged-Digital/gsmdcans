@@ -1,0 +1,6 @@
+{
+  "config": {
+    // A pull request body starts with prose under the PR title, not an H1 (approved by Alyssa Nash, 2026-12-04)
+    "MD041": false
+  }
+}

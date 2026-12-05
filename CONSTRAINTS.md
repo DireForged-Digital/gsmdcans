@@ -26,7 +26,7 @@ Checked in `/direforged:verify`'s review of the staged diff; secrets also by the
 | Tests | All pass | `pnpm test` (Jest, `jest-expo` preset) | task end, verify, CI |
 | Coverage | ≥ 80% lines, branches, functions and statements over `src/**` | `pnpm test` (`coverageThreshold.global`) | task end, verify, CI |
 | Mutation | ≥ 60% score on the `src/` files the change adds or modifies | command below | verify |
-| Docs | Zero markdownlint issues | `pnpm lint:docs` (`markdownlint-cli2`, `.markdownlint-cli2.jsonc`) | Docs task group, verify, CI |
+| Docs | Zero markdownlint issues in the docs, `.github/**/*.md` included | `pnpm lint:docs` (`markdownlint-cli2`, `.markdownlint-cli2.jsonc`) | Docs task group, verify, CI |
 | Expo config | `expo-doctor` reports no issue (package versions match the Expo SDK, config valid) | `pnpm expo-doctor` | CI |
 | Web build | The web bundle builds | `pnpm expo export --platform web --output-dir dist` | CI |
 | Dependency vulnerabilities | No open alert at high or critical; `pnpm-lock.yaml` is one YAML document | GitHub Dependabot alerts, command below | GitHub, CI |
@@ -81,11 +81,16 @@ since the public repo gets GitHub's equivalents free.
   a leftover Stryker sandbox otherwise produces thousands of findings.
 - **Mutation:** Stryker's `thresholds.break` defaults to `null` (never fails), so it is set to 60. Under pnpm,
   plugins must be listed in `stryker.config.json` (`"plugins": ["@stryker-mutator/jest-runner"]`; Stryker docs,
-  Troubleshooting › pnpm). A run below 60% exits 1. Today the template screen scores 16.67% (its survivors are
+  Troubleshooting › pnpm). Jest's `testPathIgnorePatterns` anchors `.stryker-tmp/` to `<rootDir>`: a bare
+  `/.stryker-tmp/` matches every test inside Stryker's own sandbox, and the run stops with "No tests were executed"
+  (found 2026-12-04). A run below 60% exits 1. Today `src/app/index.tsx` scores 20.00% (2026-12-04; its survivors are
   `StyleSheet` values); it is scored when a change replaces it. The passing case is confirmed by the first change
   that runs it.
 - **Docs:** markdownlint's default line length is 80; this repo wraps at 120 (`MD013`). `CLAUDE.md` is excluded:
-  it is an `@AGENTS.md` import line, not a document. An issue exits 1.
+  it is an `@AGENTS.md` import line, not a document. An issue exits 1. The globs include `.github/**/*.md`, so the
+  pull request template is linted. `.github/.markdownlint-cli2.jsonc` turns off `MD041` there only (a PR body
+  starts under the PR title, not with an H1; approved by Alyssa Nash, 2026-12-04); a nested config merges with the
+  root one, so `MD013` at 120 still applies. Placeholders avoid `<…>`, which `MD033` reads as inline HTML.
 - **CI:** a lint warning alone fails CI: `✖ 1 problem (0 errors, 1 warning)`, exit 1, and the pull request shows
   `BLOCKED` (PR #2, 2026-12-04). The `checks` job takes about 1 minute.
 - **Dependency graph:** when `pnpm-lock.yaml` is two YAML documents (pnpm 12 writes a leading boot document when
@@ -114,3 +119,4 @@ released 2024-11-04, peers ESLint ≤ 8), so accessibility is enforced through t
 | ID | Rule | Path | Reason | Owner | Expires |
 | --- | --- | --- | --- | --- | --- |
 | E1 | CI rows: `checks` must pass before merge | `main` ruleset | A repository admin may merge a pull request past a failing `checks` (bypass mode pull request only), for a fix that cannot wait; never a direct push to `main`. Approved by Alyssa Nash, 2026-12-03 | Alyssa Nash | Review 2027-12-03 |
+| E2 | Docs: markdownlint `MD041` (first line is an H1) | `.github/**/*.md` | A pull request or issue body starts under its title, not with an H1. Off in `.github/.markdownlint-cli2.jsonc`; every other rule still applies. Approved by Alyssa Nash, 2026-12-04 | Alyssa Nash | Review 2027-12-04 |

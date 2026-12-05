@@ -63,14 +63,35 @@ Docs: <https://docs.expo.dev/eas/index.md>
 Conventional Commits, enforced by commitlint (repo `commitlint.config.*`, else direforged's default).
 
 - One commit per OpenSpec change, using the message recorded in its verify.md. The human makes it; the agent
-  commits only when asked.
+  commits only when asked. After verify PASS and archive, the human collapses the `wip/<change>` branch into that
+  one commit and force-pushes it (`docs/adr/0002-one-commit-per-change.md`). The agent writes the message to a file
+  outside the repo and gives the commands with that file's absolute path. The chain stops at the first failure. If
+  the rebase pulls in new commits, stops on a conflict, or the `test` fails, run `/direforged:verify` again first.
+
+  ```bash
+  git fetch origin && git rebase origin/main &&
+    test "$(openspec/schemas/direforged/bin/diff-hash.sh --branch origin/main)" = "<DIFF_SHA from verify.md>" &&
+    git reset --soft origin/main &&
+    git commit -F <absolute path to the message file> &&
+    git push --force-with-lease -u origin HEAD
+  ```
+
+  The `test` line stands in for the pre-commit gate, which skips the `DIFF_SHA` check on `wip/*` branches: it fails
+  if anything changed after verify. A commit pushed after the collapse needs a new collapse before merging; with two
+  or more commits GitHub falls back to the PR title and a list of commits. The collapse does not erase the old
+  checkpoint commits (they stay fetchable by SHA), so a leaked credential still needs rotating.
 - Checkpoint commits only on a `wip/<change>` branch, made by the agent after each green group, with a
   message such as `chore(<capability>): checkpoint, <slice>`. `wip/<change>` branches are pushed to the public repo:
   a credential that reaches a pushed branch is public and must be rotated, not only removed.
 - Verify runs on the branch. After PASS the change lands through a pull request to `main`, which the agent opens
-  when asked and the human squash-merges on GitHub. The PR title is the verify.md commit subject and the PR body
-  its body, so the squash commit is that message. This replaces direforged's local `git merge --squash` (see
+  when asked and the human merges with GitHub's Squash and merge button. With one commit on the branch, the squash
+  commit takes that commit's title and message (repo settings `COMMIT_OR_PR_TITLE`, `COMMIT_MESSAGES`). This
+  replaces direforged's local `git merge --squash` (see
   `docs/adr/0001-pull-request-merge-gate.md`).
+- The PR title is the verify.md commit subject. The PR body is `.github/pull_request_template.md` filled in from
+  verify.md (change link, what changes, screenshots, verify results, not checked), with links pinned to the PR's
+  head commit; it never enters history. The agent fills it when it opens the PR
+  (`gh pr create --title "<subject>" --body-file <filled template>`).
 - `main` is protected by the `main` ruleset: pull request required, squash merge only, check `checks` must pass, no
   force-push or deletion. A repository admin may merge a PR past a failing check (`CONSTRAINTS.md` Exceptions, E1);
   nobody pushes to `main` directly.
