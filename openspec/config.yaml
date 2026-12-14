@@ -1,0 +1,9 @@
+schema: spec-driven
+rules:
+  tasks:
+    - Load agent-skills:using-agent-skills and use its map to choose skills for each task. Under each task, name the skills that fit and why, or write "Skills - none". Leave out spec-driven-development, planning-and-task-breakdown and incremental-implementation, because OpenSpec covers those.
+
+operations:
+  apply:
+    guidance:
+      - Ask the developer who does red, green and refactor for each task before writing anything.

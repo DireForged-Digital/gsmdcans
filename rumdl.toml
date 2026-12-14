@@ -1,0 +1,63 @@
+# rumdl
+#
+#   rumdl check .        → lint
+#   rumdl check --fix .  → fix + fail if issues left (CI)
+#   rumdl fmt .          → fix only, never fails (hooks)
+
+[global]
+# GitHub renders these files → match its Markdown
+flavor = "gfm"
+
+# No line-length limit → prose wraps cleanly, diffs stay small
+disable = ["MD013"]
+
+# Off by default, worth it for AI-written text:
+#   MD084 → catches hidden Unicode pasted from chat
+#   MD087 → catches disable comments that do nothing
+extend-enable = ["MD084", "MD087"]
+
+# Archived changes are history → don't rewrite them
+exclude = ["openspec/changes/archive/**"]
+
+[per-file-ignores]
+# Plugin files start with frontmatter (`name:`, not `title:`) → no H1 needed
+"**/skills/**/SKILL.md" = ["MD041"]
+"**/commands/*.md" = ["MD041"]
+"**/agents/*.md" = ["MD041"]
+"**/evals/**/*.md" = ["MD041"]
+
+# ── Headings ─────────────────────────────
+
+# `#` style only → what OpenSpec parses
+[MD003]
+style = "atx"
+
+# ── Lists ────────────────────────────────
+
+# `-` everywhere → matches OpenSpec tasks + scenarios
+[MD004]
+style = "dash"
+
+# 2 spaces → GitHub + OpenSpec default
+[MD007]
+indent = 2
+
+# ── Emphasis ─────────────────────────────
+
+# _italic_ → easy to tell apart from **bold**
+[MD049]
+style = "underscore"
+
+# **bold** → OpenSpec uses **WHEN** / **THEN**
+[MD050]
+style = "asterisk"
+
+# ── Code ─────────────────────────────────
+
+# ``` fences only → can tag a language
+[MD046]
+style = "fenced"
+
+# ``` not ~~~ → what Claude + GitHub use
+[MD048]
+style = "backtick"
