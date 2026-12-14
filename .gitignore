@@ -1,1 +1,17 @@
 .direforged/
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+
+# App signing
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision

@@ -1,0 +1,8 @@
+# Set up once per clone:
+#   brew install lefthook betterleaks && lefthook install
+
+pre-commit:
+  jobs:
+    # --redact → hides the secret's value, --verbose → shows its file and line
+    - name: secrets
+      run: betterleaks git --pre-commit --staged --redact --verbose --no-banner
