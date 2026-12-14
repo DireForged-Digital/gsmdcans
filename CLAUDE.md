@@ -2,6 +2,15 @@
 
 - Use pnpm instead of npx or npm
 - If you notice something unrelated worth changing, mention it and leave it alone.
+- Read `CONSTRAINTS.md` before writing code. Don't weaken it to make a change pass.
+- This repo is public. Never commit secrets or real people's details.
+
+## Conventions
+
+- TypeScript in strict mode.
+- Treat Firestore data as untrusted: check its shape where it's read, then use typed values everywhere else.
+- Ask before adding a dependency. Say what it's for and why existing code or Expo doesn't cover it.
+- Ask before changing Firestore rules, sign-in or who can send pushes.
 
 ## Guide mode
 

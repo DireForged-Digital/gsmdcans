@@ -1,7 +1,18 @@
 schema: spec-driven
+context: |
+  Read openspec/capability-map.md before proposing a change.
+  Use its capability ids as the spec folder names.
+
+  Stack:
+  - App: one Expo (React Native) project in TypeScript for Android, iOS and web
+  - Web results: a web-only page in the same project, using React DOM elements
+  - Data and organizer sign-in: Firebase JS SDK (Firestore, Auth)
+  - Push: Expo push service
+  - Package manager: pnpm
 rules:
   tasks:
     - Load agent-skills:using-agent-skills and use its map to choose skills for each task. Under each task, name the skills that fit and why, or write "Skills - none". Leave out spec-driven-development, planning-and-task-breakdown and incremental-implementation, because OpenSpec covers those.
+    - Check "Planned tests" in CONSTRAINTS.md. If this change meets a trigger, add a task to set up that test type.
 
 operations:
   apply:
