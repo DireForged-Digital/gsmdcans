@@ -1,8 +1,13 @@
-# Set up once per clone:
-#   brew install lefthook betterleaks && lefthook install
+# Set up once per clone: see README.md "Setup".
 
 pre-commit:
+  # piped → jobs run in order and stop at the first failure
+  piped: true
   jobs:
+    # Formats staged files and re-stages them, so the commit holds formatted code
+    - name: format
+      run: pnpm exec prettier --write --ignore-unknown {staged_files} && git add {staged_files}
+
     # --redact → hides the secret's value, --verbose → shows its file and line
     - name: secrets
       run: betterleaks git --pre-commit --staged --redact --verbose --no-banner
