@@ -1,0 +1,12 @@
+minimumReleaseAge: 1440
+
+# Install scripts, approved one package at a time (CONSTRAINTS.md).
+allowBuilds:
+  # Postinstall copies FIREBASE_WEBAPP_CONFIG into the package for App Hosting auto-init; unused, config is passed in code.
+  '@firebase/util': false
+  # Prebuilt binaries ship as optional deps; the script only compiles from source.
+  '@parcel/watcher': false
+  # Postinstall only warns about version-range schemes; builds nothing.
+  protobufjs: false
+  # Optional for superstatic (Hosting emulator, unused); the script downloads a native binary.
+  re2: false

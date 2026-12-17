@@ -1,6 +1,20 @@
 .direforged/
 .claude/settings.local.json
 
+# Dependencies and build output
+node_modules/
+.expo/
+dist/
+web-build/
+coverage/
+
+# Firebase emulator logs
+*-debug.log
+
+# Generated native projects (expo prebuild)
+android/
+ios/
+
 # Secrets
 .env
 .env.*
@@ -15,3 +29,6 @@
 *.p8
 *.p12
 *.mobileprovision
+
+# Personal Claude Code settings
+.claude/settings.local.json
