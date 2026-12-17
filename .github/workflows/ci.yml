@@ -1,0 +1,127 @@
+# Required checks for every pull request and every push to main. See CONSTRAINTS.md.
+# Each check is its own job, so a failure names the check, and the main ruleset can
+# require each one by name.
+name: CI
+
+on:
+  # Runs on PRs from this repo and from forks. Forks get the read-only token below
+  # and no secrets. Never switch to `pull_request_target`, which runs fork code with
+  # write access (CONSTRAINTS.md).
+  pull_request:
+  # Re-checks main after each merge.
+  push:
+    branches: [main]
+
+# Read-only token for every job: no job can push, comment, or change settings.
+# Raise it per job only when a job needs more, never here.
+permissions:
+  contents: read
+
+jobs:
+  # `pnpm typecheck`: TypeScript in strict mode, no emit.
+  types:
+    runs-on: ubuntu-latest
+    # Stops a hung job after 10 minutes, not GitHub's 6-hour default.
+    timeout-minutes: 10
+    steps:
+      # Every action is pinned to a full commit SHA, with its tag in a comment. A tag
+      # can be moved to other code, a SHA can't. The repo also refuses unpinned
+      # actions (Actions setting `sha_pinning_required`).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Don't leave the token in .git/config, where later steps could read it.
+          persist-credentials: false
+      # Node and pnpm at the versions in mise.toml, the same as local. Java 17 is
+      # only for Android builds, which CI doesn't run, so it's skipped.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm
+      # Installs exactly what pnpm-lock.yaml says, and fails if package.json and the
+      # lockfile disagree. Install scripts stay limited to `allowBuilds`.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+
+  # `pnpm lint`: Expo's ESLint config plus strict TypeScript, sonarjs, jsdoc,
+  # eslint-comments and Prettier.
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+
+  # `pnpm test`: unit tests with jest-expo. Fails when no tests are found.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+  # `pnpm test:rules`: Firestore rules tests against the local emulator, with the
+  # `demo-gsmdcans` project, so nothing real is reachable.
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm
+      - run: pnpm install --frozen-lockfile
+      # The script installs Java 25 through `mise exec` for this command only.
+      # The emulator needs 25; the repo default stays 17.
+      - run: pnpm test:rules
+
+  # Scans the full git history for secrets with betterleaks, the same tool and
+  # version as the commit hook. Catches anything committed with the hook skipped.
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Bump both together, and the Homebrew version of the commit hook with them.
+      # Hash from the release's checksums.txt.
+      BETTERLEAKS_VERSION: 1.10.1
+      BETTERLEAKS_SHA256: c174b42d7aa60caf58c0c3e555c0e4bed01fe6b0d99a412bce777b5af4ce913e
+    steps:
+      # Full history, so a secret added and later removed is still found.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # Downloads the release and checks its SHA-256 before running it, so a
+      # swapped or tampered binary fails here instead of running.
+      - name: Install betterleaks
+        run: |
+          file="betterleaks_${BETTERLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSLO "https://github.com/betterleaks/betterleaks/releases/download/v${BETTERLEAKS_VERSION}/${file}"
+          echo "${BETTERLEAKS_SHA256}  ${file}" | sha256sum --check
+          tar -xzf "$file" betterleaks
+      # betterleaks always reads an ignore file from the repo, even with -i, so a
+      # PR could add one and hide a secret without a visible marker. Fail instead.
+      # Inline `betterleaks:allow` markers stay allowed: they show in the diff.
+      - name: Refuse ignore files
+        run: |
+          for f in .betterleaksignore .gitleaksignore; do
+            if [ -e "$f" ]; then
+              echo "::error file=$f::$f would hide findings from the secrets scan. Remove it."
+              exit 1
+            fi
+          done
+      # --redact hides the secret's value in the log; --verbose shows file and line.
+      # Exits 1 on any finding, which fails the job.
+      - run: ./betterleaks git --redact --verbose --no-banner

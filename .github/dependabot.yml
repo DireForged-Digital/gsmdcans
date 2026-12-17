@@ -1,0 +1,23 @@
+# Dependabot version updates: a weekly PR per outdated package, so updates arrive
+# in small reviewable pieces and pass the same CI checks as any other change.
+# Security updates for known vulnerabilities are separate: they're a repo setting,
+# open as soon as an advisory lands, and don't need this file.
+version: 2
+updates:
+  # npm covers pnpm: Dependabot reads pnpm-lock.yaml and keeps it in sync.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Waits a day after a release before proposing it. Matches pnpm's
+    # minimumReleaseAge, so a brand-new release that gets pulled is never proposed.
+    cooldown:
+      default-days: 1
+  # Keeps the SHA-pinned actions in .github/workflows up to date, updating the SHA
+  # and the tag comment together.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 1

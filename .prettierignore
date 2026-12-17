@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist/
+web-build/
+.expo/
+android/
+ios/
+.rumdl_cache/
+openspec/changes/archive/
+*.md

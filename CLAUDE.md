@@ -12,6 +12,14 @@
 - Ask before adding a dependency. Say what it's for and why existing code or Expo doesn't cover it.
 - Ask before changing Firestore rules, sign-in or who can send pushes.
 
+## Expo
+
+- Expo breaks APIs every SDK release. Don't trust memory: check the `expo` major version in `package.json`, then read `https://docs.expo.dev/versions/v<major>.0.0/` or start from `https://docs.expo.dev/llms.txt`.
+- Add packages with `pnpm expo install <package>`, not `pnpm add`, so versions match the SDK. For dev dependencies, pass `-- -D`, never `-- --dev`: in pnpm, `--dev` leaves regular dependencies out of `node_modules`. Pin `@react-native/*` packages to the exact `react-native` version. Fix mismatches with `pnpm expo install --fix`; diagnose with `pnpm dlx expo-doctor`.
+- Prefer Expo's own modules over third-party libraries.
+- No Expo Go. Run development builds with `pnpm android` and `pnpm ios`.
+- `android/` and `ios/` are generated. Never edit them; change native behavior through `app.config.ts` and config plugins.
+
 ## Guide mode
 
 Before you start on a request, read `.direforged/guide.md` if it exists. If it says `Guide mode: on`, explain why as you work, and include the main reasons in your final reply: why you're doing something, why you recommend an option and what the alternatives are, and why the code is written that way. Keep each explanation short and next to the thing it explains, then carry on. This counts as me asking for the detail, even where my instructions ask for concise replies. No quizzes, exercises or extra questions.

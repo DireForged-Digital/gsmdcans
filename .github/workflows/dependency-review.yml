@@ -1,0 +1,26 @@
+# Checks the dependencies a pull request adds or changes against GitHub's advisory
+# database, and fails on any known high or critical vulnerability. See CONSTRAINTS.md.
+name: Dependency review
+
+on:
+  # PRs only: the check compares the PR's lockfile with the base branch's.
+  pull_request:
+
+# Read-only token. The action reads the dependency diff through the API, so it needs
+# no checkout and no write access. (Posting a PR comment would need write access,
+# so the summary goes to the job log instead.)
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    runs-on: ubuntu-latest
+    # Stops a hung job after 10 minutes, not GitHub's 6-hour default.
+    timeout-minutes: 10
+    steps:
+      # Pinned to a full commit SHA, with its tag in a comment (CONSTRAINTS.md).
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          # High and critical fail the check; low and moderate are reported only.
+          # Covers dev dependencies too: dev tools run on our machines and in CI.
+          fail-on-severity: high

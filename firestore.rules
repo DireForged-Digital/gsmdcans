@@ -1,0 +1,10 @@
+rules_version = '2';
+
+// Deny everything. Each collection gets its own allow rule, with tests, when a feature needs it.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
