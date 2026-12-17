@@ -1,0 +1,16 @@
+# Weekly dependency and action updates. Cooldown matches pnpm's minimumReleaseAge (1 day),
+# so a release pulled within a day of publishing is never proposed.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 1
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 1
