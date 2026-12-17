@@ -147,3 +147,59 @@ An earlier `DireForged-Digital/gsmdcans` held one unrelated placeholder commit (
 ## Actions settings (11.3)
 
 `actions/permissions`: `{"enabled":true,"allowed_actions":"all","sha_pinning_required":true}`. `actions/permissions/workflow`: `{"default_workflow_permissions":"read","can_approve_pull_request_reviews":false}`. Set on the repo, not only inherited from the org.
+
+## First push and PR checks (11.4)
+
+PR #1, `project-foundation` → `main`, not a draft.
+
+- First run: `dependency-review` failed on a real bad example: 21 high advisories in `tar@7.5.24`, pulled in by `firebase-tools@15.40.0`. The other five passed.
+- Fix: `firebase-tools` 16.0.0 (`tar` 8.1.9), with a time-boxed `minimumReleaseAgeExclude` and a CONSTRAINTS.md exception, since 16.0.0 was under a day old.
+- Second run: all pass. Exact check names: `types`, `lint`, `test`, `rules`, `secrets`, `dependency-review`. Dependabot's config check (`.github/dependabot.yml`) also passed, which covers 10.3.
+
+## Main ruleset (11.5)
+
+Ruleset `main` (id 29775691) read back: `enforcement: active`, target `~DEFAULT_BRANCH`, `bypass_actors: []`. Rules: `deletion`, `non_fast_forward`, `pull_request` (0 approvals, since GitHub blocks self-approval), `required_status_checks` with `types`, `lint`, `test`, `rules`, `secrets`, `dependency-review`, each tied to GitHub Actions (`integration_id` 15368). `rules/branches/main` returns the same four rule types.
+
+## CI checks fail and block on GitHub (12.1)
+
+One PR per bad example, opened as a draft against `main`, then marked ready to read the merge state. Each failed only its matching job, and `mergeStateStatus` was `BLOCKED`.
+
+|PR|Bad example|Failed job|Failure|
+|---|---|---|---|
+|[#2](https://github.com/DireForged-Digital/gsmdcans/pull/2)|`const count: number = 'not a number'`|`types`|`error TS2322: Type 'string' is not assignable to type 'number'`|
+|[#3](https://github.com/DireForged-Digital/gsmdcans/pull/3)|unused variable|`lint`|`'unused' is assigned a value but never used  @typescript-eslint/no-unused-vars`|
+|[#4](https://github.com/DireForged-Digital/gsmdcans/pull/4)|extra spaces, committed through the API so the hook couldn't format it|`lint`|`Delete '·····'  prettier/prettier`|
+|[#5](https://github.com/DireForged-Digital/gsmdcans/pull/5)|`expect(1).toBe(2)`|`test`|`Expected: 2, Received: 1`|
+|[#6](https://github.com/DireForged-Digital/gsmdcans/pull/6)|`allow read, write: if true;`|`rules`|`Received promise resolved instead of rejected` (×6)|
+
+All closed, branches deleted.
+
+## Dependency review blocks (12.3)
+
+[#7](https://github.com/DireForged-Digital/gsmdcans/pull/7) added `lodash@4.17.20` to the lockfile. `dependency-review` failed: "lodash@4.17.20 – Command Injection in lodash (high severity)" (GHSA-35jh-r3h4-6jhm) and a second high advisory. Every other check passed. `mergeStateStatus`: `BLOCKED`. Closed, branch deleted.
+
+## Actions must be pinned to a SHA (12.4)
+
+[#8](https://github.com/DireForged-Digital/gsmdcans/pull/8) added a workflow using `actions/checkout@v7`. The job failed at "Set up job" in 2 s: "The action actions/checkout@v7 is not allowed in DireForged-Digital/gsmdcans because all actions must be pinned to a full-length commit SHA." Closed, branch deleted.
+
+## Direct push to main rejected (12.5)
+
+`git push origin HEAD:main` with a harmless commit on top of `origin/main`: `GH013: Repository rule violations`, "Changes must be made through a pull request", "6 of 6 required status checks are expected", `! [remote rejected]`, exit 1. Remote `main` unchanged (`50911cc6`). Local commit dropped with its worktree.
+
+## CI catches a secret the hook never saw (12.2)
+
+[#9](https://github.com/DireForged-Digital/gsmdcans/pull/9): a made-up key added through GitHub's web editor, so no local hook ran. Push protection let it through, as expected for a generic key with no provider format, and raised no alert.
+
+- `secrets` failed: rule `generic-api-key`, `path .... src/src/proof-secret.ts`, line `2 │ export const API_KEY = "REDACTED";`, "leaks found: 1". The raw value appears 0 times in the log.
+- `lint` also failed, on the same file's formatting. Every other check passed.
+- `mergeStateStatus`: `BLOCKED`. Closed, branch deleted.
+
+## Break-glass works and is recorded (12.6)
+
+The steps are in a local, gitignored note, not in this repo.
+
+- Off: the ruleset read back `enforcement: disabled`, and `main` had no rules (`[]`).
+- On, one second later: `enforcement: active`, and `main` had `deletion`, `non_fast_forward`, `pull_request`, `required_status_checks` again.
+- The ruleset's version history records both changes, by a user: v63360441 `disabled` at 13:55:39, v63360445 `active` at 13:55:40 (EST), after v63233159, the creation.
+- An earlier attempt left no version in the history, so a switch is only counted once the history shows it.
+- After re-enabling, a direct push to `main` was rejected again: `GH013`, "Changes must be made through a pull request", "6 of 6 required status checks are expected". Remote `main` unchanged.

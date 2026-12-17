@@ -106,24 +106,24 @@ Bad-example rule for every "prove" task: make the bad change on a scratch branch
       Skills - security-and-hardening.
 - [x] 11.3 Set Actions: default workflow token read-only, PRs can't approve, require actions pinned to full SHA. Verify by reading the settings back.
       Skills - security-and-hardening; ci-cd-and-automation.
-- [ ] 11.4 Push `main`, push `project-foundation`, open the foundation PR (not draft). Verify `types`, `lint`, `test`, `rules`, `secrets` and `dependency-review` all run and pass; note the exact check names.
+- [x] 11.4 Push `main`, push `project-foundation`, open the foundation PR (not draft). Verify `types`, `lint`, `test`, `rules`, `secrets` and `dependency-review` all run and pass; note the exact check names.
       Skills - git-workflow-and-versioning.
-- [ ] 11.5 Add the `main` ruleset through `gh api`: PR required, required checks from 11.4, block force push and deletion, no bypass actors. Verify by reading the ruleset back.
+- [x] 11.5 Add the `main` ruleset through `gh api`: PR required, required checks from 11.4, block force push and deletion, no bypass actors. Verify by reading the ruleset back.
       Skills - ci-cd-and-automation; security-and-hardening: no bypass on a public repo.
 
 ## 12. Prove GitHub-side checks
 
-- [ ] 12.1 Prove CI: one draft PR per check with the bad examples from 3.2, 4.3 (unused variable), 5.2, 6.5 and 7.3; verify the matching job fails and the PR shows as blocked; record links, close, delete branches.
+- [x] 12.1 Prove CI: one draft PR per check with the bad examples from 3.2, 4.3 (unused variable), 5.2, 6.5 and 7.3; verify the matching job fails and the PR shows as blocked; record links, close, delete branches.
       Skills - ci-cd-and-automation.
-- [ ] 12.2 Prove CI secrets: draft PR from a scratch branch, then add a commit through GitHub's web editor containing an obviously made-up generic API key; verify `secrets` fails and the PR is blocked; record (redacted), close, delete.
+- [x] 12.2 Prove CI secrets: draft PR from a scratch branch, then add a commit through GitHub's web editor containing an obviously made-up generic API key; verify `secrets` fails and the PR is blocked; record (redacted), close, delete.
       Skills - security-and-hardening.
-- [ ] 12.3 Prove dependency review: draft PR adding a package version with a known high or critical advisory; verify the check fails and blocks; record, close, delete.
+- [x] 12.3 Prove dependency review: draft PR adding a package version with a known high or critical advisory; verify the check fails and blocks; record, close, delete.
       Skills - security-and-hardening.
-- [ ] 12.4 Prove pinned-SHA policy: draft PR with a workflow using an action by tag; verify GitHub refuses to run it; record, close, delete.
+- [x] 12.4 Prove pinned-SHA policy: draft PR with a workflow using an action by tag; verify GitHub refuses to run it; record, close, delete.
       Skills - security-and-hardening.
-- [ ] 12.5 Prove direct push block: `git push origin HEAD:main` with a harmless commit from a scratch branch; verify rejection; record, then drop the commit locally.
+- [x] 12.5 Prove direct push block: `git push origin HEAD:main` with a harmless commit from a scratch branch; verify rejection; record, then drop the commit locally.
       Skills - none.
-- [ ] 12.6 Document and test break-glass: add a "Break-glass" section to `README.md` with the `gh api` commands to set the `main` ruleset's enforcement to `disabled` and back to `active`, and when to use it (only for what a PR can't fix). Run the off command; verify `gh api repos/{owner}/{repo}/rules/branches/main` returns no rules. Run the on command; verify the rules are back and repeat 12.5's direct push, which must be rejected. Record both.
+- [x] 12.6 Document and test break-glass: add `.local/` to `.gitignore` and write `.local/break-glass.md` with the `gh api` commands to set the `main` ruleset's enforcement to `disabled` and back to `active`, and when to use it (only for what a PR can't fix). Run the off command; verify `gh api repos/{owner}/{repo}/rules/branches/main` returns no rules. Run the on command; verify the rules are back and repeat 12.5's direct push, which must be rejected. Record both, without the commands (evidence.md is public).
       Skills - documentation-and-adrs; security-and-hardening: re-enabling is verified, not assumed.
 - [ ] 12.7 Copy `evidence.md` into the foundation PR description as a checklist; merge the PR through the ruleset. Verify `main` CI passes after merge.
       Skills - code-review-and-quality: review the full diff before merge; git-workflow-and-versioning.
