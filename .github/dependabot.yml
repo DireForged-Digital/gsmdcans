@@ -13,6 +13,24 @@ updates:
     # minimumReleaseAge, so a brand-new release that gets pulled is never proposed.
     cooldown:
       default-days: 1
+    # The Expo SDK pins these to exact versions that are tested together, and CI
+    # doesn't build the native app, so a mismatched bump would pass CI. Upgrade
+    # them with the SDK instead: `pnpm expo install --fix`.
+    ignore:
+      - dependency-name: expo
+      - dependency-name: expo-*
+      - dependency-name: '@expo/*'
+      - dependency-name: '*-expo'
+      - dependency-name: react
+      - dependency-name: react-dom
+      - dependency-name: react-native
+      - dependency-name: react-native-*
+      - dependency-name: '@react-native/*'
+      # eslint-plugin-react and eslint-plugin-import, inside eslint-config-expo,
+      # don't support ESLint 10 yet. Minor and patch updates still come through.
+      # Remove when they do (see BACKLOG.md).
+      - dependency-name: eslint
+        update-types: ['version-update:semver-major']
   # Keeps the SHA-pinned actions in .github/workflows up to date, updating the SHA
   # and the tag comment together.
   - package-ecosystem: github-actions
