@@ -193,6 +193,7 @@ Turned on through `gh api`, not a workflow file. Nothing to pin or maintain. Blo
 - Secret scanning and push protection on.
 - Actions: default token read-only. Require actions pinned to a full SHA.
 - Ruleset on `main`: pull request required, required checks (`types`, `lint`, `test`, `rules`, `secrets`, `dependency-review`), code scanning rule (CodeQL, high or higher), block force pushes and deletion. **No bypass actors**, including the admin. Docs-only changes go through a short PR too.
+- Review, following [Solving code review at Anthropic](https://claude.dev/blog/solving-code-review-at-anthropic/) where it fits a solo, pre-release repo: a PR template that points at the OpenSpec change and asks for risk and how to revert; `/code-review` and `/security-review` run before each PR; review threads must be resolved before merge. An AI reviewer on every PR, `REVIEW.md` and a CI build check are in the backlog. Risk tiers, CODEOWNERS, merge queue and staged releases wait for a second person or the first release.
 
 Why the ruleset comes after the first push: required check names are confirmed by seeing them run once on the foundation PR. The code scanning rule comes last, after CodeQL has JS/TS on `main` to scan.
 
