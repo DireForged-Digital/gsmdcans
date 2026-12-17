@@ -100,11 +100,11 @@ Bad-example rule for every "prove" task: make the bad change on a scratch branch
 
 ## 11. Public repo and settings
 
-- [ ] 11.1 Create the public repo with `gh repo create` without pushing. Verify with `gh repo view --json visibility`.
+- [x] 11.1 Create the public repo with `gh repo create` without pushing. Verify with `gh repo view --json visibility`.
       Skills - shipping-and-launch: settings in place before code lands.
-- [ ] 11.2 Turn on secret scanning, push protection, Dependabot alerts and security updates through `gh api`. Verify by reading `security_and_analysis` back: all enabled. Record the output.
+- [x] 11.2 Turn on secret scanning, push protection, Dependabot alerts and security updates through `gh api`. Verify by reading `security_and_analysis` back: all enabled. Record the output.
       Skills - security-and-hardening.
-- [ ] 11.3 Set Actions: default workflow token read-only, PRs can't approve, require actions pinned to full SHA. Verify by reading the settings back.
+- [x] 11.3 Set Actions: default workflow token read-only, PRs can't approve, require actions pinned to full SHA. Verify by reading the settings back.
       Skills - security-and-hardening; ci-cd-and-automation.
 - [ ] 11.4 Push `main`, push `project-foundation`, open the foundation PR (not draft). Verify `types`, `lint`, `test`, `rules`, `secrets` and `dependency-review` all run and pass; note the exact check names.
       Skills - git-workflow-and-versioning.

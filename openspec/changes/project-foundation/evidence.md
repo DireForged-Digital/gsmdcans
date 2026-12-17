@@ -133,3 +133,17 @@ Bad example: an untracked `leak-probe.txt` with a random, made-up token in GitHu
 ## Commits (10.4)
 
 Six conventional commits on `project-foundation`: scaffold, lint and Prettier, app variants, Firestore rules, CI, docs. Lefthook ran `format` then `secrets` on each, all passed. On the final commit, `pnpm check` exit 0 (8 unit tests, 6 rules tests) and `betterleaks git --log-opts="--all"` found no leaks.
+
+## Public repo (11.1)
+
+An earlier `DireForged-Digital/gsmdcans` held one unrelated placeholder commit (an 11-byte README), with secret scanning and push protection off. Deleted and recreated empty, so settings land before code and `main` never needs a force push.
+
+`gh repo view --json visibility,isEmpty`: `PUBLIC`, `isEmpty: true`. `origin` is `https://github.com/DireForged-Digital/gsmdcans.git`.
+
+## Security settings (11.2)
+
+`security_and_analysis` read back: `secret_scanning` enabled, `secret_scanning_push_protection` enabled, `dependabot_security_updates` enabled. `vulnerability-alerts`: enabled. `automated-security-fixes`: `{"enabled":true,"paused":false}`. The temporary `delete_repo` token scope is removed.
+
+## Actions settings (11.3)
+
+`actions/permissions`: `{"enabled":true,"allowed_actions":"all","sha_pinning_required":true}`. `actions/permissions/workflow`: `{"default_workflow_permissions":"read","can_approve_pull_request_reviews":false}`. Set on the repo, not only inherited from the org.
