@@ -1,10 +1,10 @@
 # Constraints
 
-Last reviewed: 2026-12-14
+Last reviewed: 2026-12-17
 
 The quality and security bar for this project. Don't weaken it to make a change pass.
 
-**Status:** the secrets check on commit is live. The `project-foundation` change sets up the rest and proves each one fails on a bad example.
+**Status:** every check below is live, and each one that blocks was proven to fail on a bad example first (PRs #2–#9 and #17, and the commit hook locally). Two exceptions: changed-lines coverage starts with the first feature change, and push protection is on but untested, since proving it means pushing a real-format token. The `main` ruleset requires every CI check and the code scanning result, and has no bypass.
 
 ## Security
 
@@ -26,6 +26,7 @@ The quality and security bar for this project. Don't weaken it to make a change 
 - Workflows that run code from a pull request get no secrets. Don't use `pull_request_target`.
 - Workflow tokens are read-only unless a job needs more.
 - Pin actions to a full commit SHA.
+- A pull request runs its own copy of the workflows, so one that edits `.github/` can weaken its own checks. Review those diffs line by line.
 
 ## Dependencies
 
@@ -44,17 +45,20 @@ The quality and security bar for this project. Don't weaken it to make a change 
 | Check | Bar | Checked by | Runs | On failure |
 |---|---|---|---|---|
 | Types | Zero errors | `pnpm typecheck` | Local, CI | Block |
-| Lint | Zero errors | `pnpm lint` | Local, CI | Block |
+| Lint | Zero errors | `pnpm lint`: `eslint-config-expo`, typescript-eslint strict and stylistic (type-checked), sonarjs, jsdoc, eslint-comments, Prettier | Local, CI | Block |
 | Firestore rules | Every rule has an allow test and a deny test | `pnpm test:rules` | Local, CI | Block |
-| Tests | All pass | `pnpm test` | Local, CI | Block |
-| Coverage | 80% of changed lines | `pnpm test:coverage` | CI | Warn for the first two weeks, then block |
+| Unit tests | All pass | `pnpm test` | Local, CI | Block |
+| Coverage | 80% of changed lines | `pnpm test:coverage` | CI | Warn for two weeks from the first feature change, then block |
 | Secrets | None | betterleaks, run by lefthook (`lefthook.yml`) | Commit | Block |
 | Secrets | None | GitHub push protection and secret scanning | Push | Block |
-| Code security | Nothing high or critical | GitHub CodeQL | Pull request | Block |
+| Secrets | None in the full history | betterleaks in CI (`secrets` job) | Pull request, push to `main` | Block |
+| Code security | Nothing high or critical | GitHub CodeQL, default setup (JavaScript/TypeScript, Actions) | Pull request | Block |
 | New dependencies | No known high or critical vulnerabilities | GitHub dependency review | Pull request | Block |
 | Existing dependencies | No known high or critical vulnerabilities | GitHub Dependabot | Ongoing | Fix before release |
 
 Local checks take 90 seconds at most in total. Slower ones move to CI.
+
+CodeQL caught `eval` of a URL value as critical and blocked the PR (#17). It missed the same value written into a `<script>` element's text, so don't rely on it alone for that pattern.
 
 Accessibility and performance checks come with the first real screens.
 
@@ -64,7 +68,6 @@ The goal is a full testing pyramid: many fast tests at the bottom, few slow ones
 
 | Type | What it proves | Add it when |
 |---|---|---|
-| Unit | One piece of logic works | The first logic is written |
 | Property | Logic holds for many generated inputs | Logic has many input combinations, such as dates, time zones, sorting or spreadsheet import |
 | Integration | Our code works with Firebase | The first feature reads or writes Firestore |
 | UI | A screen shows the right thing and responds to input | The first real screen is built |

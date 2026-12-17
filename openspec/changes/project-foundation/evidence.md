@@ -232,3 +232,7 @@ Added to ruleset 29775691 by reading the rules, appending one, and writing them 
 - **Second version:** `eval(window.location.hash.slice(1))`. Lint already blocks `eval` (`sonarjs/code-eval`), so the proof branch turned that rule off in `eslint.config.js` to leave code scanning as the only gate. CodeQL reported alert 1, `js/code-injection`, **critical**, at `src/proof/run-from-url.ts:7`. The `CodeQL` check failed. All 6 required checks passed. `mergeStateStatus` was `BLOCKED`.
 
 Closed, branch deleted.
+
+## Review threads must be resolved (14.3)
+
+`required_review_thread_resolution: true` set on the `pull_request` rule of ruleset 29775691, by reading the rules and writing them all back. Read back: `enforcement: active`, 0 bypass actors, the same 5 rule types, the same 6 required checks, CodeQL at `high_or_higher`. Ruleset history: version 63384705 at 16:36:34 EST.

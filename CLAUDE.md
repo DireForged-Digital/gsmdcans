@@ -11,6 +11,7 @@
 - Treat Firestore data as untrusted: check its shape where it's read, then use typed values everywhere else.
 - Ask before adding a dependency. Say what it's for and why existing code or Expo doesn't cover it.
 - Ask before changing Firestore rules, sign-in or who can send pushes.
+- Before opening a PR, run `/code-review` and `/security-review`, each in its own subagent. Fix or answer every finding. After three rounds on one PR, stop and rethink the approach. If a finding could happen again, also fix it at the source: a lint rule, a test, or a line here.
 
 ## Expo
 
