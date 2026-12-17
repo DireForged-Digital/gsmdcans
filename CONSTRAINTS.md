@@ -77,5 +77,6 @@ Mutation testing checks the tests themselves, so it isn't a pyramid layer. Run i
 
 | Rule | Path | Reason | Owner | Expires |
 |---|---|---|---|---|
+| `minimumReleaseAge` one day | `pnpm-workspace.yaml` (`minimumReleaseAgeExclude: firebase-tools@16.0.0`) | 16.0.0 fixes 21 high `tar` advisories that block dependency review; published 2026-12-16 22:11 UTC | alyssa-nash | 2026-12-17 22:11 UTC |
 
 Exceptions last 90 days at most.
