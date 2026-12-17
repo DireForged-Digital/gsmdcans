@@ -50,7 +50,7 @@ The quality and security bar for this project. Don't weaken it to make a change 
 | Coverage | 80% of changed lines | `pnpm test:coverage` | CI | Warn for the first two weeks, then block |
 | Secrets | None | betterleaks, run by lefthook (`lefthook.yml`) | Commit | Block |
 | Secrets | None | GitHub push protection and secret scanning | Push | Block |
-| Code security | Nothing high or critical | GitHub CodeQL (planned: task group 13, not yet running) | Pull request | Block |
+| Code security | Nothing high or critical | GitHub CodeQL | Pull request | Block |
 | New dependencies | No known high or critical vulnerabilities | GitHub dependency review | Pull request | Block |
 | Existing dependencies | No known high or critical vulnerabilities | GitHub Dependabot | Ongoing | Fix before release |
 

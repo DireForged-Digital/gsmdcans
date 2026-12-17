@@ -130,11 +130,11 @@ Bad-example rule for every "prove" task: make the bad change on a scratch branch
 
 ## 13. CodeQL
 
-- [ ] 13.1 Turn on CodeQL default setup for JavaScript/TypeScript through `gh api`; verify the first scan on `main` completes.
+- [x] 13.1 Turn on CodeQL default setup for JavaScript/TypeScript and Actions through `gh api`; verify the first scan on `main` completes.
       Skills - security-and-hardening.
-- [ ] 13.2 Add the code scanning rule (CodeQL, security alerts high or higher) to the `main` ruleset; verify by reading the ruleset back.
+- [x] 13.2 Add the code scanning rule (CodeQL, security alerts high or higher) to the `main` ruleset; verify by reading the ruleset back.
       Skills - ci-cd-and-automation.
-- [ ] 13.3 Prove: draft PR that runs untrusted input as code (for example `eval` of a URL query value); verify CodeQL reports high or critical and the PR is blocked; record, close, delete.
+- [x] 13.3 Prove: draft PR that runs untrusted input as code (for example `eval` of a URL query value); verify CodeQL reports high or critical and the PR is blocked; record, close, delete.
       Skills - security-and-hardening.
 
 ## 14. Close out

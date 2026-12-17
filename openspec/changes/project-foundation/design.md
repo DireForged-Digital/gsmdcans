@@ -181,6 +181,8 @@ Why in CI as well as the hook: the hook only runs where someone ran `lefthook in
 
 Turned on through `gh api`, not a workflow file. Nothing to pin or maintain. Blocking comes from the ruleset's code scanning rule at "high or higher".
 
+- Languages: `javascript-typescript` and `actions`. `actions` scans `.github/workflows/` for injection and token misuse, since CI is part of the attack surface.
+- Query suite: `default`. `extended` adds lower-precision queries, so more noise for one reviewer.
 - Alternative: advanced setup workflow. Rejected: only needed for custom queries or builds. JS/TS needs neither.
 
 ### Dependency review: workflow

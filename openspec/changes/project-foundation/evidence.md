@@ -215,3 +215,20 @@ Findings from the code and security review subagents. Each fix was checked again
 - **Doc nits.** design.md says five jobs. CONSTRAINTS says `pnpm typecheck` and marks CodeQL as planned for group 13. Duplicate `.gitignore` line removed.
 
 `pnpm check` exit 0. `openspec validate project-foundation --strict` passes.
+
+## CodeQL default setup (13.1)
+
+Turned on through `gh api` with `query_suite=default` and languages `javascript-typescript` and `actions`. First scan on `main`: run 50148989848, `completed success`. Analyses stored for both languages on `refs/heads/main`, 0 results each. The next PR (#15) was scanned too: both analyses on `refs/pull/15/head`, 0 results.
+
+## Code scanning rule on `main` (13.2)
+
+Added to ruleset 29775691 by reading the rules, appending one, and writing them all back. Read back: `enforcement: active`, 0 bypass actors, rules `deletion`, `non_fast_forward`, `pull_request`, `required_status_checks`, `code_scanning`. The new rule: tool `CodeQL`, `security_alerts_threshold: high_or_higher`, `alerts_threshold: errors`. The 6 required checks are unchanged. Ruleset history: version 63378645 at 15:51:06 EST.
+
+## Code scanning blocks injection (13.3)
+
+[#17](https://github.com/DireForged-Digital/gsmdcans/pull/17), a draft, in two steps:
+
+- **First version:** the URL hash written into a `<script>` element's `text`. Types, lint and tests passed. CodeQL ran and reported nothing, and the PR was `CLEAN`. CodeQL's default suite doesn't treat that pattern as code injection, so it's a known gap.
+- **Second version:** `eval(window.location.hash.slice(1))`. Lint already blocks `eval` (`sonarjs/code-eval`), so the proof branch turned that rule off in `eslint.config.js` to leave code scanning as the only gate. CodeQL reported alert 1, `js/code-injection`, **critical**, at `src/proof/run-from-url.ts:7`. The `CodeQL` check failed. All 6 required checks passed. `mergeStateStatus` was `BLOCKED`.
+
+Closed, branch deleted.
