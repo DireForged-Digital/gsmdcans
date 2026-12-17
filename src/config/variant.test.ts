@@ -22,6 +22,10 @@ describe('resolveVariant', () => {
     expect(() => resolveVariant('staging')).toThrow(/development.*production/);
   });
 
+  it('rejects an empty variant instead of falling back to development', () => {
+    expect(() => resolveVariant('')).toThrow(/development.*production/);
+  });
+
   it.each(['name', 'bundleIdentifier', 'androidPackage', 'scheme'] as const)(
     'gives each variant its own %s, so both install side by side',
     (field) => {

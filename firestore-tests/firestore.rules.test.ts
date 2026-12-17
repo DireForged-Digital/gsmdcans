@@ -59,4 +59,30 @@ describe('catch-all deny', () => {
     await expect(nested.get()).rejects.toMatchObject(DENIED);
     await expect(nested.set({ name: 'Nested' })).rejects.toMatchObject(DENIED);
   });
+
+  it('denies signed-out writes', async () => {
+    const db = env.unauthenticatedContext().firestore();
+    await expect(db.doc('events/e2').set({ name: 'New' })).rejects.toMatchObject(DENIED);
+    await expect(db.doc('events/e1').update({ name: 'Changed' })).rejects.toMatchObject(DENIED);
+    await expect(db.doc('events/e1').delete()).rejects.toMatchObject(DENIED);
+  });
+
+  // Queries are checked as `list`, separately from single-document `get`.
+  it('denies listing a collection', async () => {
+    const db = env.authenticatedContext('alice').firestore();
+    await expect(db.collection('events').get()).rejects.toMatchObject(DENIED);
+  });
+
+  it('denies a collection-group query', async () => {
+    const db = env.authenticatedContext('alice').firestore();
+    await expect(db.collectionGroup('attendees').get()).rejects.toMatchObject(DENIED);
+  });
+
+  // A user's own document is the usual first exception, so check it's closed too.
+  it('denies reading and writing your own user document', async () => {
+    const db = env.authenticatedContext('alice').firestore();
+    const own = db.doc('users/alice');
+    await expect(own.get()).rejects.toMatchObject(DENIED);
+    await expect(own.set({ name: 'Alice' })).rejects.toMatchObject(DENIED);
+  });
 });

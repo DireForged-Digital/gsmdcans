@@ -10,7 +10,7 @@ const prettierRecommended = require('eslint-plugin-prettier/recommended');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/', 'web-build/', '.expo/', 'android/', 'ios/'],
+    ignores: ['dist/', 'web-build/', '.expo/', 'android/', 'ios/', 'coverage/'],
   },
   {
     files: ['**/*.{ts,tsx}'],

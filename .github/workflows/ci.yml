@@ -111,6 +111,17 @@ jobs:
           curl -fsSLO "https://github.com/betterleaks/betterleaks/releases/download/v${BETTERLEAKS_VERSION}/${file}"
           echo "${BETTERLEAKS_SHA256}  ${file}" | sha256sum --check
           tar -xzf "$file" betterleaks
+      # betterleaks always reads an ignore file from the repo, even with -i, so a
+      # PR could add one and hide a secret without a visible marker. Fail instead.
+      # Inline `betterleaks:allow` markers stay allowed: they show in the diff.
+      - name: Refuse ignore files
+        run: |
+          for f in .betterleaksignore .gitleaksignore; do
+            if [ -e "$f" ]; then
+              echo "::error file=$f::$f would hide findings from the secrets scan. Remove it."
+              exit 1
+            fi
+          done
       # --redact hides the secret's value in the log; --verbose shows file and line.
       # Exits 1 on any finding, which fails the job.
       - run: ./betterleaks git --redact --verbose --no-banner

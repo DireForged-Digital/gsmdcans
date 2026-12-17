@@ -158,7 +158,7 @@ Tests cover signed-out read, signed-in read, write and a nested path, per the sp
 
 `minimumReleaseAge: 1440` (one day), `allowBuilds` per package, lockfile committed, `packageManager` pinned in `package.json`. CI uses `--frozen-lockfile`.
 
-### CI: one workflow, six jobs
+### CI: one workflow, five jobs
 
 `.github/workflows/ci.yml`, on `pull_request` and `push` to `main`. Jobs `types`, `lint`, `test`, `rules`, `secrets`. Separate jobs so a failure names the check, and so each is a separate required check. Top-level `permissions: contents: read`. Every action pinned to a full SHA with the tag in a comment. Tools come from `jdx/mise-action` and `mise.toml`; `rules` gets Java 25 through `mise exec`. No `pull_request_target`, no secrets.
 
@@ -168,6 +168,10 @@ Tests cover signed-out read, signed-in read, write and a nested path, per the sp
 - `secrets` downloads betterleaks 1.10.1, the version the commit hook uses (Homebrew), and checks its SHA-256 before running it. Releases ship `checksums.txt` and a sigstore bundle. The hard-coded hash pins the exact binary without adding cosign. 2.x exists: upgrade the hook and CI together.
 
 `secrets` checks out full history (`fetch-depth: 0`) and runs `betterleaks git` over all of it, with the same config and allowlist as the commit hook. Full history, not just the PR's commits: the repo is small, and it needs no base-ref logic. betterleaks is installed from a pinned release with its checksum verified, or through an official action pinned to a SHA if one exists. Check at implementation.
+
+`secrets` fails if the repo has a `.betterleaksignore` or `.gitleaksignore`. betterleaks reads one from the scan folder even when `-i` points elsewhere (tested on 1.10.1), so a PR could hide a finding by fingerprint with nothing visible in the diff. Inline `betterleaks:allow` markers stay allowed, because the spec needs them for the Firebase web key and they show in the diff.
+
+- Alternative: `--ignore-gitleaks-allow`. Rejected: it also drops `betterleaks:allow`, which breaks the "Allowed public value passes" scenario.
 
 Why in CI as well as the hook: the hook only runs where someone ran `lefthook install`. Forks, fresh clones and GitHub's web editor skip it. Push protection only knows partner token formats, so generic keys get through.
 

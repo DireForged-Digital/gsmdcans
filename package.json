@@ -47,7 +47,7 @@
     "ios": "sh scripts/native.sh ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "lint": "expo lint",
+    "lint": "expo lint .",
     "format": "prettier --write .",
     "test": "jest",
     "test:coverage": "jest --coverage",

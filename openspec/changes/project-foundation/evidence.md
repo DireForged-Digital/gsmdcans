@@ -203,3 +203,15 @@ The steps are in a local, gitignored note, not in this repo.
 - The ruleset's version history records both changes, by a user: v63360441 `disabled` at 13:55:39, v63360445 `active` at 13:55:40 (EST), after v63233159, the creation.
 - An earlier attempt left no version in the history, so a switch is only counted once the history shows it.
 - After re-enabling, a direct push to `main` was rejected again: `GH013`, "Changes must be made through a pull request", "6 of 6 required status checks are expected". Remote `main` unchanged.
+
+## Review fixes before merge
+
+Findings from the code and security review subagents. Each fix was checked against a bad example.
+
+- **Lint covered only `src/`, `app/` and `components/`.** `pnpm lint` is now `expo lint .`. A throwaway unused variable in the root and in `firestore-tests/` gave 2 `no-unused-vars` errors, exit 1. Files removed, exit 0. `coverage/` added to ESLint's ignores.
+- **An empty `APP_VARIANT` reached `prebuild --clean`.** `scripts/native.sh` now stops first: `APP_VARIANT= sh scripts/native.sh ios` prints "APP_VARIANT is empty…", exit 1. A missing or unknown platform prints the usage line, exit 1. `resolveVariant('')` already threw; a new test guards it, and it fails when `??` is swapped for `||` (1 failed, 8 passed), then passes once restored.
+- **A committed ignore file could hide a secret from CI.** In a scratch repo, a `.betterleaksignore` holding the finding's fingerprint turned exit 1 into exit 0, even with `-i /dev/null`, `-i <empty folder>` or `-i <missing file>`. The `secrets` job now fails if `.betterleaksignore` or `.gitleaksignore` exists: with the file present the guard exits 1; without it the guard exits 0 and the scan exits 1.
+- **Rules tests missed signed-out writes, queries and other collections.** 4 tests added. Against rules with four holes (`list` on `events`, signed-out writes on `events`, a collection-group `list` on `attendees`, owner access on `users/{uid}`), exactly the 4 new tests failed and the 6 old ones passed. Restored `firestore.rules`: 10 of 10 pass.
+- **Doc nits.** design.md says five jobs. CONSTRAINTS says `pnpm typecheck` and marks CodeQL as planned for group 13. Duplicate `.gitignore` line removed.
+
+`pnpm check` exit 0. `openspec validate project-foundation --strict` passes.

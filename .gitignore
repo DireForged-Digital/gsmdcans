@@ -31,6 +31,3 @@ ios/
 *.p8
 *.p12
 *.mobileprovision
-
-# Personal Claude Code settings
-.claude/settings.local.json

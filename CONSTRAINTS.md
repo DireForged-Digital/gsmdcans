@@ -43,14 +43,14 @@ The quality and security bar for this project. Don't weaken it to make a change 
 
 | Check | Bar | Checked by | Runs | On failure |
 |---|---|---|---|---|
-| Types | Zero errors | `pnpm tsc --noEmit` | Local, CI | Block |
+| Types | Zero errors | `pnpm typecheck` | Local, CI | Block |
 | Lint | Zero errors | `pnpm lint` | Local, CI | Block |
 | Firestore rules | Every rule has an allow test and a deny test | `pnpm test:rules` | Local, CI | Block |
 | Tests | All pass | `pnpm test` | Local, CI | Block |
 | Coverage | 80% of changed lines | `pnpm test:coverage` | CI | Warn for the first two weeks, then block |
 | Secrets | None | betterleaks, run by lefthook (`lefthook.yml`) | Commit | Block |
 | Secrets | None | GitHub push protection and secret scanning | Push | Block |
-| Code security | Nothing high or critical | GitHub CodeQL | Pull request | Block |
+| Code security | Nothing high or critical | GitHub CodeQL (planned: task group 13, not yet running) | Pull request | Block |
 | New dependencies | No known high or critical vulnerabilities | GitHub dependency review | Pull request | Block |
 | Existing dependencies | No known high or critical vulnerabilities | GitHub Dependabot | Ongoing | Fix before release |
 
