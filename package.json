@@ -29,6 +29,7 @@
     "firebase-tools": "16.0.0",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.16",
+    "lodash": "4.17.20",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0"

@@ -306,6 +306,9 @@ importers:
       jest-expo:
         specifier: ~58.0.16
         version: 58.0.16(@babel/core@7.29.19(supports-color@8.1.1))(@react-native/jest-preset@0.88.2(@babel/core@7.29.19(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1))(@types/react@19.3.4)(expo@58.1.3)(jest@30.5.2(@types/node@26.6.12)(supports-color@8.1.1))(react-native@0.88.2(@babel/core@7.29.19(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)
+      lodash:
+        specifier: 4.17.20
+        version: 4.17.20
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
@@ -4891,6 +4894,9 @@ packages:
 
   lodash.throttle@4.1.1:
     resolution: {integrity: sha512-wIkUCfVKpVsWo3JSZlc+8MB5it+2AN5W8J7YVMST30UrvcQNZ1Okbj+rbVniijTWE6FGYy4XJq/rHkas8qJMLQ==}
+
+  lodash@4.17.20:
+    resolution: {integrity: sha512-PlhdFcillOINfeV7Ni6oF1TAEayyZBoZ8bcshTHqOYJYlrqzRK5hagpagky5o4HfCzzd1TRkXPMFq6cKk9rGmA==}
 
   lodash@4.18.1:
     resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
@@ -12552,6 +12558,8 @@ snapshots:
   lodash.snakecase@4.1.1: {}
 
   lodash.throttle@4.1.1: {}
+
+  lodash@4.17.20: {}
 
   lodash@4.18.1: {}
 
