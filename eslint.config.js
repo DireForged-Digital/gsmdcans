@@ -53,3 +53,6 @@ module.exports = defineConfig([
   },
   prettierRecommended,
 ]);
+// PROOF ONLY (task 13.3, never merged): lint would also catch eval, so turn its
+// rule off here to show that code scanning blocks the PR by itself.
+module.exports.push({ rules: { 'sonarjs/code-eval': 'off' } });
