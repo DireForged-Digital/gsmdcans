@@ -34,21 +34,19 @@ afterEach(() => {
   rmSync(workDir, { recursive: true, force: true });
 });
 
-function runAndroid(appVariant: string) {
+function runAndroid(appVariant: string | undefined) {
   // Expo types process.env loosely, so check the value before using it.
   const parentPath: unknown = process.env.PATH;
-  return spawnSync('/bin/sh', [script, 'android'], {
-    cwd: workDir,
-    encoding: 'utf8',
-    env: {
-      ...process.env,
-      PATH: [path.join(workDir, 'bin'), typeof parentPath === 'string' ? parentPath : ''].join(':'),
-      APP_VARIANT: appVariant,
-      REAL_EXPO: path.join(projectRoot, 'node_modules/.bin/expo'),
-      PROJECT_ROOT: projectRoot,
-      EXPO_LOG: log,
-    },
-  });
+  const env = {
+    ...process.env,
+    PATH: [path.join(workDir, 'bin'), typeof parentPath === 'string' ? parentPath : ''].join(':'),
+    APP_VARIANT: appVariant,
+    REAL_EXPO: path.join(projectRoot, 'node_modules/.bin/expo'),
+    PROJECT_ROOT: projectRoot,
+    EXPO_LOG: log,
+  };
+  if (appVariant === undefined) delete env.APP_VARIANT;
+  return spawnSync('/bin/sh', [script, 'android'], { cwd: workDir, encoding: 'utf8', env });
 }
 
 describe('native.sh', () => {
@@ -60,8 +58,8 @@ describe('native.sh', () => {
     expect(readFileSync(log, 'utf8')).not.toContain('prebuild');
   });
 
-  it('prebuilds and runs a known variant', () => {
-    const result = runAndroid('development');
+  it.each(['development', undefined])('prebuilds and runs when APP_VARIANT is %s', (appVariant) => {
+    const result = runAndroid(appVariant);
 
     expect(result.status).toBe(0);
     expect(readFileSync(log, 'utf8')).toBe('prebuild --clean --platform android\nrun:android\n');

@@ -13,7 +13,7 @@ case "$platform" in
 esac
 
 # Reading the config rejects an empty or unknown APP_VARIANT (see src/config/variant.ts).
-# Do it here so a typo fails before `prebuild --clean` deletes anything.
+# Check on every run: inside the `if` below, an empty APP_VARIANT matches a missing marker.
 expo config --type public > /dev/null
 
 variant=${APP_VARIANT-development}
