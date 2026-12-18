@@ -28,12 +28,12 @@ updates:
       - dependency-name: '@react-native/*'
       # eslint-plugin-react and eslint-plugin-import, inside eslint-config-expo,
       # don't support ESLint 10 yet. Minor and patch updates still come through.
-      # Remove when they do (see BACKLOG.md).
+      # Remove when they do. Track jsx-eslint/eslint-plugin-react#3977.
       - dependency-name: eslint
         update-types: ['version-update:semver-major']
       # typescript-eslint, inside eslint-config-expo, doesn't support TypeScript 7
-      # yet, so `expo lint` crashes on it (closed PR #16). Remove when it does (see
-      # BACKLOG.md).
+      # yet, so `expo lint` crashes on it (closed PR #16). Remove when it does.
+      # Track typescript-eslint/typescript-eslint#10940.
       - dependency-name: typescript
         update-types: ['version-update:semver-major']
   # Keeps the SHA-pinned actions in .github/workflows up to date, updating the SHA
