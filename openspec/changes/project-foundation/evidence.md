@@ -232,3 +232,7 @@ Added to ruleset 29775691 by reading the rules, appending one, and writing them 
 - **Second version:** `eval(window.location.hash.slice(1))`. Lint already blocks `eval` (`sonarjs/code-eval`), so the proof branch turned that rule off in `eslint.config.js` to leave code scanning as the only gate. CodeQL reported alert 1, `js/code-injection`, **critical**, at `src/proof/run-from-url.ts:7`. The `CodeQL` check failed. All 6 required checks passed. `mergeStateStatus` was `BLOCKED`.
 
 Closed, branch deleted.
+
+## Release-age exception removed
+
+On 2026-12-17, removing `minimumReleaseAgeExclude: firebase-tools@16.0.0` before the deadline failed with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, so the exception stayed. On 2026-12-18 20:01 UTC, after the deadline, it was removed from `pnpm-workspace.yaml` and from the Exceptions table: `pnpm install --frozen-lockfile` printed "Lockfile passes supply-chain policies", the lockfile was unchanged, and `pnpm check` passed. No exceptions remain.

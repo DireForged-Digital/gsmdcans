@@ -1,9 +1,5 @@
 minimumReleaseAge: 1440
 
-# Temporary: firebase-tools 16.0.0 fixes 21 high tar advisories. Remove after 2026-12-17 22:11 UTC.
-minimumReleaseAgeExclude:
-  - firebase-tools@16.0.0
-
 # Install scripts, approved one package at a time (CONSTRAINTS.md).
 allowBuilds:
   # Postinstall copies FIREBASE_WEBAPP_CONFIG into the package for App Hosting auto-init; unused, config is passed in code.
