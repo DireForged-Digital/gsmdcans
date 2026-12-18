@@ -13,4 +13,7 @@ When you start an item, remove it from here in the same commit.
 
 ## Later
 
+- **Nightly review of existing code** as a scheduled task, once there's real app code. Catches old bugs that PR review never saw. Source: [Solving code review at Anthropic](https://claude.dev/blog/solving-code-review-at-anthropic/).
+- **Feature flags and staged releases** at the first release: internal first, then EAS Update channels, with one-step rollback. Source: [Solving code review at Anthropic](https://claude.dev/blog/solving-code-review-at-anthropic/).
+- **Missed bugs become an eval set** after the first revert or incident. Score every change to the reviewer's prompt, tools or model against it. Source: [Solving code review at Anthropic](https://claude.dev/blog/solving-code-review-at-anthropic/).
 - **Move to ESLint 10** once `eslint-plugin-react` and `eslint-plugin-import` (both inside `eslint-config-expo`) support it. Track jsx-eslint/eslint-plugin-react#3977. Then remove the ESLint major ignore from `.github/dependabot.yml`. ESLint 9 is end-of-life since 2026-08-06, but it's a dev tool only.

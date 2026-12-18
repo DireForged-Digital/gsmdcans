@@ -25,6 +25,8 @@ exclude = ["openspec/changes/archive/**"]
 "**/commands/*.md" = ["MD041"]
 "**/agents/*.md" = ["MD041"]
 "**/evals/**/*.md" = ["MD041"]
+# GitHub shows the PR title above the body → the template starts at `##`
+".github/pull_request_template.md" = ["MD041"]
 
 # ── Headings ─────────────────────────────
 

@@ -143,7 +143,7 @@ Bad-example rule for every "prove" task: make the bad change on a scratch branch
       Skills - documentation-and-adrs.
 - [ ] 14.2 In the same docs PR, add `.github/pull_request_template.md`: change name and folder, review order (proposal, specs, code), how it was verified, risk, how to revert, checklist. Add to `CLAUDE.md`: run `/code-review` and `/security-review` before opening a PR. Verify the template pre-fills a new PR.
       Skills - documentation-and-adrs; code-review-and-quality.
-- [ ] 14.3 Turn on `required_review_thread_resolution` in the `main` ruleset; verify by reading it back.
+- [x] 14.3 Turn on `required_review_thread_resolution` in the `main` ruleset; verify by reading it back.
       Skills - ci-cd-and-automation.
 
 ## Workflow follow-up
