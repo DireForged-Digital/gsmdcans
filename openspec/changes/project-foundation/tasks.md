@@ -125,7 +125,7 @@ Bad-example rule for every "prove" task: make the bad change on a scratch branch
       Skills - none.
 - [x] 12.6 Document and test break-glass: add `.local/` to `.gitignore` and write `.local/break-glass.md` with the `gh api` commands to set the `main` ruleset's enforcement to `disabled` and back to `active`, and when to use it (only for what a PR can't fix). Run the off command; verify `gh api repos/{owner}/{repo}/rules/branches/main` returns no rules. Run the on command; verify the rules are back and repeat 12.5's direct push, which must be rejected. Record both, without the commands (evidence.md is public).
       Skills - documentation-and-adrs; security-and-hardening: re-enabling is verified, not assumed.
-- [ ] 12.7 Copy `evidence.md` into the foundation PR description as a checklist; merge the PR through the ruleset. Verify `main` CI passes after merge.
+- [x] 12.7 Copy `evidence.md` into the foundation PR description as a checklist; merge the PR through the ruleset. Verify `main` CI passes after merge.
       Skills - code-review-and-quality: review the full diff before merge; git-workflow-and-versioning.
 
 ## 13. CodeQL
