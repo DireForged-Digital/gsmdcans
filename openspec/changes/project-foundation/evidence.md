@@ -233,6 +233,14 @@ Added to ruleset 29775691 by reading the rules, appending one, and writing them 
 
 Closed, branch deleted.
 
+## Review threads must be resolved (14.3)
+
+`required_review_thread_resolution: true` set on the `pull_request` rule of ruleset 29775691, by reading the rules and writing them all back. Read back: `enforcement: active`, 0 bypass actors, the same 5 rule types, the same 6 required checks, CodeQL at `high_or_higher`. Ruleset history: version 63384705 at 16:36:34 EST.
+
+## Close-out docs merged through the ruleset (14.1, 14.2)
+
+[#19](https://github.com/DireForged-Digital/gsmdcans/pull/19) merged as `32edfdfd`, after both reviews ran in subagents (0 Important each) and all required checks passed. `rumdl check .` passed. GitHub's community profile lists `.github/pull_request_template.md` as the repo's pull request template, so new PRs opened on GitHub start from it.
+
 ## Release-age exception removed
 
 On 2026-12-17, removing `minimumReleaseAgeExclude: firebase-tools@16.0.0` before the deadline failed with `ERR_PNPM_MINIMUM_RELEASE_AGE_VIOLATION`, so the exception stayed. On 2026-12-18 20:01 UTC, after the deadline, it was removed from `pnpm-workspace.yaml` and from the Exceptions table: `pnpm install --frozen-lockfile` printed "Lockfile passes supply-chain policies", the lockfile was unchanged, and `pnpm check` passed. No exceptions remain.

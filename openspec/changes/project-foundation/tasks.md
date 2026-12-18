@@ -139,11 +139,11 @@ Bad-example rule for every "prove" task: make the bad change on a scratch branch
 
 ## 14. Close out
 
-- [ ] 14.1 In a short docs PR, update `CONSTRAINTS.md`: status line says all checks are live and proven except changed-lines coverage (deferred to the first feature change); add a Secrets row (betterleaks in CI, pull request and push to `main`, Block); name the lint rule sets, including Prettier, in the Lint row; move Unit out of Planned tests; add the CodeQL evidence. The bar only gets stricter. Verify `rumdl check .` passes and the PR merges through the ruleset.
+- [x] 14.1 In a short docs PR, update `CONSTRAINTS.md`: status line says all checks are live and proven except changed-lines coverage (deferred to the first feature change); add a Secrets row (betterleaks in CI, pull request and push to `main`, Block); name the lint rule sets, including Prettier, in the Lint row; move Unit out of Planned tests; add the CodeQL evidence. The bar only gets stricter. Verify `rumdl check .` passes and the PR merges through the ruleset.
       Skills - documentation-and-adrs.
-- [ ] 14.2 In the same docs PR, add `.github/pull_request_template.md`: change name and folder, review order (proposal, specs, code), how it was verified, risk, how to revert, checklist. Add to `CLAUDE.md`: run `/code-review` and `/security-review` before opening a PR. Verify the template pre-fills a new PR.
+- [x] 14.2 In the same docs PR, add `.github/pull_request_template.md`: change name and folder, review order (proposal, specs, code), how it was verified, risk, how to revert, checklist. Add to `CLAUDE.md`: run `/code-review` and `/security-review` before opening a PR. Verify the template pre-fills a new PR.
       Skills - documentation-and-adrs; code-review-and-quality.
-- [ ] 14.3 Turn on `required_review_thread_resolution` in the `main` ruleset; verify by reading it back.
+- [x] 14.3 Turn on `required_review_thread_resolution` in the `main` ruleset; verify by reading it back.
       Skills - ci-cd-and-automation.
 
 ## Workflow follow-up
