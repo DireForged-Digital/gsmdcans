@@ -1,4 +1,9 @@
+# Exact versions only, so local and CI run the same tools and CI's cache key stays stable.
 [tools]
 node = "26.15.0"
 pnpm = "12.29.0"
-java = "temurin-17"
+# 17 is the default, for Android builds. 25 is only for the Firestore emulator:
+# `pnpm test:rules` selects it, so bump that script with it.
+java = ["temurin-17.0.21.1+2", "temurin-25.0.5.1+2.0.LTS"]
+# The commit hook's secrets scanner. Bump with BETTERLEAKS_VERSION in ci.yml.
+betterleaks = "1.10.1"

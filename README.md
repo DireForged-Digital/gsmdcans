@@ -7,7 +7,7 @@ App for attendees and organizers of the GSMDCA National Specialty.
 Once per machine:
 
 ```sh
-brew install mise lefthook betterleaks
+brew install mise lefthook
 ```
 
 Once per clone:
@@ -42,5 +42,5 @@ APP_VARIANT=production pnpm android
 pnpm test:rules
 ```
 
-- The emulator needs Java 25. The repo default stays Java 17 for Android builds: mise uses 25 for this command only and installs it on first run.
+- The emulator needs Java 25. The repo default stays Java 17 for Android builds: `mise install` installs both, and mise uses 25 for this command only.
 - Every new `allow` rule needs two tests: one that shows the allowed access works, and one that shows a nearby access is still denied.

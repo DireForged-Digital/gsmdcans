@@ -31,8 +31,10 @@ jobs:
         with:
           # Don't leave the token in .git/config, where later steps could read it.
           persist-credentials: false
-      # Node and pnpm at the versions in mise.toml, the same as local. Java 17 is
-      # only for Android builds, which CI doesn't run, so it's skipped.
+      # Node and pnpm at the exact versions in mise.toml, the same as local. Java 17
+      # is only for Android builds, which CI doesn't run, so it's skipped. The action
+      # caches the installs, keyed on mise.toml and install_args, so a run doesn't
+      # download them again unless a version changes.
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           install_args: node pnpm
@@ -70,9 +72,10 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
 
-  # `pnpm test:rules`: Firestore rules tests against the local emulator, with the
-  # `demo-gsmdcans` project, so nothing real is reachable.
-  rules:
+  # `pnpm build`: bundles the app for Android, iOS and web with `expo export`.
+  # Catches errors only the bundler sees, such as importing `node:fs`, which
+  # passes types, lint and tests.
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -83,7 +86,24 @@ jobs:
         with:
           install_args: node pnpm
       - run: pnpm install --frozen-lockfile
-      # The script installs Java 25 through `mise exec` for this command only.
+      - run: pnpm build
+
+  # `pnpm test:rules`: Firestore rules tests against the local emulator, with the
+  # `demo-gsmdcans` project, so nothing real is reachable.
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Also installs both Java versions from mise.toml, so Java 25 for the emulator
+      # comes from this job's cache, not a download from github.com on every run.
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: node pnpm java
+      - run: pnpm install --frozen-lockfile
+      # The script selects Java 25 through `mise exec` for this command only.
       # The emulator needs 25; the repo default stays 17.
       - run: pnpm test:rules
 
@@ -93,7 +113,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      # Bump both together, and the Homebrew version of the commit hook with them.
+      # Bump both together, and betterleaks in mise.toml (the commit hook) with them.
       # Hash from the release's checksums.txt.
       BETTERLEAKS_VERSION: 1.10.1
       BETTERLEAKS_SHA256: c174b42d7aa60caf58c0c3e555c0e4bed01fe6b0d99a412bce777b5af4ce913e

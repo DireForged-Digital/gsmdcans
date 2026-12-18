@@ -51,8 +51,9 @@
     "format": "prettier --write .",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "test:rules": "mise exec java@temurin-25 -- firebase emulators:exec --only firestore --project demo-gsmdcans 'jest --config firestore-tests/jest.config.js'",
-    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm test:rules"
+    "build": "expo export",
+    "test:rules": "mise exec java@temurin-25.0.5.1+2.0.LTS -- firebase emulators:exec --only firestore --project demo-gsmdcans 'jest --config firestore-tests/jest.config.js'",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm build && pnpm test:rules"
   },
   "private": true,
   "packageManager": "pnpm@12.29.0"

@@ -8,6 +8,7 @@ pre-commit:
     - name: format
       run: pnpm exec prettier --write --ignore-unknown {staged_files} && git add {staged_files}
 
+    # mise exec → runs the version pinned in mise.toml, not whatever is on PATH
     # --redact → hides the secret's value, --verbose → shows its file and line
     - name: secrets
-      run: betterleaks git --pre-commit --staged --redact --verbose --no-banner
+      run: mise exec -- betterleaks git --pre-commit --staged --redact --verbose --no-banner

@@ -48,6 +48,7 @@ The quality and security bar for this project. Don't weaken it to make a change 
 | Lint | Zero errors | `pnpm lint`: `eslint-config-expo`, typescript-eslint strict and stylistic (type-checked), sonarjs, jsdoc, eslint-comments, Prettier | Local, CI | Block |
 | Firestore rules | Every rule has an allow test and a deny test | `pnpm test:rules` | Local, CI | Block |
 | Unit tests | All pass | `pnpm test` | Local, CI | Block |
+| Build | Bundles for Android, iOS and web | `pnpm build` (`expo export`) | Local, CI | Block |
 | Coverage | 80% of changed lines | `pnpm test:coverage` | CI | Warn for two weeks from the first feature change, then block |
 | Secrets | None | betterleaks, run by lefthook (`lefthook.yml`) | Commit | Block |
 | Secrets | None | GitHub push protection and secret scanning | Push | Block |
