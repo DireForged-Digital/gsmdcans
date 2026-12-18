@@ -125,7 +125,7 @@ Bad-example rule for every "prove" task: make the bad change on a scratch branch
       Skills - none.
 - [x] 12.6 Document and test break-glass: add `.local/` to `.gitignore` and write `.local/break-glass.md` with the `gh api` commands to set the `main` ruleset's enforcement to `disabled` and back to `active`, and when to use it (only for what a PR can't fix). Run the off command; verify `gh api repos/{owner}/{repo}/rules/branches/main` returns no rules. Run the on command; verify the rules are back and repeat 12.5's direct push, which must be rejected. Record both, without the commands (evidence.md is public).
       Skills - documentation-and-adrs; security-and-hardening: re-enabling is verified, not assumed.
-- [ ] 12.7 Copy `evidence.md` into the foundation PR description as a checklist; merge the PR through the ruleset. Verify `main` CI passes after merge.
+- [x] 12.7 Copy `evidence.md` into the foundation PR description as a checklist; merge the PR through the ruleset. Verify `main` CI passes after merge.
       Skills - code-review-and-quality: review the full diff before merge; git-workflow-and-versioning.
 
 ## 13. CodeQL
@@ -139,9 +139,9 @@ Bad-example rule for every "prove" task: make the bad change on a scratch branch
 
 ## 14. Close out
 
-- [ ] 14.1 In a short docs PR, update `CONSTRAINTS.md`: status line says all checks are live and proven except changed-lines coverage (deferred to the first feature change); add a Secrets row (betterleaks in CI, pull request and push to `main`, Block); name the lint rule sets, including Prettier, in the Lint row; move Unit out of Planned tests; add the CodeQL evidence. The bar only gets stricter. Verify `rumdl check .` passes and the PR merges through the ruleset.
+- [x] 14.1 In a short docs PR, update `CONSTRAINTS.md`: status line says all checks are live and proven except changed-lines coverage (deferred to the first feature change); add a Secrets row (betterleaks in CI, pull request and push to `main`, Block); name the lint rule sets, including Prettier, in the Lint row; move Unit out of Planned tests; add the CodeQL evidence. The bar only gets stricter. Verify `rumdl check .` passes and the PR merges through the ruleset.
       Skills - documentation-and-adrs.
-- [ ] 14.2 In the same docs PR, add `.github/pull_request_template.md`: change name and folder, review order (proposal, specs, code), how it was verified, risk, how to revert, checklist. Add to `CLAUDE.md`: run `/code-review` and `/security-review` before opening a PR. Verify the template pre-fills a new PR.
+- [x] 14.2 In the same docs PR, add `.github/pull_request_template.md`: change name and folder, review order (proposal, specs, code), how it was verified, risk, how to revert, checklist. Add to `CLAUDE.md`: run `/code-review` and `/security-review` before opening a PR. Verify the template pre-fills a new PR.
       Skills - documentation-and-adrs; code-review-and-quality.
 - [x] 14.3 Turn on `required_review_thread_resolution` in the `main` ruleset; verify by reading it back.
       Skills - ci-cd-and-automation.
