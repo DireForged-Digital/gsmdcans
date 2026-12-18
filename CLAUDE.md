@@ -13,6 +13,13 @@
 - Ask before changing Firestore rules, sign-in or who can send pushes.
 - Before opening a PR, run `/code-review` and `/security-review`, each in its own subagent. Fix or answer every finding. After three rounds on one PR, stop and rethink the approach. If a finding could happen again, also fix it at the source: a lint rule, a test, or a line here.
 
+## When to use OpenSpec
+
+- Use OpenSpec when a change adds, changes or removes a requirement in `openspec/specs/`, or adds a capability from `openspec/capability-map.md`.
+- Use a plain PR for fixes inside existing behavior, dependency bumps, tooling config and docs.
+- One capability per change, unless two can't land separately.
+- If unsure, say which you'd pick and why, then ask.
+
 ## Expo
 
 - Expo breaks APIs every SDK release. Don't trust memory: check the `expo` major version in `package.json`, then read `https://docs.expo.dev/versions/v<major>.0.0/` or start from `https://docs.expo.dev/llms.txt`.
