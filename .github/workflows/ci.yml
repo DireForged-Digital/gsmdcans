@@ -103,6 +103,12 @@ jobs:
         with:
           install_args: node pnpm java
       - run: pnpm install --frozen-lockfile
+      # The script names Java 25's exact version again. If it drifts from mise.toml,
+      # mise downloads that other version on every run, which the cache was meant to stop.
+      - name: Check Java 25 matches mise.toml
+        run: |
+          v=$(node -p "require('./package.json').scripts['test:rules'].match(/java@(\S+)/)[1]")
+          grep -qF "\"$v\"" mise.toml || { echo "::error file=package.json::test:rules uses java@$v, which mise.toml doesn't pin."; exit 1; }
       # The script selects Java 25 through `mise exec` for this command only.
       # The emulator needs 25; the repo default stays 17.
       - run: pnpm test:rules
@@ -123,6 +129,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # The commit hook runs the version in mise.toml. Fail if the two drift apart,
+      # so the hook catches the same secrets as this scan.
+      - name: Check betterleaks matches mise.toml
+        run: |
+          grep -qxF "betterleaks = \"${BETTERLEAKS_VERSION}\"" mise.toml || { echo "::error file=mise.toml::mise.toml doesn't pin betterleaks ${BETTERLEAKS_VERSION}."; exit 1; }
       # Downloads the release and checks its SHA-256 before running it, so a
       # swapped or tampered binary fails here instead of running.
       - name: Install betterleaks
