@@ -12,11 +12,9 @@ case "$platform" in
     ;;
 esac
 
-# Empty is an error, not "unset": fail before `prebuild --clean` deletes anything.
-if [ "${APP_VARIANT+set}" = set ] && [ -z "$APP_VARIANT" ]; then
-  echo "APP_VARIANT is empty. Unset it or use one of: development, production." >&2
-  exit 1
-fi
+# Reading the config rejects an empty or unknown APP_VARIANT (see src/config/variant.ts).
+# Check on every run: inside the `if` below, an empty APP_VARIANT matches a missing marker.
+expo config --type public > /dev/null
 
 variant=${APP_VARIANT-development}
 marker="$platform/.app-variant"

@@ -12,6 +12,7 @@
 - Ask before adding a dependency. Say what it's for and why existing code or Expo doesn't cover it.
 - Ask before changing Firestore rules, sign-in or who can send pushes.
 - Before opening a PR, run `/code-review` and `/security-review`, each in its own subagent. Fix or answer every finding. After three rounds on one PR, stop and rethink the approach. If a finding could happen again, also fix it at the source: a lint rule, a test, or a line here.
+- Write every PR description from `.github/pull_request_template.md`: read it first and keep its headings and checklist. `gh pr create --body` and `--body-file` replace the template, so fill the template into the body yourself.
 
 ## When to use OpenSpec
 
