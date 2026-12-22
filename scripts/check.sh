@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs every check and lists what failed. Exits 1 if anything did.
-# Keep it under 2 minutes: the Stop hook will run it often. Slower checks go in CI.
+# Keep it under 90 seconds: the Stop hook will run it often. Slower checks go in CI.
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 

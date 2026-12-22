@@ -5,6 +5,7 @@ Expo (React Native) app with Firebase, for attendees and organizers of the GSMDC
 ## Verification
 
 - Run the local checks with `./scripts/check.sh`. If one fails, fix the cause, not the check. A history secret scan also runs before push, and CI adds the tests for the check scripts.
+- Use test-driven development: write a failing test first, then the code. A test written after tends to test what the code does, not what it should do.
 - Before opening a PR, run the `review-before-pr` skill. Reviews come from agents that didn't write the code, and should end without waiting on the user.
 
 ## General
