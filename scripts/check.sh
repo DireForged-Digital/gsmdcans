@@ -23,6 +23,10 @@ repo_files() {
     done
 }
 
+# Checks only read. Without these, pnpm could install packages or write its own version to the lockfile.
+export pnpm_config_verify_deps_before_run=false
+export pnpm_config_pm_on_fail=ignore # mise already picks the pnpm version.
+
 # --- Checks ---
 # To add one: write a function that exits non-zero on failure, then call `check "Name" function`.
 
@@ -37,6 +41,10 @@ check "Shell scripts" shell_scripts
 # Secrets: keys and tokens in any file git would publish
 secrets() { repo_files | xargs -0 mise exec -- betterleaks dir --no-banner --redact --verbose; }
 check "Secrets" secrets
+
+# Types: the typecheck script in package.json (rules in tsconfig.json)
+types() { mise exec -- pnpm typecheck; }
+check "Types" types
 
 # TODO: Acceptance tests go here, starting with the first feature.
 # They test real user flows from the outside. Slow ones go in CI.

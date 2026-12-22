@@ -22,6 +22,11 @@ new_repo() {
   cp "$root/scripts/check.sh" scripts/
   cp "$root/mise.toml" "$root/rumdl.toml" .
   printf '# Clean\n' > README.md
+  # The real script and tsconfig, so these tests also catch strict mode being turned off.
+  cp "$root/package.json" "$root/tsconfig.json" .
+  ln -s "$root/node_modules" node_modules
+  echo node_modules >> .git/info/exclude
+  printf 'export const clean = 1;\n' > index.ts
 }
 
 fail() {
@@ -66,6 +71,23 @@ case "$output" in
   *"$token"*) fail "leak report hides the token" "token was printed" ;;
   *) echo "ok    leak report hides the token" ;;
 esac
+
+new_repo
+printf 'export const count: number = "one";\n' > "bad type.ts"
+expect_failed "type error fails" "Types"
+
+new_repo
+printf 'export function double(n) { return n * 2; }\n' > untyped.ts
+expect_failed "missing type fails in strict mode" "Types"
+
+new_repo
+rm node_modules
+expect_failed "missing packages fail" "Types"
+if [ -e node_modules ] || [ -e pnpm-lock.yaml ]; then
+  fail "checks never install or write a lockfile" "pnpm wrote files"
+else
+  echo "ok    checks never install or write a lockfile"
+fi
 
 new_repo
 printf '# Title\n### Skipped level\n' > bad.md

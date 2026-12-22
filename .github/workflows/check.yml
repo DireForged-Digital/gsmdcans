@@ -29,6 +29,9 @@ jobs:
         with:
           version: 2026.12.14
 
+      - name: Install the packages in pnpm-lock.yaml
+        run: mise exec -- pnpm install --frozen-lockfile
+
       - name: Test the check scripts
         run: |
           failed=0
