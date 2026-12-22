@@ -44,9 +44,6 @@ After round 3, stop, even if findings are still open.
 
 ## 6. Report
 
-In the PR description, or to the user if there's no PR yet:
+If an Important finding is still open after round 3, or its fix needs the user's decision, stop and tell the user. Don't open the PR.
 
-- Which reviews ran, and how many rounds
-- Skipped Nits, with a reason each
-- Pre-existing findings
-- Any Important finding still open. Say this first.
+Otherwise, write "reviewed" in the PR's "How it was verified" section. Tell the user the rest: rounds run, skipped Nits with a reason each, and Pre-existing findings.
