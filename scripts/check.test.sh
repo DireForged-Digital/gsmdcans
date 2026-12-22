@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Tests for check.sh. Run after editing it: ./scripts/check.test.sh
+# Each test builds a small clean repo, breaks one thing and expects only that check to fail.
+# Adding a check to check.sh? Add a test here first and watch it fail.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
+
+root="$PWD"
+tmp="$(cd "$(mktemp -d)" && pwd -P)" || exit 1
+trap 'rm -rf "$tmp"' EXIT
+export MISE_TRUSTED_CONFIG_PATHS="$tmp"
+
+# Fake token, split so the secret scan doesn't flag this file.
+token="ghp_""x7Kq2Vn9Rb4Tz8Wm""3Lp6Yc1Hd5Js0Fg2AeUi"
+failures=0
+
+new_repo() {
+  repo="$(mktemp -d "$tmp/repo.XXXXXX")"
+  cd "$repo" || exit 1
+  git init -q
+  mkdir scripts
+  cp "$root/scripts/check.sh" scripts/
+  cp "$root/mise.toml" "$root/rumdl.toml" .
+  printf '# Clean\n' > README.md
+}
+
+fail() {
+  echo "FAIL  $1: $2"
+  failures=$((failures + 1))
+}
+
+# Runs check.sh and compares the checks it lists as failed, comma-separated, with the expected ones.
+expect_failed() {
+  local test_name="$1" expected="$2" code want_code=0 actual
+  output="$(./scripts/check.sh 2>&1)"
+  code=$?
+  actual="$(printf '%s\n' "$output" | sed -n '/^FAILED:$/,$s/^  - //p' | paste -sd, -)"
+  if [ -n "$expected" ]; then want_code=1; fi
+  if [ "$actual" = "$expected" ] && [ "$code" -eq "$want_code" ]; then
+    echo "ok    $test_name"
+  else
+    fail "$test_name" "expected [$expected] exit $want_code, got [$actual] exit $code"
+  fi
+}
+
+new_repo
+expect_failed "clean repo passes" ""
+
+new_repo
+printf '# Title\n### Skipped level\n' > "bad file.md"
+expect_failed "bad markdown fails" "Markdown"
+
+new_repo
+# shellcheck disable=SC2016 # the unexpanded $1 is the bug being planted
+printf '#!/bin/bash\necho $1\n' > "bad script.sh"
+expect_failed "bad shell script fails" "Shell scripts"
+
+new_repo
+printf 'token = "%s"\n' "$token" > "leak file.txt"
+expect_failed "leaked token fails" "Secrets"
+case "$output" in
+  *"leak file.txt"*) echo "ok    leak report names the file" ;;
+  *) fail "leak report names the file" "file name missing" ;;
+esac
+case "$output" in
+  *"$token"*) fail "leak report hides the token" "token was printed" ;;
+  *) echo "ok    leak report hides the token" ;;
+esac
+
+new_repo
+printf '# Title\n### Skipped level\n' > bad.md
+printf 'token = "%s"\n' "$token" > leak.txt
+expect_failed "every failure is listed" "Markdown,Secrets"
+
+new_repo
+printf '.env\n' > .gitignore
+printf 'token = "%s"\n' "$token" > .env
+expect_failed "ignored files are skipped" ""
+
+new_repo
+printf '#!/bin/bash\necho hi\n' > old.sh
+git add old.sh
+rm old.sh
+expect_failed "deleted tracked file is skipped" ""
+
+if [ "$failures" -gt 0 ]; then
+  printf '\n%s failed.\n' "$failures"
+  exit 1
+fi
+printf '\nAll tests passed.\n'

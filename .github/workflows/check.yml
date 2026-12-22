@@ -1,0 +1,53 @@
+# Runs every check on each PR, and again on main after a merge.
+# Never add an `if:` to this job: GitHub counts a skipped job as passed.
+# Never give it deploy secrets: it runs code from the PR.
+name: Check
+
+on:
+  pull_request:
+    # edited: check the title again when it changes.
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check: # The branch rules on main require this name.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Get the code and its full history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install the tools in mise.toml
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          version: 2026.12.14
+
+      - name: Test the check scripts
+        run: |
+          failed=0
+          while IFS= read -r test; do
+            echo "== $test"
+            "./$test" || failed=1
+          done < <(git ls-files '*.test.sh')
+          exit "$failed"
+
+      # A squash merge uses the PR title as the commit message on main, and release notes are built from those.
+      # On main, check the merged commit's first line instead. Its body is the PR description, which commitlint would fail on long lines.
+      - name: Check the PR title follows Conventional Commits
+        env:
+          # Passed as a variable, never written into the script, so a crafted title can't run commands.
+          MESSAGE: ${{ github.event.pull_request.title || github.event.head_commit.message }}
+        run: printf '%s\n' "$MESSAGE" | head -n1 | mise exec -- commitlint
+
+      - name: Run check.sh
+        run: ./scripts/check.sh
+
+      - name: Scan git history for secrets
+        run: mise exec -- betterleaks git --no-banner --redact --verbose

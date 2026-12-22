@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Runs every check and lists what failed. Exits 1 if anything did.
+# Keep it under 2 minutes: the Stop hook will run it often. Slower checks go in CI.
+set -uo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
+
+failed=""
+
+check() {
+  local name="$1"
+  shift
+  echo "== $name"
+  "$@" || failed="$failed  - $name"$'\n'
+}
+
+# Files git tracks or would add. Skips anything .gitignore ignores.
+repo_files() {
+  local file
+  git ls-files -z --cached --others --exclude-standard -- "$@" |
+    while IFS= read -r -d '' file; do
+      # A deleted file stays listed until the deletion is staged.
+      if [ -f "$file" ]; then printf '%s\0' "$file"; fi
+    done
+}
+
+# --- Checks ---
+# To add one: write a function that exits non-zero on failure, then call `check "Name" function`.
+
+# Markdown: formatting and structure (rules in rumdl.toml)
+markdown() { mise exec -- rumdl check .; }
+check "Markdown" markdown
+
+# Shell scripts: bugs and unsafe quoting in every .sh file
+shell_scripts() { repo_files '*.sh' | xargs -0 mise exec -- shellcheck; }
+check "Shell scripts" shell_scripts
+
+# Secrets: keys and tokens in any file git would publish
+secrets() { repo_files | xargs -0 mise exec -- betterleaks dir --no-banner --redact --verbose; }
+check "Secrets" secrets
+
+# TODO: Acceptance tests go here, starting with the first feature.
+# They test real user flows from the outside. Slow ones go in CI.
+
+# --- Result ---
+if [ -n "$failed" ]; then
+  printf '\nFAILED:\n%s' "$failed"
+  exit 1
+fi
+printf '\nAll checks passed.\n'

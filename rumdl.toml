@@ -1,0 +1,26 @@
+# rumdl
+#
+#   rumdl check .  → lint only
+#   rumdl fmt .    → fix what it can (runs after Claude edits a file)
+
+[global]
+# No line-length limit → prose wraps cleanly, diffs stay small
+disable = ["MD013"]
+
+# Off by default, worth it for AI-written text:
+#   MD084 → catches hidden Unicode pasted from chat
+#   MD087 → catches disable comments that do nothing
+#   MD060 → keeps table spacing the same everywhere
+extend-enable = ["MD084", "MD087", "MD060"]
+
+[per-file-ignores]
+# GitHub shows the PR title above the body → the template starts at `##`
+".github/pull_request_template.md" = ["MD041"]
+
+# ``` not ~~~ → what Claude + GitHub use
+[MD048]
+style = "backtick"
+
+# One space around each cell, no padding → short lines, small diffs
+[MD060]
+style = "compact"
