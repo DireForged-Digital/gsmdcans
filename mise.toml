@@ -1,0 +1,7 @@
+[tools]
+betterleaks = "1.10.1"
+lefthook = "2.3.3"
+node = "26.15.1"
+"npm:@commitlint/cli" = "21.3.0"
+rumdl = "0.4.2"
+shellcheck = "0.12.0"
