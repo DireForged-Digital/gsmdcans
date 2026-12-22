@@ -1,0 +1,21 @@
+# Dependabot opens PRs to keep dependencies current. Each PR runs the same `check` job as any other.
+# Add the npm ecosystem when package.json exists.
+# Tools in mise.toml, and the mise version in check.yml, aren't supported, so update those by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a day after a release, so a bad or hijacked release has time to be caught first.
+    cooldown:
+      default-days: 1
+    # Minor and patch updates share one PR, so small fixes go in quickly.
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    # Gives "build(deps): …" titles, which pass the Conventional Commits check.
+    commit-message:
+      prefix: build
+      include: scope
