@@ -49,6 +49,7 @@ Our standard for verifying work in this repo.
 - **Markdown**: formatting and structure (`rumdl.toml`)
 - **Shell scripts**: bugs and unsafe quoting (shellcheck)
 - **Secrets**: keys and tokens in any file git would publish (betterleaks)
+- **Types**: type errors in every TypeScript file (`tsconfig.json`). To run it alone: `pnpm typecheck`
 
 **Keep it under 90 seconds.** The Stop hook runs it often. Slower checks go in CI.
 
@@ -83,12 +84,13 @@ Our standard for verifying work in this repo.
 
 **The `check` job** (`.github/workflows/check.yml`) runs on every PR, and on `main` after each merge.
 
-1. **Tests for the check scripts** (every `*.test.sh`).
-   - First, because a broken check script could pass bad code.
-2. **PR title check**: Conventional Commits.
+1. **Install packages** from the lockfile.
+2. **Tests for the check scripts** (every `*.test.sh`).
+   - Before the checks, because a broken check script could pass bad code.
+3. **PR title check**: Conventional Commits.
    - On `main`, it checks the merge commit's first line.
-3. **`scripts/check.sh`**
-4. **Secret scan** of the whole git history
+4. **`scripts/check.sh`**
+5. **Secret scan** of the whole git history
 
 **The job is locked down:**
 
@@ -113,9 +115,10 @@ Our standard for verifying work in this repo.
 
 **Dependabot:**
 
-- Updates the pinned actions weekly, a day after each release.
+- Updates the pinned actions and npm packages weekly, a day after each release.
 - Minor and patch updates share one PR.
 - Each major gets its own PR.
+- Skips packages whose version the Expo SDK decides. Update those with `pnpm expo install --fix`.
 
 ## How we improve
 
@@ -136,11 +139,9 @@ Our standard for verifying work in this repo.
 ## Checks to add with each part
 
 - **Expo app:**
-  - Type check, lint and tests in `check.sh`
+  - Lint and tests in `check.sh`
   - A code formatter in `.claude/hooks/format.sh`
-  - Confirm `.gitignore` covers `node_modules/`, `ios/`, `android/`, `.env` files and signing files
   - Move commitlint from `mise.toml` to `package.json`
-  - Add npm to `dependabot.yml`
 - **Firebase setup:** ignore service account keys before downloading one.
 - **First screen:** a `verify` skill that:
   - Launches the app

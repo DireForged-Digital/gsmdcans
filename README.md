@@ -4,7 +4,7 @@
 
 App for attendees and organizers of the GSMDCA National Specialty.
 
-**Status:** early setup. No app code yet.
+**Status:** early setup. The app is a placeholder screen.
 
 ## Stack
 
@@ -20,9 +20,17 @@ App for attendees and organizers of the GSMDCA National Specialty.
    ```sh
    mise install
    mise exec -- lefthook install
+   mise exec -- pnpm install
    ```
 
-3. Run the checks:
+3. Run the app in a development build. Android needs Android Studio, iOS needs Xcode:
+
+   ```sh
+   pnpm android
+   pnpm ios
+   ```
+
+4. Run the checks:
 
    ```sh
    ./scripts/check.sh

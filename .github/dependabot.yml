@@ -1,5 +1,4 @@
 # Dependabot opens PRs to keep dependencies current. Each PR runs the same `check` job as any other.
-# Add the npm ecosystem when package.json exists.
 # Tools in mise.toml, and the mise version in check.yml, aren't supported, so update those by hand.
 version: 2
 updates:
@@ -16,6 +15,35 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
     # Gives "build(deps): …" titles, which pass the Conventional Commits check.
+    commit-message:
+      prefix: build
+      include: scope
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 1
+    groups:
+      packages:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    # The Expo SDK decides these versions. Update them with `pnpm expo install --fix`.
+    # Listing update types keeps security updates on.
+    ignore:
+      - dependency-name: expo
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "expo-*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: react
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: react-native
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]
     commit-message:
       prefix: build
       include: scope
