@@ -53,4 +53,4 @@ jobs:
         run: ./scripts/check.sh
 
       - name: Scan git history for secrets
-        run: mise exec -- betterleaks git --no-banner --redact --verbose
+        run: mise exec -- betterleaks git --no-banner --redact --verbose --ignore-gitleaks-allow
