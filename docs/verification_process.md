@@ -1,6 +1,6 @@
 # Verification process
 
-Our standard for verifying work in this repo.
+How we verify work in this repo. What it has to meet: [CONSTRAINTS.md](../CONSTRAINTS.md).
 
 **In short:**
 
@@ -27,7 +27,7 @@ Our standard for verifying work in this repo.
 - **Every check has tests.**
   - Each check script has tests that break it on purpose.
 - **Add a check with the part it checks.**
-  - No placeholder checks for code that doesn't exist yet.
+  - The list is in `CONSTRAINTS.md`.
 
 ## Local checks
 
@@ -46,14 +46,8 @@ Our standard for verifying work in this repo.
 
 **`scripts/check.sh`** is the one command for all local checks. It lists every check that failed.
 
-- **Markdown**: formatting and structure (`rumdl.toml`)
-- **Shell scripts**: bugs and unsafe quoting (shellcheck)
-- **Secrets**: keys and tokens in any file git would publish (betterleaks)
-- **Types**: type errors in every TypeScript file (`tsconfig.json`). To run it alone: `pnpm typecheck`
-- **Lint**: likely bugs in code (`.oxlintrc.json`). To fix what it can: `pnpm lint:fix`
-- **Format**: code and config files (`.oxfmtrc.json`). To fix: `pnpm fmt`
-
-**Keep it under 90 seconds.** The Stop hook runs it often. Slower checks go in CI.
+- To fix formatting: `pnpm fmt`
+- To fix what lint can: `pnpm lint:fix`
 
 ## Review before every PR
 
@@ -131,26 +125,9 @@ Our standard for verifying work in this repo.
 - **Adding a check?**
   - Write its test first. Watch it fail.
   - Break the check on purpose. Confirm the tests catch it.
-- **A new part arrived?** Add its checks with it. See the next section.
+- **A new part arrived?** Add its checks with it, from the list in `CONSTRAINTS.md`.
 - **A review finding keeps repeating?** Add it to `REVIEW.md`, or to a `REVIEW.md` in that folder.
 - **A test is flaky?**
   - Find the cause, or delete it with a written reason.
   - No retries. No sleeps.
 - **A rule stopped being useful?** Remove it.
-
-## Checks to add with each part
-
-- **Expo app:**
-  - Tests in `check.sh`
-  - Move commitlint from `mise.toml` to `package.json`
-- **Firebase setup:** ignore service account keys before downloading one.
-- **First screen:** a `verify` skill that:
-  - Launches the app
-  - Tries the change
-  - Tries something that should fail
-  - Takes a screenshot
-- **First user flow:** an end-to-end test.
-- **First Firestore rule:** allow and deny tests against the emulator. Never the live project.
-- **First tricky logic**, such as schedules: property tests that generate many inputs.
-- **First deploy key:** a GitHub environment that only `main` can use. Never the PR workflow.
-- **Each feature:** acceptance tests, written first and reviewed by a person.

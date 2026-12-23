@@ -54,6 +54,10 @@ check "Types" types
 lint() { mise exec -- pnpm lint; }
 check "Lint" lint
 
+# Floor: suppressed checks, unfinished work, easier tests and a lowered bar (rules in CONSTRAINTS.md)
+floor() { mise exec -- node scripts/floor-guard.mjs; }
+check "Floor" floor
+
 # TODO: Acceptance tests go here, starting with the first feature.
 # They test real user flows from the outside. Slow ones go in CI.
 

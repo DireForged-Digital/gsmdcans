@@ -1,0 +1,81 @@
+# Constraints
+
+What every change has to meet. How we work to meet it: [docs/verification_process.md](docs/verification_process.md).
+
+Last reviewed: 2026-12-23
+
+## Floor
+
+Checked by `scripts/floor-guard.mjs`, on what changed since `main`. It catches the common forms. Reviewers watch for the rest, including rules turned off in config files.
+
+- No new comments that silence a checker, such as `@ts-ignore` or `oxlint-disable`
+- No unfinished work: "not implemented" errors, empty `catch` blocks or to-do comments
+- No skipped tests, deleted or moved test files, or removed assertions
+- No changed or removed lines in "Floor" and "Enforced", and no new exceptions. New rules are fine
+
+## Enforced
+
+All of these block. `scripts/check.sh` runs when Claude finishes a task, before each push and in CI.
+
+| Dimension | Rule | Checked by | Runs at |
+| --- | --- | --- | --- |
+| Floor | No violations | `node scripts/floor-guard.mjs` | `check.sh` |
+| Types | No type errors, in strict mode | `pnpm typecheck` | `check.sh` |
+| Lint | No errors or warnings from `.oxlintrc.json`, including circular imports | `pnpm lint` | `check.sh` |
+| Format | Matches `.oxfmtrc.json` | `pnpm fmt:check` | `check.sh` |
+| Markdown | No errors from `rumdl.toml` | `rumdl check .` | `check.sh` |
+| Shell scripts | No shellcheck findings | `shellcheck` | `check.sh` |
+| Secrets in files | None | `betterleaks dir --redact` | `check.sh` |
+| Secrets in history | None | `betterleaks git --redact` | push, CI |
+| Check scripts | Every `*.test.sh` passes | `.github/workflows/check.yml` | CI |
+| Commit messages and PR titles | Conventional Commits | `commitlint` | commit, CI |
+
+**Time limit:** `check.sh` stays under 90 seconds. Any slower and people stop running it. Slower checks go in CI.
+
+## Watched, not blocking
+
+| What | Today | Direction |
+| --- | --- | --- |
+| Known vulnerabilities in packages (Dependabot) | 0 high, 2 moderate | Fix high and above first |
+| Likely security bugs in code (CodeQL) | Runs on PRs, `main` and weekly | Fix what it finds |
+| App bundle, per platform (`expo export`) | 1.5 MB | Set a limit after the first few features |
+
+## To add with each part
+
+No placeholder checks for code that doesn't exist yet. Move each one to "Enforced" when it runs.
+
+- **Expo app:**
+  - Tests in `check.sh`
+  - Move commitlint from `mise.toml` to `package.json`
+- **First app tests:** at least 80% coverage on changed lines. High enough to force a test, low enough to allow a config line.
+- **Firebase setup:**
+  - Ignore service account keys before downloading one.
+  - Let only one folder import Firebase (oxlint `no-restricted-imports`), so document shapes are checked in one place.
+- **First Firestore read or write:** integration tests of our code against the emulator.
+- **First screen:**
+  - Accessibility lint rules, with `Pressable` and `Image` mapped to `button` and `img`: `alt-text`, `aria-role`, `aria-props` and `control-has-associated-label`. Only these: oxlint's other `jsx-a11y` rules expect HTML.
+  - Tests that find controls by role and label. The lint rules miss unlabeled inputs and icon buttons.
+  - A `verify` skill that:
+    - Launches the app
+    - Tries the change
+    - Tries something that should fail
+    - Takes a screenshot
+- **First user flow:** an end-to-end test.
+- **First Firestore rule:** allow and deny tests against the emulator. Never the live project.
+- **First tricky logic**, such as schedules: property tests that generate many inputs.
+- **First rewrite of tricky logic:** differential tests that run the old and new versions on the same inputs and compare results.
+- **First few real features:** a bundle size limit, measured with `expo export`.
+- **First slow screen:** render performance tests with Reassure.
+- **First deploy key:** a GitHub environment that only `main` can use. Never the PR workflow.
+- **Each feature:** acceptance tests, written first and reviewed by a person.
+
+## Exceptions
+
+For a change that has to break a rule:
+
+1. The user agrees to it first.
+2. The last paragraph of the commit message gets a line naming the rule the guard reported, with the reason: `Floor-approved: test-deleted: the feature is gone`. It covers every finding of that rule on the branch.
+3. If the exception stays in the code, add a row here. It expires within 90 days.
+
+| ID | Rule | Path | Reason | Owner | Expires |
+| --- | --- | --- | --- | --- | --- |
