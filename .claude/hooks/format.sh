@@ -15,4 +15,7 @@ esac
 # To add a formatter: add its file type here.
 case "$file" in
   *.md) mise exec -- rumdl fmt "$file" >&2 || exit 2 ;;
+  *.ts | *.tsx | *.js | *.jsx | *.mjs | *.cjs | *.json | *.jsonc | *.yml | *.yaml | *.toml)
+    mise exec -- node_modules/.bin/oxfmt --no-error-on-unmatched-pattern "$file" >&2 || exit 2
+    ;;
 esac

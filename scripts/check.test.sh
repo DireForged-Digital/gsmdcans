@@ -23,7 +23,7 @@ new_repo() {
   cp "$root/mise.toml" "$root/rumdl.toml" .
   printf '# Clean\n' > README.md
   # The real script and tsconfig, so these tests also catch strict mode being turned off.
-  cp "$root/package.json" "$root/tsconfig.json" .
+  cp "$root/package.json" "$root/tsconfig.json" "$root/.oxlintrc.json" "$root/.oxfmtrc.json" .
   ln -s "$root/node_modules" node_modules
   echo node_modules >> .git/info/exclude
   printf 'export const clean = 1;\n' > index.ts
@@ -77,12 +77,20 @@ printf 'export const count: number = "one";\n' > "bad type.ts"
 expect_failed "type error fails" "Types"
 
 new_repo
-printf 'export function double(n) { return n * 2; }\n' > untyped.ts
+printf 'export const double = (n) => n * 2;\n' > untyped.ts
 expect_failed "missing type fails in strict mode" "Types"
 
 new_repo
+printf 'debugger;\n' > "bad lint.ts"
+expect_failed "lint error fails" "Lint"
+
+new_repo
+printf 'export const  spaced = 1;\n' > "bad format.ts"
+expect_failed "unformatted code fails" "Format"
+
+new_repo
 rm node_modules
-expect_failed "missing packages fail" "Types"
+expect_failed "missing packages fail" "Format,Types,Lint"
 if [ -e node_modules ] || [ -e pnpm-lock.yaml ]; then
   fail "checks never install or write a lockfile" "pnpm wrote files"
 else
