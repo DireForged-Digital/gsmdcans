@@ -1,10 +1,10 @@
 # Git hooks. After cloning, turn them on with: mise exec -- lefthook install
 
-# Before each commit: scan the staged changes for secrets
+# Before each commit: scan the staged changes for secrets, including lines marked to be skipped
 pre-commit:
   jobs:
     - name: Secrets
-      run: mise exec -- betterleaks git --pre-commit --staged --no-banner --redact --verbose
+      run: mise exec -- betterleaks git --pre-commit --staged --no-banner --redact --verbose --ignore-gitleaks-allow
 
 # After each commit message is written: check it follows Conventional Commits (rules in commitlint.config.mjs)
 commit-msg:
@@ -19,4 +19,4 @@ pre-push:
     - name: All checks
       run: ./scripts/check.sh
     - name: Secrets in history
-      run: mise exec -- betterleaks git --no-banner --redact --verbose
+      run: mise exec -- betterleaks git --no-banner --redact --verbose --ignore-gitleaks-allow

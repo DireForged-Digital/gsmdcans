@@ -1,5 +1,6 @@
 # Local files
 .claude/settings.local.json
+.local/
 
 # dependencies
 node_modules/

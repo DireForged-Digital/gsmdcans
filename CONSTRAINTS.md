@@ -27,6 +27,8 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 | Shell scripts | No shellcheck findings | `shellcheck` | `check.sh` |
 | Secrets in files | None | `betterleaks dir --redact` | `check.sh` |
 | Secrets in history | None | `betterleaks git --redact` | push, CI |
+| Secrets marked to be skipped | None: skip comments don't count in commits or history | `betterleaks git --ignore-gitleaks-allow` | commit, push, CI |
+| Secrets pushed to GitHub | None in a format GitHub blocks, unless the pusher gives a reason to bypass it | GitHub push protection, a repo setting | push |
 | Check scripts | Every `*.test.sh` passes | `.github/workflows/check.yml` | CI |
 | Commit messages and PR titles | Conventional Commits | `commitlint` | commit, CI |
 
