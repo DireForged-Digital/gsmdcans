@@ -19,7 +19,7 @@ new_repo() {
   cd "$repo" || exit 1
   git init -q
   mkdir scripts
-  cp "$root/scripts/check.sh" scripts/
+  cp "$root/scripts/check.sh" "$root/scripts/floor-guard.mjs" scripts/
   cp "$root/mise.toml" "$root/rumdl.toml" .
   printf '# Clean\n' > README.md
   # The real script and tsconfig, so these tests also catch strict mode being turned off.
@@ -27,6 +27,10 @@ new_repo() {
   ln -s "$root/node_modules" node_modules
   echo node_modules >> .git/info/exclude
   printf 'export const clean = 1;\n' > index.ts
+  # The floor guard compares with origin/main.
+  git add -A
+  git -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false commit -qm base
+  git update-ref refs/remotes/origin/main HEAD
 }
 
 fail() {
@@ -87,6 +91,10 @@ expect_failed "lint error fails" "Lint"
 new_repo
 printf 'export const  spaced = 1;\n' > "bad format.ts"
 expect_failed "unformatted code fails" "Format"
+
+new_repo
+printf '// TO''DO: finish\nexport const later = 1;\n' > unfinished.ts
+expect_failed "unfinished work fails" "Floor"
 
 new_repo
 rm node_modules

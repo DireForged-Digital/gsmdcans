@@ -1,14 +1,16 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "react"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import"],
   "categories": {
     "correctness": "error"
   },
   "options": {
+    "denyWarnings": true,
     "typeAware": true,
     "reportUnusedDisableDirectives": "error"
   },
   "rules": {
+    "import/no-cycle": "error",
     "react/rules-of-hooks": "error",
     "typescript/no-explicit-any": "error"
   }
