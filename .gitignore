@@ -5,6 +5,9 @@
 # dependencies
 node_modules/
 
+# test coverage report
+/coverage/
+
 # Expo
 .expo/
 dist/

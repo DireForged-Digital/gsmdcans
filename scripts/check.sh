@@ -58,6 +58,27 @@ check "Lint" lint
 floor() { mise exec -- node scripts/floor-guard.mjs; }
 check "Floor" floor
 
+# Tests: every *.test.ts and *.test.tsx file (settings under "jest" in package.json)
+tests() {
+  local output code
+  rm -f coverage/lcov.info # so Coverage can't pass on an old report
+  output="$(mise exec -- pnpm test --ci --coverage 2>&1)"
+  code=$?
+  printf '%s\n' "$output"
+  # Jest still passes when it can't compile a file, and leaves the file out of the report.
+  case "$output" in *"Failed to collect coverage from"*) return 1 ;; esac
+  return "$code"
+}
+check "Tests" tests
+
+# Coverage: at least 80% of the lines changed since main, from the report Tests wrote
+# In CI, the report also goes on the run's summary page.
+coverage() {
+  mise exec -- diff-cover coverage/lcov.info --include-untracked --show-uncovered --fail-under=80 \
+    ${GITHUB_STEP_SUMMARY:+"--format=markdown:$GITHUB_STEP_SUMMARY"}
+}
+check "Coverage" coverage
+
 # TODO: Acceptance tests go here, starting with the first feature.
 # They test real user flows from the outside. Slow ones go in CI.
 

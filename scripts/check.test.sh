@@ -9,6 +9,7 @@ root="$PWD"
 tmp="$(cd "$(mktemp -d)" && pwd -P)" || exit 1
 trap 'rm -rf "$tmp"' EXIT
 export MISE_TRUSTED_CONFIG_PATHS="$tmp"
+unset GITHUB_STEP_SUMMARY # CI sets it, and these test repos don't belong in the real summary
 
 # Fake token, split so the secret scan doesn't flag this file.
 token="ghp_""x7Kq2Vn9Rb4Tz8Wm""3Lp6Yc1Hd5Js0Fg2AeUi"
@@ -25,12 +26,19 @@ new_repo() {
   # The real script and tsconfig, so these tests also catch strict mode being turned off.
   cp "$root/package.json" "$root/tsconfig.json" "$root/.oxlintrc.json" "$root/.oxfmtrc.json" .
   ln -s "$root/node_modules" node_modules
-  echo node_modules >> .git/info/exclude
+  printf 'node_modules\ncoverage\n' >> .git/info/exclude
   printf 'export const clean = 1;\n' > index.ts
+  add_test index clean 1
   # The floor guard compares with origin/main.
   git add -A
   git -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false commit -qm base
   git update-ref refs/remotes/origin/main HEAD
+}
+
+# Writes a passing test for one value exported by a file: add_test <file> <export> <value>
+add_test() {
+  printf 'import { %s } from "./%s";\n\ntest("%s", () => {\n  expect(%s).toBe(%s);\n});\n' \
+    "$2" "$1" "$2" "$2" "$3" > "$1.test.ts"
 }
 
 fail() {
@@ -55,6 +63,7 @@ expect_failed() {
 new_repo
 expect_failed "clean repo passes" ""
 
+# Planted code below is types only, so the coverage check has nothing to report.
 new_repo
 printf '# Title\n### Skipped level\n' > "bad file.md"
 expect_failed "bad markdown fails" "Markdown"
@@ -77,28 +86,69 @@ case "$output" in
 esac
 
 new_repo
-printf 'export const count: number = "one";\n' > "bad type.ts"
+printf 'export type Count = Missing;\n' > "bad type.ts"
 expect_failed "type error fails" "Types"
 
 new_repo
-printf 'export const double = (n) => n * 2;\n' > untyped.ts
+printf 'export declare const double: (n) => number;\n' > untyped.ts
 expect_failed "missing type fails in strict mode" "Types"
 
 new_repo
-printf 'debugger;\n' > "bad lint.ts"
+printf 'export type Loose = any;\n' > "bad lint.ts"
 expect_failed "lint error fails" "Lint"
 
 new_repo
-printf 'export const  spaced = 1;\n' > "bad format.ts"
+printf 'export type  Spaced = 1;\n' > "bad format.ts"
 expect_failed "unformatted code fails" "Format"
 
 new_repo
-printf '// TO''DO: finish\nexport const later = 1;\n' > unfinished.ts
+printf '// TO''DO: finish\nexport type Later = 1;\n' > unfinished.ts
 expect_failed "unfinished work fails" "Floor"
 
 new_repo
+printf 'export const clean = 2;\n' > index.ts
+expect_failed "failing app test fails" "Tests"
+
+for extension in ts js mts; do
+  new_repo
+  printf 'export const untested = 1;\n' > "untested.$extension"
+  expect_failed "new .$extension file with no test fails" "Coverage"
+done
+
+# TypeScript accepts this file but Babel doesn't, so Jest leaves it out of the coverage report.
+new_repo
+printf 'export namespace Shared {\n  export let count = 1;\n}\n' > uncompilable.ts
+expect_failed "file Jest can't compile fails" "Tests"
+
+# Every line below runs in the test except the "return", so the constants set the percentage.
+unused='export const unused = () => {
+  return 0;
+};'
+new_repo
+printf 'export const one = 1;\nexport const two = 2;\n%s\n' "$unused" > lines.ts
+add_test lines one 1
+expect_failed "75% of changed lines covered fails" "Coverage"
+
+new_repo
+printf 'export const one = 1;\nexport const two = 2;\nexport const three = 3;\n%s\n' "$unused" > lines.ts
+add_test lines one 1
+expect_failed "80% of changed lines covered passes" ""
+
+new_repo
+printf 'export const untested = 1;\n' > untested.ts
+GITHUB_STEP_SUMMARY="$tmp/summary.md" expect_failed "low coverage still fails in CI" "Coverage"
+if grep -q 'untested.*0%' "$tmp/summary.md"; then
+  echo "ok    CI summary shows the coverage"
+else
+  fail "CI summary shows the coverage" "no coverage in the summary"
+fi
+
+# The old report must not stand in for the one the tests couldn't write.
+new_repo
+mkdir coverage
+printf 'SF:index.ts\nDA:1,1\nend_of_record\n' > coverage/lcov.info
 rm node_modules
-expect_failed "missing packages fail" "Format,Types,Lint"
+expect_failed "missing packages fail" "Format,Types,Lint,Tests,Coverage"
 if [ -e node_modules ] || [ -e pnpm-lock.yaml ]; then
   fail "checks never install or write a lockfile" "pnpm wrote files"
 else

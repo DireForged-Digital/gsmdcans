@@ -1,0 +1,4 @@
+# Install scripts can run any code, so pnpm fails on ones not listed here.
+allowBuilds:
+  # Comes in through jest. Ships a prebuilt binary, so it doesn't need its script.
+  "@parcel/watcher": false
