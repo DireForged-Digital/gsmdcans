@@ -29,6 +29,8 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 | Secrets in history | None | `betterleaks git --redact` | push, CI |
 | Secrets marked to be skipped | None: skip comments don't count in commits or history | `betterleaks git --ignore-gitleaks-allow` | commit, push, CI |
 | Secrets pushed to GitHub | None in a format GitHub blocks, unless the pusher gives a reason to bypass it | GitHub push protection, a repo setting | push |
+| App tests | All pass | `pnpm test` | `check.sh` |
+| Test coverage | At least 80% of changed lines, except in `.mjs` and `.cjs` tooling, and `index.ts`, which only starts the app. High enough to force a test, low enough to allow a config line | `diff-cover` | `check.sh` |
 | Check scripts | Every `*.test.sh` passes | `.github/workflows/check.yml` | CI |
 | Commit messages and PR titles | Conventional Commits | `commitlint` | commit, CI |
 
@@ -38,7 +40,7 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 
 | What | Today | Direction |
 | --- | --- | --- |
-| Known vulnerabilities in packages (Dependabot) | 0 high, 2 moderate | Fix high and above first |
+| Known vulnerabilities in packages (Dependabot) | 1 high, 4 moderate. The high is `parse5`, used only by test packages | Fix high and above first |
 | Likely security bugs in code (CodeQL) | Runs on PRs, `main` and weekly | Fix what it finds |
 | App bundle, per platform (`expo export`) | 1.5 MB | Set a limit after the first few features |
 
@@ -46,10 +48,7 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 
 No placeholder checks for code that doesn't exist yet. Move each one to "Enforced" when it runs.
 
-- **Expo app:**
-  - Tests in `check.sh`
-  - Move commitlint from `mise.toml` to `package.json`
-- **First app tests:** at least 80% coverage on changed lines. High enough to force a test, low enough to allow a config line.
+- **Expo app:** move commitlint from `mise.toml` to `package.json`
 - **Firebase setup:**
   - Ignore service account keys before downloading one.
   - Let only one folder import Firebase (oxlint `no-restricted-imports`), so document shapes are checked in one place.

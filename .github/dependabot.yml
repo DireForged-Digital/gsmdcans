@@ -30,6 +30,7 @@ updates:
         patterns: ["*"]
         update-types: [minor, patch]
     # The Expo SDK decides these versions. Update them with `pnpm expo install --fix`.
+    # It skips `@react-native/*`: set those by hand to the exact `react-native` version.
     # Listing update types keeps security updates on.
     ignore:
       - dependency-name: expo
@@ -68,6 +69,34 @@ updates:
             "version-update:semver-patch",
           ]
       - dependency-name: typescript
+        update-types:
+          [
+            "version-update:semver-major",
+            "version-update:semver-minor",
+            "version-update:semver-patch",
+          ]
+      - dependency-name: jest
+        update-types:
+          [
+            "version-update:semver-major",
+            "version-update:semver-minor",
+            "version-update:semver-patch",
+          ]
+      - dependency-name: jest-expo
+        update-types:
+          [
+            "version-update:semver-major",
+            "version-update:semver-minor",
+            "version-update:semver-patch",
+          ]
+      - dependency-name: "@types/jest"
+        update-types:
+          [
+            "version-update:semver-major",
+            "version-update:semver-minor",
+            "version-update:semver-patch",
+          ]
+      - dependency-name: "@react-native/*"
         update-types:
           [
             "version-update:semver-major",
