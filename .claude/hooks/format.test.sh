@@ -11,7 +11,8 @@ export MISE_TRUSTED_CONFIG_PATHS="$tmp"
 repo="$tmp/repo"
 mkdir -p "$repo/.claude/hooks" "$tmp/outside"
 cp "$root/.claude/hooks/format.sh" "$repo/.claude/hooks/"
-cp "$root/mise.toml" "$root/rumdl.toml" "$repo/"
+cp "$root/mise.toml" "$root/rumdl.toml" "$root/.oxfmtrc.json" "$repo/"
+ln -s "$root/node_modules" "$repo/node_modules"
 failures=0
 unformatted=$'# Title\n\n\n\nText\n'
 
@@ -34,6 +35,11 @@ expect() {
 printf '%s' "$unformatted" > "$repo/notes.md"
 edit "$repo/notes.md"
 expect "formats a markdown file in the repo" $'0:# Title\n\nText' "$repo/notes.md"
+
+# Expo Router puts brackets in file names, which a formatter could read as a pattern.
+printf 'export const  id = 1;\n' > "$repo/[id].ts"
+edit "$repo/[id].ts"
+expect "formats a code file in the repo" "0:export const id = 1;" "$repo/[id].ts"
 
 printf '%s' "$unformatted" > "$tmp/outside/notes.md"
 edit "$tmp/outside/notes.md"

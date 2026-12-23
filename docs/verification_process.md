@@ -33,7 +33,7 @@ Our standard for verifying work in this repo.
 
 | When | What runs | Set in |
 | --- | --- | --- |
-| Claude edits a file | Formatter (markdown) | `.claude/hooks/format.sh` |
+| Claude edits a file | Formatter (Markdown, code and config files) | `.claude/hooks/format.sh` |
 | Claude finishes a task | `scripts/check.sh` | `.claude/hooks/on-stop.sh` |
 | Commit | Secret scan of the staged changes | `lefthook.yml` |
 | Commit message | Conventional Commits check | `lefthook.yml`, `commitlint.config.mjs` |
@@ -50,6 +50,8 @@ Our standard for verifying work in this repo.
 - **Shell scripts**: bugs and unsafe quoting (shellcheck)
 - **Secrets**: keys and tokens in any file git would publish (betterleaks)
 - **Types**: type errors in every TypeScript file (`tsconfig.json`). To run it alone: `pnpm typecheck`
+- **Lint**: likely bugs in code (`.oxlintrc.json`). To fix what it can: `pnpm lint:fix`
+- **Format**: code and config files (`.oxfmtrc.json`). To fix: `pnpm fmt`
 
 **Keep it under 90 seconds.** The Stop hook runs it often. Slower checks go in CI.
 
@@ -139,8 +141,7 @@ Our standard for verifying work in this repo.
 ## Checks to add with each part
 
 - **Expo app:**
-  - Lint and tests in `check.sh`
-  - A code formatter in `.claude/hooks/format.sh`
+  - Tests in `check.sh`
   - Move commitlint from `mise.toml` to `package.json`
 - **Firebase setup:** ignore service account keys before downloading one.
 - **First screen:** a `verify` skill that:

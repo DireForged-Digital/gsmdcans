@@ -34,6 +34,10 @@ export pnpm_config_pm_on_fail=ignore # mise already picks the pnpm version.
 markdown() { mise exec -- rumdl check .; }
 check "Markdown" markdown
 
+# Format: code and config files, not Markdown (rules in .oxfmtrc.json). To fix: pnpm fmt
+format() { mise exec -- pnpm fmt:check; }
+check "Format" format
+
 # Shell scripts: bugs and unsafe quoting in every .sh file
 shell_scripts() { repo_files '*.sh' | xargs -0 mise exec -- shellcheck; }
 check "Shell scripts" shell_scripts
@@ -45,6 +49,10 @@ check "Secrets" secrets
 # Types: the typecheck script in package.json (rules in tsconfig.json)
 types() { mise exec -- pnpm typecheck; }
 check "Types" types
+
+# Lint: likely bugs in code (rules in .oxlintrc.json)
+lint() { mise exec -- pnpm lint; }
+check "Lint" lint
 
 # TODO: Acceptance tests go here, starting with the first feature.
 # They test real user flows from the outside. Slow ones go in CI.
