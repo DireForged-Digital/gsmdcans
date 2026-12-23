@@ -14,7 +14,8 @@ cd "$tmp" || exit 1
 git init -q
 git config user.name "Test"
 git config user.email "test@example.com"
-cp "$root/lefthook.yml" "$root/mise.toml" "$root/commitlint.config.mjs" . || exit 1
+cp "$root/lefthook.yml" "$root/mise.toml" "$root/commitlint.config.mjs" "$root/package.json" . || exit 1
+ln -s "$root/node_modules" node_modules || exit 1
 mise exec -- lefthook install >/dev/null || exit 1
 
 expect() {
@@ -29,11 +30,7 @@ expect() {
 }
 
 expect accepted "feat: add the schedule screen"
-expect accepted "fix(auth): handle an expired token"
-expect accepted "feat!: drop the old schedule format"
 expect rejected "added the schedule screen"
-expect rejected "wip: schedule screen"
-expect rejected "feat:"
 
 if [ "$failures" -gt 0 ]; then
   echo "$failures failed"

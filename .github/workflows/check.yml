@@ -47,7 +47,10 @@ jobs:
         env:
           # Passed as a variable, never written into the script, so a crafted title can't run commands.
           MESSAGE: ${{ github.event.pull_request.title || github.event.head_commit.message }}
-        run: printf '%s\n' "$MESSAGE" | head -n1 | mise exec -- commitlint
+          # Without these, pnpm could install packages or write its own version to the lockfile.
+          pnpm_config_verify_deps_before_run: "false"
+          pnpm_config_pm_on_fail: ignore
+        run: printf '%s\n' "$MESSAGE" | head -n1 | mise exec -- pnpm exec commitlint
 
       - name: Run check.sh
         run: ./scripts/check.sh
