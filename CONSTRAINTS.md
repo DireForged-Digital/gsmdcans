@@ -48,7 +48,6 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 
 No placeholder checks for code that doesn't exist yet. Move each one to "Enforced" when it runs.
 
-- **Expo app:** move commitlint from `mise.toml` to `package.json`
 - **Firebase setup:**
   - Ignore service account keys before downloading one.
   - Let only one folder import Firebase (oxlint `no-restricted-imports`), so document shapes are checked in one place.

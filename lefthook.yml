@@ -10,7 +10,11 @@ pre-commit:
 commit-msg:
   jobs:
     - name: Commit message
-      run: mise exec -- commitlint --edit {1}
+      run: mise exec -- pnpm exec commitlint --edit {1}
+      # Without these, pnpm could install packages or write its own version to the lockfile during a commit.
+      env:
+        pnpm_config_verify_deps_before_run: "false"
+        pnpm_config_pm_on_fail: ignore
 
 # Before each push: run every check, then scan the git history for secrets.
 # check.sh only sees current files, so a secret committed and later deleted would get past it.
