@@ -33,5 +33,5 @@ Lint catches only the common mistakes: an `Image` with no `alt`, some unlabeled 
 - Images that carry meaning have a description. Decorative ones use `alt=""` and `aria-hidden` together, because React Native doesn't hide an image for `alt=""` alone.
 - Screen titles and section titles are headings.
 - Changes on screen, such as errors and loading, are announced on both iOS and Android. React Native's live regions only work on Android.
-  - Exception: status labels in the agenda, such as "In progress", change silently. Announcing every row would keep interrupting people.
+  - Exception: live schedule updates are silent, because announcing each one would keep interrupting people. On an open event's screen, a new time or "Cancelled" is still announced.
 - Animation stops when the phone's reduce motion setting is on.
