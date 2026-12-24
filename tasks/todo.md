@@ -33,8 +33,8 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 3: Add Expo Router and web
 
-- [ ] The current placeholder shows through Router on iOS, Android and web
-- [ ] `pnpm web` works, and `App.test.tsx` still passes unchanged
+- [x] The current placeholder shows through Router on iOS, Android and web
+- [x] `pnpm web` works, and `App.test.tsx` still passes unchanged
 
 **Verify:** open it on all three. **Depends on:** nothing. **Files:** `index.ts`, `src/app/_layout.tsx`, `src/app/index.tsx`, `app.json`, `package.json`.
 
@@ -42,14 +42,14 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 - [ ] iOS and Android build and start with React Native Firebase
 - [ ] Web builds without it
-- [ ] Git ignores the mobile config files and service account keys
+- [x] Git ignores the mobile config files and service account keys
 
 **Verify:** `pnpm ios`, `pnpm android` and `pnpm web`. **Depends on:** 1 for the config files, 3. **Files:** `app.json`, `package.json`, `.gitignore`.
 
 ### Task 5: Get the current time at the venue
 
-- [ ] Returns Doswell's local date and time from any device time zone, including across the November clock change
-- [ ] Gives the right answer on a real iOS and Android build, not only in Jest
+- [x] Returns Doswell's local date and time from any device time zone, including across the November clock change
+- [x] Gives the right answer on a real iOS and Android build, not only in Jest
 
 **Verify:** `pnpm test`, then compare on both with the device set to Pacific time. **Depends on:** 3. **Files:** `src/schedule/venueTime.ts` and its test.
 
