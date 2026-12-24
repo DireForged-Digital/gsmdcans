@@ -57,15 +57,15 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 - [x] All three platforms build and start
 - [x] Rules tests pass in CI
-- [ ] User reviews before phase 2
+- [x] User reviews before phase 2
 
 ## Phase 2: Data
 
 ### Task 6: Define an event and check its shape
 
-- [ ] Accepts every valid event in the spec, including an unknown `kind`
-- [ ] Rejects missing or wrong fields, impossible dates, and an `endsAt` that isn't after `startsAt`
-- [ ] Property tests show it never throws, whatever it's given
+- [x] Accepts every valid event in the spec, including an unknown `kind`
+- [x] Rejects missing or wrong fields, impossible dates, and an `endsAt` that isn't after `startsAt`
+- [x] Property tests show it never throws, whatever it's given
 
 **Verify:** `pnpm test`. **Depends on:** nothing. **Files:** `src/schedule/event.ts`, `src/firebase/parseEvent.ts`, its test, `package.json`.
 

@@ -119,14 +119,14 @@ Tests sit next to the code, except for screens: Expo Router needs test files kep
 Check the shape once, where the data is read. Everything else uses the typed value.
 
 ```ts
-export function parseEvent(id: string, data: unknown): ScheduleEvent | null {
-  if (!isRecord(data)) return null;
+export function parseEvent(id: string, data: unknown): ParsedEvent {
+  if (!isRecord(data)) return { problem: "isn't a set of fields" };
 
-  const { title, startsAt, endsAt } = data;
-  if (!isText(title) || !isLocalDateTime(startsAt)) return null;
-  if (endsAt !== undefined && !isLocalDateTime(endsAt)) return null;
+  const { title, startsAt } = data;
+  if (!isText(title)) return { problem: "title must be text" };
+  if (!isVenueTime(startsAt)) return { problem: "startsAt must be a real date and time" };
 
-  return { id, title, startsAt, endsAt };
+  return { event: { id, title, startsAt } };
 }
 ```
 
