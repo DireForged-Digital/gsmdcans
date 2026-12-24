@@ -124,6 +124,10 @@ function yearOf({ startsAt }: ScheduleEvent): string {
 
 function isSame(event: ScheduleEvent, storedData: unknown): boolean {
   const parsed = parseEvent(event.id, storedData);
+  if ("problem" in parsed) return false;
+
+  // Anyone can read a stored field the app doesn't use, so publishing again removes it.
+  const hasUnknownField = Object.keys(Object(storedData)).some((field) => !(field in event));
   // parseEvent always gives the fields in the same order.
-  return "event" in parsed && JSON.stringify(parsed.event) === JSON.stringify(event);
+  return !hasUnknownField && JSON.stringify(parsed.event) === JSON.stringify(event);
 }

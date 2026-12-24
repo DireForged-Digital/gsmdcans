@@ -146,6 +146,14 @@ test("SCH-44: publishing one year leaves another alone", async () => {
   expect(await storedEvents()).toEqual({ "2027-rally": rally, "2028-rally": next });
 });
 
+test("a field that isn't part of an event is removed", async () => {
+  await store({ "2027-rally": { ...rally, phone: "555-0100" } });
+
+  publish([{ id: rallyId, ...rally }]);
+
+  expect(await storedEvents()).toEqual({ "2027-rally": rally });
+});
+
 test("a detail removed from the file is removed from the event", async () => {
   await store({ "2027-rally": { ...rally, judge: "Example Judge" } });
 

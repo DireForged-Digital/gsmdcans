@@ -38,6 +38,12 @@ describe("what it publishes", () => {
     expect(location).toBe("Ring 1");
   });
 
+  test("an event stored with an extra field counts as changed, so the field gets removed", () => {
+    expect(planPublish([rally], [stored({ ...rally, phone: "555-0100" })]).changed).toEqual([
+      rally,
+    ]);
+  });
+
   test("an event that's stored wrong gets replaced", () => {
     expect(planPublish([rally], [{ id: rally.id, data: { title: 5 } }]).changed).toEqual([rally]);
   });

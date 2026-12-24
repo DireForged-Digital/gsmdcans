@@ -44,7 +44,7 @@ App for attendees and organizers of the GSMDCA National Specialty.
    pnpm web
    ```
 
-5. Test the Firestore rules and the publishing script in the local emulator. The first run downloads Java and the emulator:
+5. Test the Firestore rules, the publishing script and live reading in the local emulator. The first run downloads Java and the emulator:
 
    ```sh
    pnpm test:emulator

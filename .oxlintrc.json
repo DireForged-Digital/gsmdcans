@@ -43,7 +43,14 @@
       {
         "patterns": [
           {
-            "group": ["firebase", "firebase/*", "@firebase/*", "@react-native-firebase/*"],
+            "group": [
+              "firebase",
+              "firebase/**",
+              "@firebase/**",
+              "@react-native-firebase/**",
+              "firebase-admin",
+              "firebase-admin/**"
+            ],
             "message": "Only src/firebase/ uses Firebase, so data is checked in one place."
           }
         ]
@@ -52,7 +59,7 @@
   },
   "overrides": [
     {
-      "files": ["src/firebase/**", "**/*.emulator.test.ts"],
+      "files": ["src/firebase/**", "scripts/**", "**/*.emulator.test.ts"],
       "rules": { "no-restricted-imports": "off" }
     }
   ]

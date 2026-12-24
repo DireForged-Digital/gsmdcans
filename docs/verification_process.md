@@ -88,7 +88,7 @@ How we verify work in this repo. What it has to meet: [CONSTRAINTS.md](../CONSTR
    - On `main`, it checks the merge commit's first line.
 4. **`scripts/check.sh`**
    - Coverage of the changed lines shows on the run's summary page.
-5. **Emulator tests** of the Firestore rules and the publishing script (`pnpm test:emulator`)
+5. **Emulator tests** of the Firestore rules, the publishing script and live reading (`pnpm test:emulator`)
    - Not in `check.sh`, because the emulator is slow to start and needs Java.
 6. **Secret scan** of the whole git history
 

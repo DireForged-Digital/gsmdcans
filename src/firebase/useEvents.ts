@@ -11,8 +11,8 @@ export type EventsState =
   | { status: "needs connection" }
   | { status: "error" };
 
-// Saved events show before the server answers, even when online. Waiting keeps the offline note from flashing.
-const offlineNoteDelay = 3000;
+// Saved data arrives before the server answers, even when online. Waiting keeps offline messages from flashing.
+const offlineDelay = 3000;
 
 /** The published events, kept up to date while the screen is open. */
 export function useEvents(): { state: EventsState; retry: () => void } {
@@ -21,21 +21,26 @@ export function useEvents(): { state: EventsState; retry: () => void } {
 
   useEffect(() => {
     let offlineTimer: ReturnType<typeof setTimeout> | undefined;
+    let serverAnswered = false;
 
     const stop = watchEvents(
       ({ docs, fromCache }) => {
         clearTimeout(offlineTimer);
-        if (fromCache && docs.length === 0) {
-          setState({ status: "needs connection" });
-          return;
-        }
+        serverAnswered ||= !fromCache;
+        // With nothing saved, we can't tell an empty schedule from one that never loaded.
+        const neverLoaded = !serverAnswered && docs.length === 0;
 
         const events = readEvents(docs);
-        setState({ status: "loaded", events, isOffline: false });
+        if (!neverLoaded) setState({ status: "loaded", events, isOffline: false });
         if (fromCache) {
           offlineTimer = setTimeout(
-            () => setState({ status: "loaded", events, isOffline: true }),
-            offlineNoteDelay,
+            () =>
+              setState(
+                neverLoaded
+                  ? { status: "needs connection" }
+                  : { status: "loaded", events, isOffline: true },
+              ),
+            offlineDelay,
           );
         }
       },

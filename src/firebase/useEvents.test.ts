@@ -111,10 +111,38 @@ describe("offline", () => {
     const { result } = await renderHook(() => useEvents());
 
     await send({ docs: [], fromCache: true });
+    await wait(3);
     expect(result.current.state).toEqual({ status: "needs connection" });
 
     await send({ docs, fromCache: false });
     expect(result.current.state).toEqual({ status: "loaded", events, isOffline: false });
+  });
+});
+
+describe("before anything is published", () => {
+  const nothing = { status: "loaded", events: [], isOffline: false };
+
+  test("reopening online keeps loading until the server answers", async () => {
+    const { result } = await renderHook(() => useEvents());
+
+    await send({ docs: [], fromCache: true });
+    await wait(1);
+    expect(result.current.state).toEqual({ status: "loading" });
+
+    await send({ docs: [], fromCache: false });
+    await wait(60);
+    expect(result.current.state).toEqual(nothing);
+  });
+
+  test("losing the connection keeps the empty schedule, then says it's offline", async () => {
+    const { result } = await renderHook(() => useEvents());
+    await send({ docs: [], fromCache: false });
+
+    await send({ docs: [], fromCache: true });
+    expect(result.current.state).toEqual(nothing);
+
+    await wait(3);
+    expect(result.current.state).toEqual({ ...nothing, isOffline: true });
   });
 });
 
