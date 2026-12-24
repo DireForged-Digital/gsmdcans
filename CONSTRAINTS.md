@@ -30,6 +30,7 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 | Secrets marked to be skipped | None: skip comments don't count in commits or history | `betterleaks git --ignore-gitleaks-allow` | commit, push, CI |
 | Secrets pushed to GitHub | None in a format GitHub blocks, unless the pusher gives a reason to bypass it | GitHub push protection, a repo setting | push |
 | App tests | All pass | `pnpm test` | `check.sh` |
+| Firestore rules | Allow and deny tests pass in the emulator, never the live project | `pnpm test:emulator` | CI |
 | Test coverage | At least 80% of changed lines, except in `.mjs` and `.cjs` tooling, and `index.ts`, which only starts the app. High enough to force a test, low enough to allow a config line | `diff-cover` | `check.sh` |
 | Accessibility | Every screen meets WCAG 2.2 AA and the rules in [docs/accessibility.md](docs/accessibility.md) | `pnpm lint` for some, `review-before-pr` for the rest | `check.sh`, before each PR |
 | Check scripts | Every `*.test.sh` passes | `.github/workflows/check.yml` | CI |
@@ -64,7 +65,6 @@ No placeholder checks for code that doesn't exist yet. Move each one to "Enforce
 - **First colors:** a test that every text and background pair meets the contrast rule.
 - **First release to testers:** a pass by hand with VoiceOver and TalkBack, Google's Accessibility Scanner and Xcode's Accessibility Inspector, plus a few real attendees with a range of ages and app experience.
 - **First user flow:** an end-to-end test.
-- **First Firestore rule:** allow and deny tests against the emulator. Never the live project.
 - **First tricky logic**, such as schedules: property tests that generate many inputs.
 - **First rewrite of tricky logic:** differential tests that run the old and new versions on the same inputs and compare results.
 - **First few real features:** a bundle size limit, measured with `expo export`.

@@ -2,3 +2,9 @@
 allowBuilds:
   # Comes in through jest. Ships a prebuilt binary, so it doesn't need its script.
   "@parcel/watcher": false
+  # Comes in through firebase. Sets defaults from the environment, which we don't use.
+  "@firebase/util": false
+  # Comes in through firebase. Only prints a version warning.
+  protobufjs: false
+  # Comes in through firebase-tools. Optional, and only for the hosting emulator.
+  re2: false

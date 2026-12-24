@@ -55,5 +55,11 @@ jobs:
       - name: Run check.sh
         run: ./scripts/check.sh
 
+      - name: Test the Firestore rules in the emulator
+        env:
+          pnpm_config_verify_deps_before_run: "false"
+          pnpm_config_pm_on_fail: ignore
+        run: mise exec -- pnpm test:emulator
+
       - name: Scan git history for secrets
         run: mise exec -- betterleaks git --no-banner --redact --verbose --ignore-gitleaks-allow

@@ -30,7 +30,13 @@ App for attendees and organizers of the GSMDCA National Specialty.
    pnpm ios
    ```
 
-4. Run the checks:
+4. Test the Firestore rules in the local emulator. The first run downloads Java and the emulator:
+
+   ```sh
+   pnpm test:emulator
+   ```
+
+5. Run the checks:
 
    ```sh
    ./scripts/check.sh

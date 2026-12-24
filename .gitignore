@@ -36,6 +36,9 @@ yarn-error.*
 # macOS
 .DS_Store
 
+# Firebase emulator
+*-debug.log
+
 # local env files
 .env*
 

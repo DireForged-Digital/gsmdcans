@@ -25,8 +25,8 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 2: Add Firestore rules and the emulator
 
-- [ ] Anyone can read `events`. Every write, and every other collection, is denied
-- [ ] `pnpm emulator` and `pnpm test:emulator` work, using Java 25 only for the emulator
+- [x] Anyone can read `events`. Every write, and every other collection, is denied
+- [x] `pnpm emulator` and `pnpm test:emulator` work, using Java 25 only for the emulator
 - [ ] CI runs the emulator tests, and `CONSTRAINTS.md` lists them under "Enforced"
 
 **Verify:** `pnpm test:emulator`, and CI passes. **Depends on:** nothing. **Files:** `firebase.json`, `firestore.rules`, `firestore.rules.emulator.test.ts`, `package.json`, `check.yml`.

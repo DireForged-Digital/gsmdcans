@@ -88,7 +88,9 @@ How we verify work in this repo. What it has to meet: [CONSTRAINTS.md](../CONSTR
    - On `main`, it checks the merge commit's first line.
 4. **`scripts/check.sh`**
    - Coverage of the changed lines shows on the run's summary page.
-5. **Secret scan** of the whole git history
+5. **Firestore rules tests** in the emulator (`pnpm test:emulator`)
+   - Not in `check.sh`, because the emulator is slow to start and needs Java.
+6. **Secret scan** of the whole git history
 
 **The job is locked down:**
 
