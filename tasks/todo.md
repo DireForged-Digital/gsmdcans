@@ -102,7 +102,7 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Checkpoint: Data
 
-- [ ] The example schedule publishes to the emulator, and web and mobile can read it
+- [x] The example schedule publishes to the emulator, and web and mobile can read it
 - [ ] User reviews before screens
 
 ## Phase 3: Design
