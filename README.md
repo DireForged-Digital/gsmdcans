@@ -23,7 +23,9 @@ App for attendees and organizers of the GSMDCA National Specialty.
    mise exec -- pnpm install
    ```
 
-3. Run the app. Mobile uses a development build: Android needs Android Studio, iOS needs Xcode:
+3. For mobile, download `google-services.json` and `GoogleService-Info.plist` from the dev Firebase project into the project root. Git ignores them.
+
+4. Run the app. Mobile uses a development build: Android needs Android Studio, iOS needs Xcode:
 
    ```sh
    pnpm android
@@ -31,13 +33,13 @@ App for attendees and organizers of the GSMDCA National Specialty.
    pnpm web
    ```
 
-4. Test the Firestore rules in the local emulator. The first run downloads Java and the emulator:
+5. Test the Firestore rules in the local emulator. The first run downloads Java and the emulator:
 
    ```sh
    pnpm test:emulator
    ```
 
-5. Run the checks:
+6. Run the checks:
 
    ```sh
    ./scripts/check.sh
