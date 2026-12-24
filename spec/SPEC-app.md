@@ -77,6 +77,7 @@ Expo SDK 58, React Native 0.88 and strict TypeScript, already in place. **Approv
 | `expo-build-properties` | iOS build setting that [React Native Firebase needs](https://rnfirebase.io/) |
 | `firebase-admin` (dev) | Publishing scripts |
 | `@firebase/rules-unit-testing`, `firebase-tools` (dev) | Rules tests and the local emulator |
+| `fast-check` (dev) | Generated inputs for property tests |
 
 ## Commands
 
@@ -140,7 +141,7 @@ Failing test first, as `CLAUDE.md` requires. `CONSTRAINTS.md` lists the checks t
 | Screens, including every loading, offline and error state | Jest and React Native Testing Library, finding controls by role and label | `check.sh` |
 | Contrast of every text and background pair, in light and dark mode | Jest | `check.sh` |
 | Rules, Firestore reads and publishing scripts | Emulator | CI |
-| Main user flows | End-to-end test. Tool chosen in the `schedule` plan | Chosen in the `schedule` plan |
+| Main user flows | End-to-end tests with Maestro | The laptop, before PRs that change screens |
 
 ## Boundaries
 
