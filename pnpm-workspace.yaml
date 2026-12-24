@@ -8,3 +8,7 @@ allowBuilds:
   protobufjs: false
   # Comes in through firebase-tools. Optional, and only for the hosting emulator.
   re2: false
+
+# Comes in through react-native, and has to match its version exactly. Change both together.
+overrides:
+  "@react-native/metro-config": 0.88.2

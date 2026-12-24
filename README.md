@@ -23,11 +23,12 @@ App for attendees and organizers of the GSMDCA National Specialty.
    mise exec -- pnpm install
    ```
 
-3. Run the app in a development build. Android needs Android Studio, iOS needs Xcode:
+3. Run the app. Mobile uses a development build: Android needs Android Studio, iOS needs Xcode:
 
    ```sh
    pnpm android
    pnpm ios
+   pnpm web
    ```
 
 4. Test the Firestore rules in the local emulator. The first run downloads Java and the emulator:

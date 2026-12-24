@@ -2,6 +2,7 @@
   "expo": {
     "name": "gsmdcans",
     "slug": "gsmdcans",
+    "scheme": "gsmdcans",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -19,6 +20,10 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
-    }
+    },
+    "web": {
+      "output": "single"
+    },
+    "plugins": ["expo-router"]
   }
 }
