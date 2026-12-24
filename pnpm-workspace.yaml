@@ -9,6 +9,12 @@ allowBuilds:
   # Comes in through firebase-tools. Optional, and only for the hosting emulator.
   re2: false
 
-# Comes in through react-native, and has to match its version exactly. Change both together.
+# Packages we don't use directly, but that have to match the Expo SDK or the mobile builds fail.
+# Update them with each SDK, from node_modules/expo/bundledNativeModules.json.
 overrides:
+  # Same version as react-native.
   "@react-native/metro-config": 0.88.2
+  # Come in through expo-router.
+  react-native-gesture-handler: ~3.3.0
+  react-native-reanimated: 4.7.1
+  react-native-worklets: 0.13.3

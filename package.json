@@ -14,9 +14,9 @@
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
     "test": "jest",
-    "firebase": "mise exec java@temurin-25.0.5+8.0.LTS -- firebase",
-    "emulator": "pnpm firebase emulators:start --only firestore --project demo-gsmdcans",
-    "test:emulator": "pnpm firebase emulators:exec --only firestore --project demo-gsmdcans 'jest --config jest.emulator.config.cjs'"
+    "firebase:local": "mise exec java@temurin-25.0.5+8.0.LTS -- firebase",
+    "emulator": "pnpm firebase:local emulators:start --only firestore --project demo-gsmdcans",
+    "test:emulator": "pnpm firebase:local emulators:exec --only firestore --project demo-gsmdcans 'jest --config jest.emulator.config.cjs'"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",
