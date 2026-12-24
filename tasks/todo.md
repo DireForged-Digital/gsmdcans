@@ -18,8 +18,8 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 1: Set up the Firebase project (user)
 
-- [ ] In the dev Firebase project, iOS and Android apps are registered as `digital.direforged.gsmdcans.dev`, plus a web app
-- [ ] The two mobile config files are in the repo folder and the web config is in `.env.local`, once task 4 has git ignoring the mobile files
+- [x] In the dev Firebase project, iOS and Android apps are registered as `digital.direforged.gsmdcans.dev`, plus a web app
+- [x] The two mobile config files are in the repo folder and the web config is in `.env.local`, once task 4 has git ignoring the mobile files
 
 **Verify:** the Firebase console shows three apps. **Depends on:** nothing. **Files:** none in git.
 
@@ -27,7 +27,7 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 - [x] Anyone can read `events`. Every write, and every other collection, is denied
 - [x] `pnpm emulator` and `pnpm test:emulator` work, using Java 25 only for the emulator
-- [ ] CI runs the emulator tests, and `CONSTRAINTS.md` lists them under "Enforced"
+- [x] CI runs the emulator tests, and `CONSTRAINTS.md` lists them under "Enforced"
 
 **Verify:** `pnpm test:emulator`, and CI passes. **Depends on:** nothing. **Files:** `firebase.json`, `firestore.rules`, `firestore.rules.emulator.test.ts`, `package.json`, `check.yml`.
 
@@ -56,7 +56,7 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 ### Checkpoint: Setup
 
 - [x] All three platforms build and start
-- [ ] Rules tests pass in CI
+- [x] Rules tests pass in CI
 - [ ] User reviews before phase 2
 
 ## Phase 2: Data
