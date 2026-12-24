@@ -110,13 +110,20 @@ How we verify work in this repo. What it has to meet: [CONSTRAINTS.md](../CONSTR
 
 - Scans PRs that change code, each push to `main`, and weekly.
 
-**Dependabot:**
+**Renovate** (`.github/renovate.jsonc`):
 
-- Updates the pinned actions and npm packages weekly, a day after each release.
-- Minor and patch updates share one PR.
-- Each major gets its own PR.
+- Updates the pinned actions, npm packages and `mise.toml` tools on Mondays, at least 3 days after each release.
+  - Packages that come in through another one only wait 1 day, pnpm's default.
+- Minor and patch updates share one PR per group: actions, packages and tools.
+- Majors get their own PRs.
+- Opens a PR to pin any action that isn't pinned to a commit SHA. Ignores a tag that moves to a new commit, since it may be hijacked.
 - Skips packages whose version the Expo SDK decides. Update those with `pnpm expo install --fix`.
   - It misses `@react-native/*` packages. Set those by hand to the exact `react-native` version.
+- Opens a PR for a known vulnerability the next time it runs, on any day, including in the packages it otherwise skips.
+  - It reads GitHub's Dependabot alerts.
+  - It only fixes npm packages in `package.json`. For a package that comes in through another one, check the alert by hand.
+  - GitHub doesn't send alerts for actions pinned to a commit SHA. Their fixes come with the Monday updates.
+- The "Dependency Dashboard" issue lists open and waiting updates. A broken config gets its own issue.
 
 ## How we improve
 

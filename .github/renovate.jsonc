@@ -1,0 +1,62 @@
+// Renovate opens PRs to keep dependencies current. Each PR runs the same `check` job as any other.
+// Covers npm packages, GitHub Actions, and the tools in mise.toml.
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    // Pins any new action to a commit SHA. Later updates write its full version in the comment.
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":semanticCommitTypeAll(build)",
+  ],
+  // Mondays, UTC. All day, because the app may only check this repo once a day.
+  "schedule": ["* * * * 1"],
+  // Gives "build(deps): …" titles, which pass the Conventional Commits check.
+  "semanticCommits": "enabled",
+  // Wait 3 days after a release, so a bad or hijacked release has time to be caught first.
+  // npm packages can be pulled within their first 3 days.
+  "minimumReleaseAge": "3 days",
+  // Security fixes skip the schedule and the wait.
+  "vulnerabilityAlerts": { "enabled": true },
+  "packageRules": [
+    // Minor and patch updates share one PR per group, so small fixes go in quickly.
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "actions",
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "packages",
+    },
+    {
+      "matchManagers": ["mise"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "tools",
+    },
+    // A released tag shouldn't move. If one does, it may be hijacked, and the 3-day wait can miss it.
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false,
+    },
+    // The Expo SDK decides these versions. Update them with `pnpm expo install --fix`.
+    // It skips `@react-native/*`: set those by hand to the exact `react-native` version.
+    {
+      "matchPackageNames": [
+        "expo",
+        "expo-*",
+        "react",
+        "react-native",
+        "@react-native/*",
+        "@types/react",
+        "typescript",
+        "jest",
+        "jest-expo",
+        "@types/jest",
+      ],
+      "matchManagers": ["npm"],
+      "enabled": false,
+    },
+  ],
+}
