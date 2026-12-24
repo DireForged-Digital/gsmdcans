@@ -30,7 +30,7 @@ Anyone with the app can see what's happening at the Specialty, when and where, a
 ### Event screen
 
 - Shows title, day, time and status, plus end time, location, judge and description when there are any.
-- Everything on it updates while open, including the time and status.
+- Everything on it updates while open, including the time and status. Screen readers announce a new time or "Cancelled".
 - An unknown event ID shows "Event not found" and a way back to the agenda.
 
 With no events published, the agenda says "The schedule isn't posted yet".

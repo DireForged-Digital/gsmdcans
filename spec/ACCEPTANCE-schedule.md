@@ -47,7 +47,7 @@ Events here are made up. Unless a test says otherwise, it's Tuesday, November 16
 | --- | --- | --- | --- | --- |
 | SCH-18 | Rally has every detail | I tap Rally, then go back | Title, day, start and end times, location, judge, description and status, then the agenda again | Maestro |
 | SCH-19 | An event has no end time, location, judge or description | I open it | Only what it has. No blank lines or empty labels | Jest |
-| SCH-20 | Rally's screen is open | Rally moves to 2:00 PM, then gets cancelled | The new time appears, then "Cancelled", without leaving the screen | Jest |
+| SCH-20 | Rally's screen is open | Rally moves to 2:00 PM, then gets cancelled | The new time appears, then "Cancelled", without leaving the screen. Screen readers announce each one | Jest |
 | SCH-21 | A link points to an event that doesn't exist | I open the link | "Event not found", and a way to the agenda | Jest |
 | SCH-22 | I'm on web | I open Rally's address directly | Rally's screen | Maestro |
 
