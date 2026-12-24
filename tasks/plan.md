@@ -84,6 +84,7 @@ Approving this plan approves these:
 | Firebase doesn't build with SDK 58 on a platform | High | Task 4 proves it before any feature code |
 | Free Firestore allows [50,000 reads a day](https://firebase.google.com/docs/firestore/quotas). At 40 events, that's about 1,250 full loads, and results will add more | High during the week | The user is OK with the paid Blaze plan on a low budget. Extra reads are [about $0.03 per 100,000](https://cloud.google.com/firestore/pricing), depending on region. Alerts only send email, and [spend caps don't cover Firestore yet](https://firebase.google.com/docs/projects/billing/spend-caps), so check again in task 20 |
 | Time zone support is missing on mobile | Medium | Task 5 tests it on both. If it fails, stop and ask before adding a package |
+| The agenda jumps when an event above moves (SCH-49) | Medium | Task 13 tests this first, on all three platforms, before the rest of the agenda |
 | Maestro's web beta is unreliable | Low | Test web with the `verify` skill instead |
 
 ## What only the user can do

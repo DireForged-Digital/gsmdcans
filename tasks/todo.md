@@ -8,9 +8,9 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 0: Write the acceptance tests in plain words
 
-- [ ] Every behavior and success criterion in the schedule spec has at least one test with an ID, including offline, errors and things that should be refused
-- [ ] Each says the starting point, what someone does and what they should see, with no code
-- [ ] Each says where it will run: Jest, emulator, Maestro or by hand
+- [x] Every behavior and success criterion in the schedule spec has at least one test with an ID, including offline, errors and things that should be refused
+- [x] Each says the starting point, what someone does and what they should see, with no code
+- [x] Each says where it will run: Jest, emulator, Maestro or by hand
 
 **Verify:** the user approves them. **Depends on:** nothing. **Files:** `spec/ACCEPTANCE-schedule.md`.
 
@@ -130,6 +130,7 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 13: Show the agenda
 
+- [ ] First, a rough list proves the screen stays put when an event above it moves, on iOS, Android and web
 - [ ] Shows every event by day, with "In progress", "Ended" and "Cancelled"
 - [ ] Screen readers get each row as one clear sentence, and day headers as headings
 - [ ] `App.tsx` and `App.test.tsx` are gone, with the `Floor-approved` line in the commit

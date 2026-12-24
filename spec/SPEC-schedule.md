@@ -24,12 +24,13 @@ Anyone with the app can see what's happening at the Specialty, when and where, a
 - An event with an end time says "In progress" between its start and end. One without an end time never says so.
 - Past events stay in the list, marked with the word "Ended", in a quieter style that still meets the contrast rule. An event is past after its end time, or after its day if it has no end time.
 - While the app is open, "In progress", past events and the next event update at least once a minute, and right away when someone returns to the app. The list doesn't scroll by itself, and screen readers read the new label when someone reaches it instead of interrupting.
+- An event whose time changes moves to its new place right away. What's on screen stays put when something above it changes. Nothing marks the event as changed: announcements cover that.
 - Cancelled events stay in place, marked with the word "Cancelled". They're never "In progress" or the next event.
 
 ### Event screen
 
 - Shows title, day, time and status, plus end time, location, judge and description when there are any.
-- Updates while open.
+- Everything on it updates while open, including the time and status.
 - An unknown event ID shows "Event not found" and a way back to the agenda.
 
 With no events published, the agenda says "The schedule isn't posted yet".
