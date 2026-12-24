@@ -2,3 +2,19 @@
 allowBuilds:
   # Comes in through jest. Ships a prebuilt binary, so it doesn't need its script.
   "@parcel/watcher": false
+  # Comes in through firebase. Sets defaults from the environment, which we don't use.
+  "@firebase/util": false
+  # Comes in through firebase. Only prints a version warning.
+  protobufjs: false
+  # Comes in through firebase-tools. Optional, and only for the hosting emulator.
+  re2: false
+
+# Packages we don't use directly, but that have to match the Expo SDK or the mobile builds fail.
+# Update them with each SDK, from node_modules/expo/bundledNativeModules.json.
+overrides:
+  # Same version as react-native.
+  "@react-native/metro-config": 0.88.2
+  # Come in through expo-router.
+  react-native-gesture-handler: ~3.3.0
+  react-native-reanimated: 4.7.1
+  react-native-worklets: 0.13.3

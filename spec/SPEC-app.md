@@ -18,6 +18,7 @@ Every module builds and checks its screens on all three as it goes. Web differs 
 - No offline storage. An open page keeps what it has loaded, but reopening it needs a connection.
 - Everything works with a keyboard, with visible focus.
 - Layouts fit wide screens as well as phone-sized ones.
+- Each screen sets its own page title, so browser tabs, history and screen readers can tell them apart.
 
 ## Behavior
 

@@ -18,45 +18,45 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 1: Set up the Firebase project (user)
 
-- [ ] iOS and Android apps are registered as `digital.direforged.gsmdcans`, plus a web app
-- [ ] The two mobile config files are in the repo folder and the web config is in `.env.local`, once task 4 has git ignoring the mobile files
+- [x] In the dev Firebase project, iOS and Android apps are registered as `digital.direforged.gsmdcans.dev`, plus a web app
+- [x] The two mobile config files are in the repo folder and the web config is in `.env.local`, once task 4 has git ignoring the mobile files
 
 **Verify:** the Firebase console shows three apps. **Depends on:** nothing. **Files:** none in git.
 
 ### Task 2: Add Firestore rules and the emulator
 
-- [ ] Anyone can read `events`. Every write, and every other collection, is denied
-- [ ] `pnpm emulator` and `pnpm test:emulator` work, using Java 25 only for the emulator
-- [ ] CI runs the emulator tests, and `CONSTRAINTS.md` lists them under "Enforced"
+- [x] Anyone can read `events`. Every write, and every other collection, is denied
+- [x] `pnpm emulator` and `pnpm test:emulator` work, using Java 25 only for the emulator
+- [x] CI runs the emulator tests, and `CONSTRAINTS.md` lists them under "Enforced"
 
 **Verify:** `pnpm test:emulator`, and CI passes. **Depends on:** nothing. **Files:** `firebase.json`, `firestore.rules`, `firestore.rules.emulator.test.ts`, `package.json`, `check.yml`.
 
 ### Task 3: Add Expo Router and web
 
-- [ ] The current placeholder shows through Router on iOS, Android and web
-- [ ] `pnpm web` works, and `App.test.tsx` still passes unchanged
+- [x] The current placeholder shows through Router on iOS, Android and web
+- [x] `pnpm web` works, and `App.test.tsx` still passes unchanged
 
 **Verify:** open it on all three. **Depends on:** nothing. **Files:** `index.ts`, `src/app/_layout.tsx`, `src/app/index.tsx`, `app.json`, `package.json`.
 
 ### Task 4: Add Firebase to the mobile builds
 
-- [ ] iOS and Android build and start with React Native Firebase
-- [ ] Web builds without it
-- [ ] Git ignores the mobile config files and service account keys
+- [x] iOS and Android build and start with React Native Firebase
+- [x] Web builds without it
+- [x] Git ignores the mobile config files and service account keys
 
-**Verify:** `pnpm ios`, `pnpm android` and `pnpm web`. **Depends on:** 1 for the config files, 3. **Files:** `app.json`, `package.json`, `.gitignore`.
+**Verify:** `pnpm ios`, `pnpm android` and `pnpm web`. **Depends on:** 1 for the config files, 3. **Files:** `app.json`, `app.config.ts`, `package.json`, `.gitignore`.
 
 ### Task 5: Get the current time at the venue
 
-- [ ] Returns Doswell's local date and time from any device time zone, including across the November clock change
-- [ ] Gives the right answer on a real iOS and Android build, not only in Jest
+- [x] Returns Doswell's local date and time from any device time zone, including across the November clock change
+- [x] Gives the right answer on a real iOS and Android build, not only in Jest
 
 **Verify:** `pnpm test`, then compare on both with the device set to Pacific time. **Depends on:** 3. **Files:** `src/schedule/venueTime.ts` and its test.
 
 ### Checkpoint: Setup
 
-- [ ] All three platforms build and start
-- [ ] Rules tests pass in CI
+- [x] All three platforms build and start
+- [x] Rules tests pass in CI
 - [ ] User reviews before phase 2
 
 ## Phase 2: Data
