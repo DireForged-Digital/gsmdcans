@@ -48,6 +48,10 @@ GoogleService-Info*.plist
 *serviceAccount*.json
 *-firebase-adminsdk-*.json
 
+# The real schedule, which names real people
+/schedule*.json
+!/schedule.example.json
+
 # local env files
 .env*
 

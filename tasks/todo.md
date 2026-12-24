@@ -71,11 +71,11 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 7: Publish a schedule to the emulator
 
-- [ ] Follows every publishing rule in both specs: all or nothing, warnings, one year per file, no deletes
-- [ ] `--dry-run` lists changes and writes nothing
-- [ ] The repo has an example file with made-up events, and git ignores the real one
+- [x] Follows every publishing rule in both specs: all or nothing, warnings, one year per file, no deletes
+- [x] `--dry-run` lists changes and writes nothing
+- [x] The repo has an example file with made-up events, and git ignores the real one
 
-**Verify:** `pnpm test:emulator`, then publish the example file. **Depends on:** 2, 6. **Files:** `scripts/publish-schedule.ts`, its test, `schedule.example.json`, `package.json`, `.gitignore`.
+**Verify:** `pnpm test:emulator`, then publish the example file. **Depends on:** 2, 6. **Files:** `scripts/publish-schedule.mts`, its test, `schedule.example.json`, `package.json`, `.gitignore`.
 
 ### Task 8: Read events live
 
@@ -199,4 +199,4 @@ Not scheduled. Start it when the user asks.
 - [ ] The project is on the Blaze plan with a low budget and alerts. The user picks the amount, from an estimate of the week's reads
 - [ ] Every event in the real schedule shows on the right day at the right time
 
-**Verify:** a published change reaches an open app within 10 seconds. **Depends on:** 1, 19. **Files:** `scripts/publish-schedule.ts`, its test, `README.md`.
+**Verify:** a published change reaches an open app within 10 seconds. **Depends on:** 1, 19. **Files:** `scripts/publish-schedule.mts`, its test, `README.md`.

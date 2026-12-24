@@ -13,8 +13,9 @@
     "lint:fix": "oxlint --fix",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",
-    "test": "jest",
+    "test": "TZ=America/Los_Angeles jest",
     "firebase:local": "mise exec java@temurin-25.0.5+8.0.LTS -- firebase",
+    "schedule:publish": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/publish-schedule.mts",
     "emulator": "pnpm firebase:local emulators:start --only firestore --project demo-gsmdcans",
     "test:emulator": "pnpm firebase:local emulators:exec --only firestore --project demo-gsmdcans 'jest --config jest.emulator.config.cjs'"
   },
@@ -45,6 +46,7 @@
     "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
     "fast-check": "^4.11.1",
+    "firebase-admin": "^14.7.0",
     "firebase-tools": "^16.0.1",
     "jest": "~30.5.2",
     "jest-expo": "~58.0.18",

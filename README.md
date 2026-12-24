@@ -33,13 +33,22 @@ App for attendees and organizers of the GSMDCA National Specialty.
    pnpm web
    ```
 
-5. Test the Firestore rules in the local emulator. The first run downloads Java and the emulator:
+5. Test the Firestore rules and the publishing script in the local emulator. The first run downloads Java and the emulator:
 
    ```sh
    pnpm test:emulator
    ```
 
-6. Run the checks:
+6. Publish the example schedule to the emulator. Keep `pnpm emulator` running in one terminal, and in another:
+
+   ```sh
+   pnpm schedule:publish schedule.example.json --dry-run
+   pnpm schedule:publish schedule.example.json
+   ```
+
+   Git ignores the real schedule, `schedule.json`, because it names real people.
+
+7. Run the checks:
 
    ```sh
    ./scripts/check.sh
