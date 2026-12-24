@@ -79,9 +79,9 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 8: Read events live
 
-- [ ] Gives the screen loading, events, offline or error, and updates when an event changes
-- [ ] Skips and logs an event with a bad shape
-- [ ] Lint fails if anything outside `src/firebase/` imports Firebase
+- [x] Gives the screen loading, events, offline or error, and updates when an event changes
+- [x] Skips and logs an event with a bad shape
+- [x] Lint fails if anything outside `src/firebase/` imports Firebase
 
 **Verify:** `pnpm test` and `pnpm test:emulator`. **Depends on:** 4, 6, 7. **Files:** `src/firebase/events.ts`, `src/firebase/events.web.ts`, a shared file and its test, `.oxlintrc.json`.
 

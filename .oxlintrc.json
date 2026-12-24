@@ -37,6 +37,23 @@
     "react/rules-of-hooks": "error",
     "typescript/no-explicit-any": "error",
     "typescript/no-misused-promises": "error",
-    "typescript/no-unsafe-type-assertion": "error"
-  }
+    "typescript/no-unsafe-type-assertion": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["firebase", "firebase/*", "@firebase/*", "@react-native-firebase/*"],
+            "message": "Only src/firebase/ uses Firebase, so data is checked in one place."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/firebase/**", "**/*.emulator.test.ts"],
+      "rules": { "no-restricted-imports": "off" }
+    }
+  ]
 }

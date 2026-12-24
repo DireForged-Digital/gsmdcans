@@ -23,7 +23,18 @@ App for attendees and organizers of the GSMDCA National Specialty.
    mise exec -- pnpm install
    ```
 
-3. For mobile, download `google-services.json` and `GoogleService-Info.plist` from the dev Firebase project into the project root. Git ignores them.
+3. Add the Firebase config. For mobile, download `google-services.json` and `GoogleService-Info.plist` from the dev Firebase project into the project root. For web, copy the web app's config from the same place into `.env.local`. Git ignores all three.
+
+   ```sh
+   EXPO_PUBLIC_FIREBASE_API_KEY=
+   EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=
+   EXPO_PUBLIC_FIREBASE_PROJECT_ID=
+   EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=
+   EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+   EXPO_PUBLIC_FIREBASE_APP_ID=
+   ```
+
+   While developing, the app and the publishing script only use the local emulator.
 
 4. Run the app. Mobile uses a development build: Android needs Android Studio, iOS needs Xcode:
 

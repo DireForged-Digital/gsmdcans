@@ -19,7 +19,8 @@ async function publish() {
   await fetch(`http://${emulator}`).catch(() => {
     throw new Error("The emulator isn't running. Start it with `pnpm emulator`");
   });
-  initializeApp({ projectId: "demo-gsmdcans" });
+  // The emulator keeps each project's data apart, so this has to be the project the app uses.
+  initializeApp({ projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID ?? "demo-gsmdcans" });
   const db = getFirestore();
   // A missing detail is undefined here, and Firestore refuses that by default.
   db.settings({ ignoreUndefinedProperties: true });
