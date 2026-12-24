@@ -73,12 +73,17 @@ function readFile(file: unknown): { events: ScheduleEvent[]; problems: string[] 
       return;
     }
 
-    const problem = ids.has(id) ? "ID is used more than once" : findProblem(id, data);
+    if (ids.has(id)) problems.push(`${id}: ID is used more than once`);
     ids.add(id);
-    if (problem) problems.push(`${id}: ${problem}`);
 
     const parsed = parseEvent(id, data);
-    if ("event" in parsed) events.push(parsed.event);
+    if ("problem" in parsed) {
+      problems.push(`${id}: ${parsed.problem}`);
+      return;
+    }
+    events.push(parsed.event);
+    const mistake = findMistake(parsed.event, data);
+    if (mistake) problems.push(`${id}: ${mistake}`);
   });
 
   const years = [...new Set(events.map(yearOf))].sort();
@@ -87,18 +92,14 @@ function readFile(file: unknown): { events: ScheduleEvent[]; problems: string[] 
   return { events, problems };
 }
 
-function findProblem(id: string, data: Record<string, unknown>): string | undefined {
-  const parsed = parseEvent(id, data);
-  if ("problem" in parsed) return parsed.problem;
-
-  const { event } = parsed;
-  // The app ignores these two, but here they're likely typos.
+/** Finds what the app would accept, but a schedule file shouldn't have. */
+function findMistake(event: ScheduleEvent, data: object): string | undefined {
   const unknownField = Object.keys(data).find((field) => !(field in event));
   if (unknownField) return `"${unknownField}" isn't a field`;
   if (!eventKinds.includes(event.kind)) {
     return `"${event.kind}" isn't a kind. Use ${eventKinds.join(", ")}`;
   }
-  if (!id.startsWith(`${yearOf(event)}-`)) return `ID must start with ${yearOf(event)}-`;
+  if (!event.id.startsWith(`${yearOf(event)}-`)) return `ID must start with ${yearOf(event)}-`;
   return undefined;
 }
 
