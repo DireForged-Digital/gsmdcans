@@ -122,6 +122,7 @@ How we verify work in this repo. What it has to meet: [CONSTRAINTS.md](../CONSTR
 - Opens a PR to pin any action that isn't pinned to a commit SHA. Ignores a tag that moves to a new commit, since it may be hijacked.
 - Skips packages whose version the Expo SDK decides. Update those with `pnpm expo install --fix`.
   - It misses `@react-native/*` packages. Set those by hand to the exact `react-native` version.
+  - It also misses the `overrides` in `pnpm-workspace.yaml`. The comments there say where each version comes from.
 - Opens a PR for a known vulnerability the next time it runs, on any day, including in the packages it otherwise skips.
   - It reads GitHub's Dependabot alerts.
   - It only fixes npm packages in `package.json`. For a package that comes in through another one, check the alert by hand.

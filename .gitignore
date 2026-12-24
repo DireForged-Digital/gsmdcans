@@ -40,8 +40,8 @@ yarn-error.*
 *-debug.log
 
 # Firebase app config, downloaded from the console
-google-services.json
-GoogleService-Info.plist
+google-services*.json
+GoogleService-Info*.plist
 
 # Firebase service account keys
 *service-account*.json

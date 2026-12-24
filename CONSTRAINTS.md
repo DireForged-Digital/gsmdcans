@@ -42,17 +42,15 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 
 | What | Today | Direction |
 | --- | --- | --- |
-| Known vulnerabilities in packages (Dependabot) | 1 high, 4 moderate. The high is `parse5`, used only by test packages | Fix high and above first |
+| Known vulnerabilities in packages (Dependabot) | 2 high, 4 moderate, 1 low, counted with `pnpm audit`. The highs are `parse5`, used only by test packages, and `@grpc/grpc-js`, which comes in through Firebase but only its Node files use, so it isn't in the app | Fix high and above first |
 | Likely security bugs in code (CodeQL) | Runs on PRs, `main` and weekly | Fix what it finds |
-| App bundle, per platform (`expo export`) | 1.5 MB | Set a limit after the first few features |
+| App bundle, per platform (`expo export`) | 2.5 MB on iOS and Android, 1.1 MB on web | Set a limit after the first few features |
 
 ## To add with each part
 
 No placeholder checks for code that doesn't exist yet. Move each one to "Enforced" when it runs.
 
-- **Firebase setup:**
-  - Ignore service account keys before downloading one.
-  - Let only one folder import Firebase (oxlint `no-restricted-imports`), so document shapes are checked in one place.
+- **First Firebase import in the app:** let only one folder import it (oxlint `no-restricted-imports`), so document shapes are checked in one place.
 - **First Firestore read or write:** integration tests of our code against the emulator.
 - **First screen:**
   - Tests that find controls by role and label. The lint rules miss unlabeled inputs and icon buttons.
