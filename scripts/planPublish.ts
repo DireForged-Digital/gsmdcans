@@ -24,6 +24,12 @@ export function readOptions(args: string[]): { path: string; dryRun: boolean } {
   return { path, dryRun: values["dry-run"] };
 }
 
+/** The emulator keeps each project's data apart, so this has to be the project the app uses. */
+export function readProjectId(fromEnv: string | undefined): string {
+  if (fromEnv === "") throw new Error("EXPO_PUBLIC_FIREBASE_PROJECT_ID is blank in .env.local");
+  return fromEnv ?? "demo-gsmdcans";
+}
+
 /** Compares a schedule file with what's stored, and decides what to write. */
 export function planPublish(file: unknown, stored: StoredEvent[]): PublishPlan {
   const { events, problems } = readFile(file);

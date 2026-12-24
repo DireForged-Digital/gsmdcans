@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 
-import { describePlan, planPublish, readOptions } from "./planPublish.ts";
+import { describePlan, planPublish, readOptions, readProjectId } from "./planPublish.ts";
 
 // Set before connecting, so the script can't reach a live project.
 const emulator = "127.0.0.1:8080";
@@ -19,8 +19,7 @@ async function publish() {
   await fetch(`http://${emulator}`).catch(() => {
     throw new Error("The emulator isn't running. Start it with `pnpm emulator`");
   });
-  // The emulator keeps each project's data apart, so this has to be the project the app uses.
-  initializeApp({ projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID ?? "demo-gsmdcans" });
+  initializeApp({ projectId: readProjectId(process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID) });
   const db = getFirestore();
   // A missing detail is undefined here, and Firestore refuses that by default.
   db.settings({ ignoreUndefinedProperties: true });

@@ -1,5 +1,5 @@
 import example from "../schedule.example.json";
-import { describePlan, planPublish, readOptions } from "./planPublish";
+import { describePlan, planPublish, readOptions, readProjectId } from "./planPublish";
 
 const rally = {
   id: "2027-rally",
@@ -161,5 +161,16 @@ describe("the options it takes", () => {
     ["--live, which isn't set up yet", ["a.json", "--live"]],
   ])("refuses %s", (_, args) => {
     expect(() => readOptions(args)).toThrow();
+  });
+});
+
+describe("the project it publishes to", () => {
+  test("is the app's, or a made-up one without .env.local", () => {
+    expect(readProjectId("the-apps-project")).toBe("the-apps-project");
+    expect(readProjectId(undefined)).toBe("demo-gsmdcans");
+  });
+
+  test("can't be blank, because the app wouldn't find the events", () => {
+    expect(() => readProjectId("")).toThrow("EXPO_PUBLIC_FIREBASE_PROJECT_ID");
   });
 });
