@@ -87,16 +87,16 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 9: Work out the agenda
 
-- [ ] Picks the latest year, groups by day and sorts by time
-- [ ] Finds in progress, ended and next events, following the spec for overlaps, missing end times and cancelled events
-- [ ] Finds where the agenda opens before, during and after the Specialty
+- [x] Picks the latest year, groups by day and sorts by time
+- [x] Finds in progress, ended and next events, following the spec for overlaps, missing end times and cancelled events
+- [x] Finds where the agenda opens before, during and after the Specialty
 
 **Verify:** `pnpm test`, including property tests. **Depends on:** 6. **Files:** `src/schedule/agenda.ts` and its test.
 
 ### Task 10: Show dates and times
 
-- [ ] Shows 12 or 24-hour time from the device's setting, and 12-hour if a browser doesn't say
-- [ ] Shows the same time whatever the device's time zone
+- [x] Shows 12 or 24-hour time from the device's setting, and 12-hour if a browser doesn't say
+- [x] Shows the same time whatever the device's time zone
 
 **Verify:** `pnpm test`, run in several time zones. **Depends on:** 6. **Files:** `src/schedule/formatTime.ts`, its test, `package.json`.
 

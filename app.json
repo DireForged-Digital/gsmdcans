@@ -26,6 +26,7 @@
     },
     "plugins": [
       "expo-router",
+      "expo-localization",
       "@react-native-firebase/app",
       ["expo-build-properties", { "ios": { "useFrameworks": "dynamic" } }]
     ]
