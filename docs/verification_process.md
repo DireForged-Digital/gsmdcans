@@ -58,6 +58,7 @@ How we verify work in this repo. What it has to meet: [CONSTRAINTS.md](../CONSTR
 3. **Review** with fresh agents:
    - Code reviewer: always.
    - Security reviewer: when the change touches sign-in, Firestore rules, pushes, private data, dependencies, hooks or CI.
+   - Accessibility reviewer: when the change touches screens, components, colors or text people see.
 4. **Fix** findings, then review again.
 5. **Stop** after 3 rounds.
 

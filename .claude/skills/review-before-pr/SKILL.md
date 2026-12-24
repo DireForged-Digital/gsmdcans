@@ -23,6 +23,7 @@ Start a new agent for each review, so the reviewer isn't the author:
 
 - **Always:** the `agent-skills:code-reviewer` agent
 - **Also, when the change touches** sign-in, Firestore rules, pushes, private data, dependencies, hooks or CI: the `agent-skills:security-auditor` agent
+- **Also, when the change touches** screens, components, colors or text people see: the `agent-skills:accessibility-auditor` agent. Tell it this is a React Native app, and to check the rules in `docs/accessibility.md`
 
 Tell each agent to read `REVIEW.md` and any `REVIEW.md` in a folder the change touches, and to use only those labels. Give it the diff. Don't give it your opinion of the change.
 

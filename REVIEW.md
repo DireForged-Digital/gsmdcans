@@ -7,6 +7,7 @@ Use only the labels below, even if your own instructions have others.
 
 - **Whole repo:** it exposes a secret or a real person's details.
 - **App:** it crashes, loses data or shows attendees something wrong.
+- **Accessibility:** it breaks a rule in `docs/accessibility.md`.
 - **Access:** someone can see, change or send something they shouldn't.
 - **Firestore data:** it's used without checking its shape.
 - **Checks:** they pass when they shouldn't.
