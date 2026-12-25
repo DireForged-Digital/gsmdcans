@@ -9,7 +9,6 @@ import { collection, doc, getDocs, setDoc } from "firebase/firestore";
 const { id: rallyId, ...rally } = {
   id: "2027-rally",
   title: "Rally",
-  kind: "working",
   startsAt: "2027-11-16T08:00",
   endsAt: "2027-11-16T11:00",
   location: "Ring 1",

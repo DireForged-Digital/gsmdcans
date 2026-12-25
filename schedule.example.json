@@ -2,7 +2,6 @@
   {
     "id": "2027-site-setup",
     "title": "Show Site Setup",
-    "kind": "setup",
     "startsAt": "2027-11-13T08:00",
     "endsAt": "2027-11-13T17:00",
     "location": "Main Building",
@@ -11,7 +10,6 @@
   {
     "id": "2027-welcome-party",
     "title": "Welcome Party",
-    "kind": "social",
     "startsAt": "2027-11-14T18:00",
     "endsAt": "2027-11-14T21:00",
     "location": "Banquet Hall",
@@ -21,7 +19,6 @@
   {
     "id": "2027-herding",
     "title": "Herding",
-    "kind": "working",
     "startsAt": "2027-11-16T08:00",
     "endsAt": "2027-11-16T15:00",
     "location": "Field 2",
@@ -31,7 +28,6 @@
   {
     "id": "2027-rally",
     "title": "Rally",
-    "kind": "working",
     "startsAt": "2027-11-16T08:00",
     "endsAt": "2027-11-16T11:00",
     "location": "Ring 1",
@@ -42,7 +38,6 @@
   {
     "id": "2027-pack-hike",
     "title": "Pack Hike",
-    "kind": "working",
     "startsAt": "2027-11-17T07:30",
     "location": "Trailhead",
     "status": "cancelled"
@@ -50,7 +45,6 @@
   {
     "id": "2027-health-seminar",
     "title": "Health Seminar",
-    "kind": "special",
     "startsAt": "2027-11-17T13:00",
     "endsAt": "2027-11-17T14:30",
     "location": "Meeting Room",
@@ -59,7 +53,6 @@
   {
     "id": "2027-sweepstakes",
     "title": "Sweepstakes",
-    "kind": "conformation",
     "startsAt": "2027-11-18T08:30",
     "endsAt": "2027-11-18T12:00",
     "location": "Ring 1",
@@ -69,7 +62,6 @@
   {
     "id": "2027-awards-banquet",
     "title": "Awards Banquet",
-    "kind": "social",
     "startsAt": "2027-11-19T18:30",
     "status": "scheduled"
   }

@@ -45,23 +45,12 @@ Events from past years stay in the collection for the archive. An event's year c
 | Field | Type | Required |
 | --- | --- | --- |
 | `title` | Text | Yes |
-| `kind` | `conformation`, `working`, `special`, `social` or `setup`. The app still shows events with a kind it doesn't know | Yes |
 | `startsAt` | Venue local date and time as text, such as `2027-11-16T08:00` | Yes |
 | `endsAt` | Same form, after `startsAt` | No |
 | `location` | Text | No |
 | `judge` | Text. Public, like every field here | No |
 | `description` | Text | No |
 | `status` | `scheduled` or `cancelled` | Yes |
-
-`kind` is the type of event, not who runs it:
-
-| Kind | Examples |
-| --- | --- |
-| `conformation` | Sweepstakes, Veterans, Independent Specialty |
-| `working` | Obedience, Rally, Scent Work, Draft, Herding, Weight Pull, Pack Hike |
-| `special` | Puppy Match, Top 20 Judging, Health Seminar |
-| `social` | Welcome Party, Awards Banquet, Top 20 Dinner |
-| `setup` | Show site setup |
 
 **Rules:** anyone can read `events`. Nobody can write from the app.
 
@@ -96,7 +85,7 @@ src/app/events/[id].tsx    Event screen
 
 ## Out of scope (deferred)
 
-- **Filter by event kind:** wait until the real schedule shows it's needed.
+- **Event types:** no color, label or filter. The user decided on 2026-12-25 that status is more useful, so events don't store a type.
 - **Favoriting an event to get its notifications:** the top stretch goal after the MVP. Needs push notifications from `announcements` first.
 - **Archive:** after the Specialty, the app shows that year's results instead of the agenda, and people can browse and search past years. Gets its own module and spec, because it needs `results`.
 - **Adding events to a phone calendar:** personal schedules aren't in the MVP.

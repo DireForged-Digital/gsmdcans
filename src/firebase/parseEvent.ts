@@ -11,10 +11,9 @@ const venueTimeRule = "must be a real date and time, such as 2027-11-16T08:00";
 export function parseEvent(id: string, data: unknown): ParsedEvent {
   if (!isRecord(data)) return { problem: "isn't a set of fields" };
 
-  const { title, kind, startsAt, endsAt, location, judge, description, status } = data;
+  const { title, startsAt, endsAt, location, judge, description, status } = data;
 
   if (!isText(title)) return { problem: "title must be text" };
-  if (!isText(kind)) return { problem: "kind must be text" };
   if (!isVenueTime(startsAt)) return { problem: `startsAt ${venueTimeRule}` };
   if (endsAt !== undefined && !isVenueTime(endsAt)) return { problem: `endsAt ${venueTimeRule}` };
   // Both are in the same form, so comparing the text compares the times.
@@ -30,7 +29,7 @@ export function parseEvent(id: string, data: unknown): ParsedEvent {
     return { problem: 'status must be "scheduled" or "cancelled"' };
   }
 
-  return { event: { id, title, kind, startsAt, endsAt, location, judge, description, status } };
+  return { event: { id, title, startsAt, endsAt, location, judge, description, status } };
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
