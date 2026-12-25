@@ -38,6 +38,7 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 | Tricky logic, such as schedules | Property tests that generate many inputs pass | `pnpm test` | `check.sh` |
 | Test coverage | At least 80% of changed lines, except in `.mjs` and `.cjs` tooling, and `index.ts`, which only starts the app. High enough to force a test, low enough to allow a config line | `diff-cover` | `check.sh` |
 | Accessibility | Every screen meets WCAG 2.2 AA and the rules in [docs/accessibility.md](docs/accessibility.md) | `pnpm lint` for some, `review-before-pr` for the rest | `check.sh`, before each PR |
+| Screens in the running app | Changed screens work on iOS, Android and web, at 200% text size and in landscape | `verify` skill | before each PR |
 | Check scripts | Every `*.test.sh` passes | `.github/workflows/check.yml` | CI |
 | Commit messages and PR titles | Conventional Commits | `commitlint` | commit, CI |
 
@@ -55,13 +56,6 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 
 No placeholder checks for code that doesn't exist yet. Move each one to "Enforced" when it runs.
 
-- **First screen:**
-  - A `verify` skill that:
-    - Launches the app
-    - Tries the change
-    - Tries something that should fail
-    - Takes a screenshot
-    - Repeats it at 200% text size, and in landscape
 - **First release to testers:** a pass by hand with VoiceOver and TalkBack, Google's Accessibility Scanner and Xcode's Accessibility Inspector, plus a few real attendees with a range of ages and app experience.
 - **First user flow:** an end-to-end test.
 - **First rewrite of tricky logic:** differential tests that run the old and new versions on the same inputs and compare results.

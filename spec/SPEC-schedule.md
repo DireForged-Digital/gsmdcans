@@ -51,6 +51,7 @@ Approved by the user on 2026-12-25. The same on iOS, Android and web, using this
 
 - **Agenda cards:** time on the left, then title, status and location. At large text sizes, the time moves above the title. No arrows or icons.
 - **Day headers:** the day stays at the top while its events scroll, until the next day pushes it away. It has a line under it only while it's pinned. The app's header scrolls away. If the day needs more than a fifth of the screen's height, such as on a phone in landscape with 200% text, it scrolls away too, to leave room for events.
+- **Offline note:** stays at the bottom of the screen, because the agenda often opens partway down.
 - **Wide screens:** the day stays on the left, beside its events, with no line.
 - **Event screen:** the title and status sit above the Blue Ridge mountains. Day, time, location and judge each have an icon and a bold label, with the detail under it in regular text. Then the description under "About", then results.
 - **Fonts:** Source Serif 4 for headings, Atkinson Hyperlegible for everything else.
