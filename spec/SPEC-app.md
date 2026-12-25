@@ -75,6 +75,7 @@ Expo SDK 58, React Native 0.88 and strict TypeScript, already in place. **Approv
 | `react-native-web`, `react-dom`, `@expo/metro-runtime` | [Expo's web support](https://docs.expo.dev/workflow/web/) |
 | `expo-localization` | Reads the device's [12 or 24-hour setting](https://docs.expo.dev/versions/v58.0.0/sdk/localization/) |
 | `expo-system-ui` | Android ignores the dark mode setting [without it](https://docs.expo.dev/develop/user-interface/color-themes/) |
+| `expo-font`, `@expo-google-fonts/source-serif-4`, `@expo-google-fonts/atkinson-hyperlegible` | The [design's fonts](https://docs.expo.dev/develop/user-interface/fonts/). Approved with the design |
 | `expo-build-properties` | iOS build setting that [React Native Firebase needs](https://rnfirebase.io/) |
 | `firebase-admin` (dev) | Publishing scripts |
 | `@firebase/rules-unit-testing`, `firebase-tools` (dev) | Rules tests and the local emulator |
@@ -112,7 +113,7 @@ scripts/           Publishing scripts
 firestore.rules    Security rules
 ```
 
-Tests sit next to the code, except for screens: Expo Router needs test files kept out of `src/app/`.
+Tests sit next to the code, except for acceptance tests, which are in `acceptance/`. Expo Router needs test files kept out of `src/app/`.
 
 ## Code style
 

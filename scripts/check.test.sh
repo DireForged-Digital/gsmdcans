@@ -109,6 +109,18 @@ new_repo
 printf 'export const clean = 2;\n' > index.ts
 expect_failed "failing app test fails" "Tests"
 
+new_repo
+mkdir acceptance
+printf 'test("SCH-01", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.test.ts
+expect_failed "failing acceptance test fails" "Acceptance tests"
+
+# Acceptance tests count toward coverage too.
+new_repo
+mkdir acceptance
+printf 'export const seen = 1;\n' > seen.ts
+printf 'import { seen } from "../seen";\n\ntest("SCH-01", () => {\n  expect(seen).toBe(1);\n});\n' > acceptance/seen.test.ts
+expect_failed "code only acceptance tests cover passes" ""
+
 for extension in ts js mts; do
   new_repo
   printf 'export const untested = 1;\n' > "untested.$extension"
@@ -148,7 +160,7 @@ new_repo
 mkdir coverage
 printf 'SF:index.ts\nDA:1,1\nend_of_record\n' > coverage/lcov.info
 rm node_modules
-expect_failed "missing packages fail" "Format,Types,Lint,Tests,Coverage"
+expect_failed "missing packages fail" "Format,Types,Lint,Tests,Acceptance tests,Coverage"
 if [ -e node_modules ] || [ -e pnpm-lock.yaml ]; then
   fail "checks never install or write a lockfile" "pnpm wrote files"
 else
