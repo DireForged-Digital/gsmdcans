@@ -36,6 +36,25 @@ Anyone with the app can see what's happening at the Specialty, when and where, a
 
 With no events published, the agenda says "The schedule isn't posted yet".
 
+### Look
+
+Approved by the user on 2026-12-25. The same on iOS, Android and web, using this year's Secretariat theme from the [sponsorship site](https://sponsors-gsmdcans.com/).
+
+- **Status colors:** each event is a card. Its color and words show its status:
+
+| Status | Card | Words |
+| --- | --- | --- |
+| Not started, or started with no end time | White, or navy in dark mode | None |
+| In progress | Green | "In progress" |
+| Ended | Gray, with lighter text | "Ended" |
+| Cancelled | Red | "Cancelled" |
+
+- **Agenda cards:** time on the left, then title, status and location. At large text sizes, the time moves above the title. No arrows or icons.
+- **Day headers:** the day stays at the top while its events scroll, until the next day pushes it away. It has a line under it only while it's pinned. The app's header scrolls away. On a phone in landscape with very large text, the day scrolls away too, to leave room for events.
+- **Wide screens:** the day stays on the left, beside its events, with no line.
+- **Event screen:** the title and status sit above the Blue Ridge mountains. Day, time, location and judge each have an icon and a bold label, with the detail under it in regular text. Then the description under "About", then results.
+- **Fonts:** Source Serif 4 for headings, Atkinson Hyperlegible for everything else.
+
 ## Data
 
 Firestore collection `events`. The document ID is the event ID. It starts with the year, such as `2027-rally`. It never changes and is never reused, because results will point to it.

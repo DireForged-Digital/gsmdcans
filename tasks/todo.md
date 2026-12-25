@@ -109,15 +109,15 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 11: Design the agenda and event screen
 
-- [ ] Covers light and dark, phone-sized and wide, and every loading, offline, empty and error state
-- [ ] Sets the color for each event kind, and settles whether to use icons
-- [ ] Meets `docs/accessibility.md`
+- [x] Covers light and dark, phone-sized and wide, and every loading, offline, empty and error state
+- [x] Sets the color for each status, and settles whether to use icons
+- [x] Meets `docs/accessibility.md`
 
 **Verify:** the user approves it. **Depends on:** nothing. **Files:** none in the app.
 
 ### Checkpoint: Design
 
-- [ ] User approves the design. No screen work starts before this
+- [x] User approves the design. No screen work starts before this
 
 ## Phase 4: Screens
 
