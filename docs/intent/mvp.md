@@ -29,11 +29,11 @@ The app follows the device's light or dark mode.
 ## Success
 
 - During the week, people check the app or web page instead of asking around or searching Facebook.
-- Results appear about an hour after each event.
+- Results appear on the event's screen about an hour after each event.
 
 ## Constraints
 
-- Ready for November 13-20, 2027. App store approval has to come before people travel.
+- Ready for November 13-19, 2027. App store approval has to come before people travel.
 - One developer.
 - Registration data stays out of this public repo and the public database. Only fields chosen for display get published.
 

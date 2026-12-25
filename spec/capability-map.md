@@ -12,7 +12,7 @@ Intent: [docs/intent/mvp.md](../docs/intent/mvp.md)
 | --- | --- | --- |
 | `schedule` | Event data, the agenda and a screen for each event in the app. Includes the first Firebase setup | None |
 | `venue-info` | Info tab in the app: map, RV info, nearest vet and similar | `schedule`, for the Firebase setup only |
-| `results` | Result data, the publishing script, and results in the app | `schedule` |
+| `results` | Result data, the publishing script, and results on each event's screen | `schedule` |
 | `web-page` | Puts the web version online: hosting, address, navigation and link previews | `schedule`, `venue-info`, `results` |
 | `announcements` | Organizer sign-in, sending and reading announcements in the app, and push notifications | `schedule`, for the Firebase setup only |
 | `dashboard` | Mobile home screen with announcements, next event and last event | `schedule`, `results`, `announcements` |
