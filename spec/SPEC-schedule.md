@@ -31,7 +31,7 @@ Anyone with the app can see what's happening at the Specialty, when and where, a
 
 - Shows title, day, time and status, plus end time, location, judge and description when there are any.
 - Everything on it updates while open, including the time and status. Screen readers announce a new time or "Cancelled".
-- Leaves room for the event's results. They show here once they're entered, after the event ends. The `results` module adds them, and its spec covers what they show.
+- Leaves room for the event's results. They show below the other details once they're entered, after the event ends. The `results` module adds them, and its spec covers what they show.
 - An unknown event ID shows "Event not found" and a way back to the agenda.
 
 With no events published, the agenda says "The schedule isn't posted yet".
