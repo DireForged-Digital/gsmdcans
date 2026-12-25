@@ -55,7 +55,7 @@ jobs:
       - name: Run check.sh
         run: ./scripts/check.sh
 
-      - name: Test the Firestore rules in the emulator
+      - name: Run the emulator tests
         env:
           pnpm_config_verify_deps_before_run: "false"
           pnpm_config_pm_on_fail: ignore

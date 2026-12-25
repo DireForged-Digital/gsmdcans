@@ -57,52 +57,52 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 - [x] All three platforms build and start
 - [x] Rules tests pass in CI
-- [ ] User reviews before phase 2
+- [x] User reviews before phase 2
 
 ## Phase 2: Data
 
 ### Task 6: Define an event and check its shape
 
-- [ ] Accepts every valid event in the spec, including an unknown `kind`
-- [ ] Rejects missing or wrong fields, impossible dates, and an `endsAt` that isn't after `startsAt`
-- [ ] Property tests show it never throws, whatever it's given
+- [x] Accepts every valid event in the spec, including an unknown `kind`
+- [x] Rejects missing or wrong fields, impossible dates, and an `endsAt` that isn't after `startsAt`
+- [x] Property tests show it never throws, whatever it's given
 
 **Verify:** `pnpm test`. **Depends on:** nothing. **Files:** `src/schedule/event.ts`, `src/firebase/parseEvent.ts`, its test, `package.json`.
 
 ### Task 7: Publish a schedule to the emulator
 
-- [ ] Follows every publishing rule in both specs: all or nothing, warnings, one year per file, no deletes
-- [ ] `--dry-run` lists changes and writes nothing
-- [ ] The repo has an example file with made-up events, and git ignores the real one
+- [x] Follows every publishing rule in both specs: all or nothing, warnings, one year per file, no deletes
+- [x] `--dry-run` lists changes and writes nothing
+- [x] The repo has an example file with made-up events, and git ignores the real one
 
-**Verify:** `pnpm test:emulator`, then publish the example file. **Depends on:** 2, 6. **Files:** `scripts/publish-schedule.ts`, its test, `schedule.example.json`, `package.json`, `.gitignore`.
+**Verify:** `pnpm test:emulator`, then publish the example file. **Depends on:** 2, 6. **Files:** `scripts/publish-schedule.mts`, its test, `schedule.example.json`, `package.json`, `.gitignore`.
 
 ### Task 8: Read events live
 
-- [ ] Gives the screen loading, events, offline or error, and updates when an event changes
-- [ ] Skips and logs an event with a bad shape
-- [ ] Lint fails if anything outside `src/firebase/` imports Firebase
+- [x] Gives the screen loading, events, offline or error, and updates when an event changes
+- [x] Skips and logs an event with a bad shape
+- [x] Lint fails if anything outside `src/firebase/` imports Firebase
 
 **Verify:** `pnpm test` and `pnpm test:emulator`. **Depends on:** 4, 6, 7. **Files:** `src/firebase/events.ts`, `src/firebase/events.web.ts`, a shared file and its test, `.oxlintrc.json`.
 
 ### Task 9: Work out the agenda
 
-- [ ] Picks the latest year, groups by day and sorts by time
-- [ ] Finds in progress, ended and next events, following the spec for overlaps, missing end times and cancelled events
-- [ ] Finds where the agenda opens before, during and after the Specialty
+- [x] Picks the latest year, groups by day and sorts by time
+- [x] Finds in progress, ended and next events, following the spec for overlaps, missing end times and cancelled events
+- [x] Finds where the agenda opens before, during and after the Specialty
 
 **Verify:** `pnpm test`, including property tests. **Depends on:** 6. **Files:** `src/schedule/agenda.ts` and its test.
 
 ### Task 10: Show dates and times
 
-- [ ] Shows 12 or 24-hour time from the device's setting, and 12-hour if a browser doesn't say
-- [ ] Shows the same time whatever the device's time zone
+- [x] Shows 12 or 24-hour time from the device's setting, and 12-hour if a browser doesn't say
+- [x] Shows the same time whatever the device's time zone
 
 **Verify:** `pnpm test`, run in several time zones. **Depends on:** 6. **Files:** `src/schedule/formatTime.ts`, its test, `package.json`.
 
 ### Checkpoint: Data
 
-- [ ] The example schedule publishes to the emulator, and web and mobile can read it
+- [x] The example schedule publishes to the emulator, and web and mobile can read it
 - [ ] User reviews before screens
 
 ## Phase 3: Design
@@ -199,4 +199,4 @@ Not scheduled. Start it when the user asks.
 - [ ] The project is on the Blaze plan with a low budget and alerts. The user picks the amount, from an estimate of the week's reads
 - [ ] Every event in the real schedule shows on the right day at the right time
 
-**Verify:** a published change reaches an open app within 10 seconds. **Depends on:** 1, 19. **Files:** `scripts/publish-schedule.ts`, its test, `README.md`.
+**Verify:** a published change reaches an open app within 10 seconds. **Depends on:** 1, 19. **Files:** `scripts/publish-schedule.mts`, its test, `README.md`.
