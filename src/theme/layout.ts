@@ -6,12 +6,11 @@ export function useLayout() {
   const textWidth = width / fontScale;
   return {
     width,
+    height,
     fontScale,
     /** Room for two columns. */
     isWide: textWidth >= 700,
     /** Too little room for two pieces of text side by side. */
     isNarrow: textWidth < 300,
-    /** Too little room for anything to stay on screen while scrolling. */
-    isShort: height / fontScale < 250,
   };
 }

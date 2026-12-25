@@ -25,7 +25,7 @@ const maxWidth = 1000;
 export function AgendaList({ state, retry, now }: Props) {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { width, fontScale, isWide, isShort } = useLayout();
+  const { width, height, fontScale, isWide } = useLayout();
   const days = state.status === "loaded" ? buildAgenda(state.events) : [];
 
   const list = useRef<ScrollViewInstance>(null);
@@ -38,6 +38,8 @@ export function AgendaList({ state, retry, now }: Props) {
   };
   const topOf = (key: string) => rows.current.get(key)?.offsetTop ?? 0;
   const heightOf = (key: string) => rows.current.get(key)?.offsetHeight ?? 0;
+  /** A day at the top leaves room for events. On wide screens it's beside them, so it always fits. */
+  const canPin = (date: string) => isWide || heightOf(date) <= height / 5;
 
   // Only when the schedule first shows. After that, the list never scrolls by itself.
   const hasOpened = useRef(false);
@@ -46,7 +48,7 @@ export function AgendaList({ state, retry, now }: Props) {
     hasOpened.current = true;
     const opening = findOpeningCard(days, now);
     if (!opening) return;
-    const headerHeight = isWide ? 0 : heightOf(opening.date);
+    const headerHeight = isWide || !canPin(opening.date) ? 0 : heightOf(opening.date);
     jumpTo(topOf(opening.id) - headerHeight);
   }
   // Android ignores a jump until it has drawn the rows, so this repeats until the list moves.
@@ -63,16 +65,16 @@ export function AgendaList({ state, retry, now }: Props) {
   function updatePinned() {
     const y = scrolledTo.current;
     const index = days.findLastIndex(({ date }) => topOf(date) <= y);
-    const day = isShort || y <= 0 ? undefined : days[index];
-    if (!day) {
+    const day = days[index];
+    if (!day || y <= 0 || !canPin(day.date)) {
       setPinned(undefined);
       return;
     }
 
-    const height = heightOf(day.date);
+    const headerHeight = heightOf(day.date);
     const next = days.at(index + 1);
-    pushedUp.setValue(next ? Math.min(0, topOf(next.date) - y - height) : 0);
-    const hasLine = !isWide && topOf(day.events[0].id) < y + height;
+    pushedUp.setValue(next ? Math.min(0, topOf(next.date) - y - headerHeight) : 0);
+    const hasLine = !isWide && topOf(day.events[0].id) < y + headerHeight;
     setPinned((before) =>
       before?.date === day.date && before.hasLine === hasLine
         ? before

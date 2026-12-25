@@ -18,7 +18,7 @@ const events = [
   event("match", "2027-11-16T13:00"),
   event("seminar", "2027-11-17T13:00"),
 ];
-// Jest has no layout, so each row gets a made-up place. Day headers are 40 high.
+// Jest has no layout, so each row gets a made-up place.
 const tops: Record<string, number> = {
   "Tuesday, November 16": 120,
   rally: 160,
@@ -26,6 +26,8 @@ const tops: Record<string, number> = {
   "Wednesday, November 17": 380,
   seminar: 420,
 };
+
+let headerHeight = 40;
 
 beforeAll(() => {
   Object.defineProperties(View.prototype, {
@@ -35,7 +37,7 @@ beforeAll(() => {
         return tops[testID ?? accessibilityLabel.split(", ")[1]];
       },
     },
-    offsetHeight: { get: () => 40 },
+    offsetHeight: { get: () => headerHeight },
   });
 });
 
@@ -113,19 +115,22 @@ describe("the day at the top", () => {
     expect(screen.queryByTestId("pinned day")).toBeNull();
   });
 
-  test.each([
-    ["an upright phone at 200% text", { ...phone, fontScale: 2 }, true],
-    ["a phone on its side", { ...phone, width: 844, height: 390 }, true],
-    [
-      "a phone on its side at 200% text, to leave room for events",
-      { ...phone, width: 844, height: 390, fontScale: 2 },
-      false,
-    ],
-  ])("on %s: %s", async (_, size, shows) => {
-    await show(size);
-    await scroll(130);
+  describe("leaves room for events", () => {
+    afterEach(() => {
+      headerHeight = 40;
+    });
 
-    expect(pinned() !== null).toBe(shows);
+    test.each([
+      ["shows at a fifth of the screen's height", phone, 168, true],
+      ["goes when it needs more", phone, 170, false],
+      ["shows at any height on wide screens", { ...phone, width: 844, height: 390 }, 80, true],
+    ])("%s", async (_, size, height, shows) => {
+      headerHeight = height;
+      await show(size);
+      await scroll(130);
+
+      expect(pinned() !== null).toBe(shows);
+    });
   });
 });
 
