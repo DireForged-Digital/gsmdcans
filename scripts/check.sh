@@ -71,14 +71,21 @@ jest() {
   return "$code"
 }
 
-# Tests: every *.test.ts and *.test.tsx file outside acceptance/ (settings under "jest" in package.json)
+# Tests: every test file outside acceptance/ (settings under "jest" in package.json)
 tests() {
   jest coverage --testPathIgnorePatterns /node_modules/ '\.emulator\.test\.ts$' '<rootDir>/acceptance/'
 }
 check "Tests" tests
 
 # Acceptance tests: what people see and do, from spec/ACCEPTANCE-*.md. Ones that need a device run elsewhere.
-acceptance() { jest coverage/acceptance --passWithNoTests --testMatch '<rootDir>/acceptance/**/*.test.ts?(x)'; }
+acceptance() {
+  # The same names Jest looks for by default, so none is skipped.
+  jest coverage/acceptance --passWithNoTests --testMatch '<rootDir>/acceptance/**/*.{test,spec}.?([cm])[jt]s?(x)' || return 1
+  if [ -d acceptance ] && [ -z "$(find acceptance -name '*.test.*' -o -name '*.spec.*')" ]; then
+    echo "acceptance/ has no tests."
+    return 1
+  fi
+}
 check "Acceptance tests" acceptance
 
 # Coverage: at least 80% of the lines changed since main, from the reports the tests wrote

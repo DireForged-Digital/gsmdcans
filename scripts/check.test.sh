@@ -114,6 +114,17 @@ mkdir acceptance
 printf 'test("SCH-01", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.test.ts
 expect_failed "failing acceptance test fails" "Acceptance tests"
 
+# Every name Jest accepts has to run, or a failing test could go unnoticed.
+new_repo
+mkdir acceptance
+printf 'test("SCH-01", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.spec.ts
+expect_failed "failing acceptance test with another name fails" "Acceptance tests"
+
+new_repo
+mkdir acceptance
+printf '# Nothing here\n' > acceptance/README.md
+expect_failed "acceptance folder with no tests fails" "Acceptance tests"
+
 # Acceptance tests count toward coverage too.
 new_repo
 mkdir acceptance

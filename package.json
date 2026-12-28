@@ -64,7 +64,7 @@
     "collectCoverageFrom": [
       "**/*.{js,jsx,ts,tsx,mts,cts}",
       "!index.ts",
-      "!**/*.test.{ts,tsx}"
+      "!**/*.{test,spec}.{ts,tsx}"
     ],
     "coverageReporters": [
       "lcovonly"
