@@ -51,16 +51,27 @@ function messageFor(state: EventsState): Message | undefined {
   }
 }
 
+const loaded = "Schedule loaded";
+
 /** What to show in place of the schedule, if anything. */
 export function AgendaMessage({ state, retry }: { state: EventsState; retry: () => void }) {
   const colors = useColors();
+  const insets = useSafeAreaInsets();
   const message = messageFor(state);
 
   return (
     <View>
-      <Announced words={message && `${message.title}. ${message.body}`}>
+      <Announced words={message ? `${message.title}. ${message.body}` : loaded}>
+        {/* Browsers only say what's on the page, so this is there but can't be seen. */}
+        {!message && Platform.OS === "web" && <Text style={styles.unseen}>{loaded}</Text>}
         {message && (
-          <View style={styles.message}>
+          <View
+            testID="message"
+            style={[
+              styles.message,
+              { paddingLeft: 24 + insets.left, paddingRight: 24 + insets.right },
+            ]}
+          >
             <Image
               source={message.icon}
               alt=""
@@ -70,6 +81,7 @@ export function AgendaMessage({ state, retry }: { state: EventsState; retry: () 
             />
             <Text
               role="heading"
+              {...{ "aria-level": 2 }}
               style={[text.sectionTitle, styles.centered, { color: colors.ink }]}
             >
               {message.title}
@@ -112,6 +124,8 @@ export function OfflineNote({ state }: { state: EventsState }) {
               backgroundColor: colors.infoBackground,
               borderColor: colors.info,
               paddingBottom: 8 + insets.bottom,
+              paddingLeft: 16 + insets.left,
+              paddingRight: 16 + insets.right,
             },
           ]}
         >
@@ -125,15 +139,22 @@ export function OfflineNote({ state }: { state: EventsState }) {
 /** Screen readers say what's inside when it changes. Always on screen, so they notice the change. */
 function Announced({ words, children }: { words: string | undefined; children: ReactNode }) {
   useEffect(() => {
-    // Android and web use aria-live, which iOS doesn't have.
-    if (words && Platform.OS === "ios") AccessibilityInfo.announceForAccessibility(words);
+    // Android and web use aria-live, which iOS doesn't have. Android can't use it for words that don't show.
+    if (words && (Platform.OS === "ios" || (Platform.OS === "android" && words === loaded))) {
+      AccessibilityInfo.announceForAccessibility(words);
+    }
   }, [words]);
 
-  return <View aria-live="polite">{children}</View>;
+  // Android drops plain views, and what they announce, unless collapsable is false.
+  return (
+    <View testID="announced" aria-live="polite" collapsable={false}>
+      {children}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
-  message: { paddingTop: 40, paddingHorizontal: 24, alignItems: "center", gap: 12 },
+  message: { paddingTop: 40, alignItems: "center", gap: 12 },
   icon: { width: 40, height: 40 },
   centered: { textAlign: "center" },
   button: {
@@ -145,5 +166,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     justifyContent: "center",
   },
-  note: { paddingHorizontal: 16, paddingTop: 8, borderTopWidth: 2, textAlign: "center" },
+  unseen: { position: "absolute", width: 1, height: 1, overflow: "hidden" },
+  note: { paddingTop: 8, borderTopWidth: 2, textAlign: "center" },
 });

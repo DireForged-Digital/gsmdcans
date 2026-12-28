@@ -6,8 +6,14 @@ import { useLayout } from "../theme/layout";
 import { text } from "../theme/text";
 import { formatDay } from "./formatTime";
 
+const padding = 8;
+
 /** Room for the day beside its events on wide screens. Grows with the text. */
 export const dayColumn = 244;
+
+/** A day's name takes two lines on wide screens. */
+export const wideDayHeight = (fontScale: number) =>
+  2 * text.sectionTitle.lineHeight * fontScale + 2 * padding;
 
 type Props = {
   date: string;
@@ -24,7 +30,7 @@ export function DayHeader({ date, left, right, ref, pinned }: Props) {
   const day = formatDay(date);
 
   // On wide screens it takes no room of its own, so the day's events start beside it.
-  const height = 2 * text.sectionTitle.lineHeight * fontScale + 2 * padding;
+  const height = wideDayHeight(fontScale);
   const place = isWide
     ? { marginLeft: left, width: dayColumn * fontScale, height, marginBottom: -height }
     : { paddingLeft: left, paddingRight: right };
@@ -58,8 +64,6 @@ export function DayHeader({ date, left, right, ref, pinned }: Props) {
     </View>
   );
 }
-
-const padding = 8;
 
 const styles = StyleSheet.create({
   day: { paddingVertical: padding },

@@ -3,6 +3,7 @@ import { useCalendars } from "expo-localization";
 import { renderRouter } from "expo-router/testing-library";
 import {
   AccessibilityInfo,
+  Platform,
   AppState,
   type AppStateStatus,
   ScrollView,
@@ -10,6 +11,7 @@ import {
   useColorScheme,
   View,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { watchEvents } from "../src/firebase/events";
 import type { Snapshot } from "../src/firebase/snapshot";
@@ -18,6 +20,10 @@ import { palettes } from "../src/theme/colors";
 // Each test is named after its row in spec/ACCEPTANCE-schedule.md.
 
 jest.mock("../src/firebase/events", () => ({ watchEvents: jest.fn() }));
+jest.mock("react-native-safe-area-context", () => {
+  const actual = jest.requireActual("react-native-safe-area-context");
+  return { ...actual, useSafeAreaInsets: jest.fn(actual.useSafeAreaInsets) };
+});
 jest.mock("expo-localization", () => ({ useCalendars: jest.fn() }));
 
 type Doc = Snapshot["docs"][number];
@@ -106,6 +112,7 @@ beforeEach(() => {
   announce.mockClear();
   jest.mocked(useColorScheme).mockReturnValue("light");
   use24HourClock(false);
+  jest.mocked(useSafeAreaInsets).mockReturnValue({ top: 0, bottom: 0, left: 0, right: 0 });
   jest.mocked(watchEvents).mockImplementation((...args) => {
     watcher = args;
     return () => {};
@@ -343,8 +350,10 @@ describe("loading, offline and errors", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Try Again" }));
     expect(screen.getByText("Loading the schedule…")).toBeOnTheScreen();
 
+    scrollTo.mockClear();
     await load(week);
     expect(cards()).toHaveLength(week.length);
+    expect(scrollTo).toHaveBeenCalled(); // Opens at what's on now, like the first time.
   });
 
   test("SCH-32: an event stored wrong is left out, and the rest show", async () => {
@@ -381,5 +390,58 @@ describe("looks and accessibility", () => {
     expect(announce).toHaveBeenLastCalledWith(
       expect.stringMatching(/couldn't load the schedule.*try again/),
     );
+  });
+
+  test("SCH-34: it says once when the schedule has loaded, and stays silent for updates", async () => {
+    await openApp();
+    announce.mockClear();
+
+    await load([rally]);
+    expect(announce.mock.calls).toEqual([["Schedule loaded"]]);
+
+    await load([change(rally, { startsAt: "2027-11-16T10:00" })]);
+    expect(announce).toHaveBeenCalledTimes(1);
+  });
+
+  test("SCH-34: Android says when the schedule has loaded too", async () => {
+    const os = jest.replaceProperty(Platform, "OS", "android");
+    await openApp();
+    await load([rally]);
+    os.restore();
+
+    expect(announce.mock.calls).toEqual([["Schedule loaded"]]);
+  });
+
+  test("SCH-34: web says when the schedule has loaded too", async () => {
+    const os = jest.replaceProperty(Platform, "OS", "web");
+    await openApp();
+    await load([rally]);
+
+    expect(within(screen.getAllByTestId("announced")[0]).getByText("Schedule loaded")).toBeTruthy();
+    os.restore();
+  });
+
+  test("SCH-34: Android keeps the views that announce changes", async () => {
+    await openApp([rally]);
+
+    // Without this, Android drops a plain view, and what it announces goes with it.
+    for (const region of screen.getAllByTestId("announced")) {
+      expect(region).toHaveProp("aria-live", "polite");
+      expect(region).toHaveProp("collapsable", false);
+    }
+  });
+
+  test("SCH-35: messages stay clear of the notch when the phone is on its side", async () => {
+    jest.mocked(useSafeAreaInsets).mockReturnValue({ top: 0, bottom: 20, left: 59, right: 59 });
+    const sides = () => StyleSheet.flatten(screen.getByTestId("message").props.style);
+    await openApp();
+    expect(sides()).toMatchObject({ paddingLeft: 83, paddingRight: 83 });
+
+    await load([rally], { fromCache: true });
+    await wait(3);
+    expect(StyleSheet.flatten(screen.getByText(/You're offline/).props.style)).toMatchObject({
+      paddingLeft: 75,
+      paddingRight: 75,
+    });
   });
 });
