@@ -124,6 +124,13 @@ for name in broken.spec.ts spec.ts __tests__/broken.ts; do
   expect_failed "failing acceptance/$name fails" "Acceptance tests"
 done
 
+# Jest skips a misspelled name, so Coverage has to notice the file.
+new_repo
+mkdir acceptance
+printf 'test("SCH-01", () => {\n  expect(1).toBe(1);\n});\n' > acceptance/good.test.ts
+printf 'test("SCH-02", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.tests.ts
+expect_failed "misspelled acceptance test name fails" "Coverage"
+
 new_repo
 mkdir acceptance
 printf '# Nothing here\n' > acceptance/README.md

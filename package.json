@@ -64,7 +64,9 @@
     "collectCoverageFrom": [
       "**/*.{js,jsx,ts,tsx,mts,cts}",
       "!index.ts",
-      "!acceptance/**",
+      "!acceptance/**/__tests__/**",
+      "!acceptance/**/{test,spec}.{ts,tsx}",
+      "!acceptance/**/*.spec.{ts,tsx}",
       "!**/*.test.{ts,tsx}"
     ],
     "coverageReporters": [
