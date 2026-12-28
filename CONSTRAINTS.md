@@ -36,7 +36,7 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 | Firestore reads and writes | Tests of our code pass in the emulator, never the live project | `pnpm test:emulator` | CI |
 | Firebase imports | Only in `src/firebase/`, scripts and emulator tests, so document shapes are checked in one place | `pnpm lint` | `check.sh` |
 | Tricky logic, such as schedules | Property tests that generate many inputs pass | `pnpm test` | `check.sh` |
-| Test coverage | At least 80% of changed lines, except in `.mjs` and `.cjs` tooling, and `index.ts`, which only starts the app. High enough to force a test, low enough to allow a config line | `diff-cover` | `check.sh` |
+| Test coverage | At least 80% of changed lines, except in `.mjs` and `.cjs` tooling. High enough to force a test, low enough to allow a config line | `diff-cover` | `check.sh` |
 | Accessibility | Every screen meets WCAG 2.2 AA and the rules in [docs/accessibility.md](docs/accessibility.md) | `pnpm lint` for some, `review-before-pr` for the rest | `check.sh`, before each PR |
 | Screens in the running app | Changed screens work on iOS, Android and web, at 200% text size and in landscape | `verify` skill | before each PR |
 | Check scripts | Every `*.test.sh` passes | `.github/workflows/check.yml` | CI |
