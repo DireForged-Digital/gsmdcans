@@ -114,11 +114,15 @@ mkdir acceptance
 printf 'test("SCH-01", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.test.ts
 expect_failed "failing acceptance test fails" "Acceptance tests"
 
-# Every name Jest accepts has to run, or a failing test could go unnoticed.
-new_repo
-mkdir acceptance
-printf 'test("SCH-01", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.spec.ts
-expect_failed "failing acceptance test with another name fails" "Acceptance tests"
+# Every name Jest accepts has to run, or a failing test could go unnoticed. The passing one is there
+# because a folder with no tests fails anyway.
+for name in broken.spec.ts spec.ts __tests__/broken.ts; do
+  new_repo
+  mkdir -p acceptance/__tests__
+  printf 'test("SCH-01", () => {\n  expect(1).toBe(1);\n});\n' > acceptance/good.test.ts
+  printf 'test("SCH-02", () => {\n  expect(1).toBe(2);\n});\n' > "acceptance/$name"
+  expect_failed "failing acceptance/$name fails" "Acceptance tests"
+done
 
 new_repo
 mkdir acceptance
@@ -171,7 +175,7 @@ new_repo
 mkdir coverage
 printf 'SF:index.ts\nDA:1,1\nend_of_record\n' > coverage/lcov.info
 rm node_modules
-expect_failed "missing packages fail" "Format,Types,Lint,Tests,Acceptance tests,Coverage"
+expect_failed "missing packages fail" "Format,Types,Lint,Tests,Coverage"
 if [ -e node_modules ] || [ -e pnpm-lock.yaml ]; then
   fail "checks never install or write a lockfile" "pnpm wrote files"
 else

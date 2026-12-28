@@ -66,8 +66,9 @@ jest() {
   output="$(mise exec -- pnpm test --ci --coverage --coverageDirectory="$report" "$@" 2>&1)"
   code=$?
   printf '%s\n' "$output"
-  # Jest still passes when it can't compile a file, and leaves the file out of the report.
-  case "$output" in *"Failed to collect coverage from"*) return 1 ;; esac
+  # Jest still passes when it finds no tests. It also passes when it can't compile a file, and leaves
+  # the file out of the report.
+  case "$output" in *"No tests found"* | *"Failed to collect coverage from"*) return 1 ;; esac
   return "$code"
 }
 
@@ -78,14 +79,8 @@ tests() {
 check "Tests" tests
 
 # Acceptance tests: what people see and do, from spec/ACCEPTANCE-*.md. Ones that need a device run elsewhere.
-acceptance() {
-  # The same names Jest looks for by default, so none is skipped.
-  jest coverage/acceptance --passWithNoTests --testMatch '<rootDir>/acceptance/**/*.{test,spec}.?([cm])[jt]s?(x)' || return 1
-  if [ -d acceptance ] && [ -z "$(find acceptance -name '*.test.*' -o -name '*.spec.*')" ]; then
-    echo "acceptance/ has no tests."
-    return 1
-  fi
-}
+# Jest finds them by its own names for tests, so none is skipped. No folder is fine, but an empty one isn't.
+acceptance() { jest coverage/acceptance --testPathPatterns /acceptance/ || [ ! -d acceptance ]; }
 check "Acceptance tests" acceptance
 
 # Coverage: at least 80% of the lines changed since main, from the reports the tests wrote

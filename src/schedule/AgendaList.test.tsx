@@ -250,4 +250,7 @@ test("opens at the right place again after an error", async () => {
 
   expect(scrollTo).toHaveBeenCalledWith({ y: 380, animated: false });
   scrollTo.mockRestore();
+  // The list tries again until it moves, which would go on after the test.
+  await scroll(380);
+  await act(async () => new Promise((resolve) => requestAnimationFrame(resolve)));
 });
