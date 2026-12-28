@@ -51,7 +51,7 @@ GoogleService-Info*.plist
 # The real schedule, which names real people
 *schedule*.json*
 *schedule*.csv
-!/schedule.example.json
+!/scripts/schedule.example.json
 
 # local env files
 .env*

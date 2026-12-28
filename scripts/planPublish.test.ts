@@ -1,5 +1,5 @@
-import example from "../schedule.example.json";
 import { describePlan, planPublish, readOptions, readProjectId } from "./planPublish";
+import example from "./schedule.example.json";
 
 const rally = {
   id: "2027-rally",

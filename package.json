@@ -2,7 +2,7 @@
   "name": "gsmdcans",
   "version": "1.0.0",
   "private": true,
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
     "android": "expo run:android",
@@ -17,7 +17,7 @@
     "firebase:local": "mise exec java@temurin-25.0.5+8.0.LTS -- firebase",
     "schedule:publish": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/publish-schedule.mts",
     "emulator": "pnpm firebase:local emulators:start --only firestore --project demo-gsmdcans",
-    "test:emulator": "pnpm firebase:local emulators:exec --only firestore --project demo-gsmdcans 'jest --config jest.emulator.config.cjs'"
+    "test:emulator": "pnpm firebase:local emulators:exec --only firestore --project demo-gsmdcans 'jest --config firestore/jest.emulator.config.cjs'"
   },
   "dependencies": {
     "@expo-google-fonts/atkinson-hyperlegible": "^0.4.1",
@@ -63,7 +63,6 @@
   "jest": {
     "collectCoverageFrom": [
       "**/*.{js,jsx,ts,tsx,mts,cts}",
-      "!index.ts",
       "!acceptance/**/__tests__/**",
       "!acceptance/**/{test,spec}.{ts,tsx}",
       "!acceptance/**/*.spec.{ts,tsx}",

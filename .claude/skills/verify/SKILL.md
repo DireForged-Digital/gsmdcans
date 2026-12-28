@@ -16,7 +16,7 @@ Run the first two in the background, and stop them when you're done:
 ```sh
 pnpm emulator   # local Firestore
 pnpm start      # don't set CI=1: it stops the app from picking up changes
-pnpm schedule:publish schedule.example.json
+pnpm schedule:publish scripts/schedule.example.json
 ```
 
 To see "In progress" and "Ended", publish a made-up file with dates around today instead.

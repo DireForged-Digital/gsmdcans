@@ -103,17 +103,17 @@ pnpm test:emulator    # rules, Firestore reads and publishing scripts
 ## Project structure
 
 ```text
-index.ts           Starts Expo Router
 src/app/           Screens only
 src/<module>/      Each module's types, logic and components
 src/theme/         Light and dark colors
 src/firebase/      The only folder in the app that imports Firebase. One file for mobile, one for web,
                    and shared document shape checks
-scripts/           Publishing scripts
-firestore.rules    Security rules
+scripts/           Publishing and check scripts
+firestore/         Security rules and their tests
+tests/             Tests of the app's settings
 ```
 
-Tests sit next to the code, except for acceptance tests, which are in `acceptance/`. Expo Router needs test files kept out of `src/app/`.
+Tests sit next to the code, except for acceptance tests, which are in `acceptance/`, and tests of root settings files, which are in `tests/`. Expo Router needs test files kept out of `src/app/`.
 
 ## Code style
 
