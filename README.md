@@ -4,7 +4,7 @@
 
 App for attendees and organizers of the GSMDCA National Specialty.
 
-**Status:** early setup. The app is a placeholder screen.
+**Status:** early. The agenda works with a local copy of the database. The screen for each event comes next.
 
 ## Stack
 

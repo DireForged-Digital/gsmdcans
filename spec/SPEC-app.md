@@ -105,7 +105,7 @@ pnpm test:emulator    # rules, Firestore reads and publishing scripts
 ```text
 src/app/           Screens only
 src/<module>/      Each module's types, logic and components
-src/theme/         Light and dark colors
+src/theme/         Light and dark colors, text styles and layout sizes
 src/firebase/      The only folder in the app that imports Firebase. One file for mobile, one for web,
                    and shared document shape checks
 scripts/           Publishing and check scripts

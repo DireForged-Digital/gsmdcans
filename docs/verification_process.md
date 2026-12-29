@@ -52,6 +52,8 @@ How we verify work in this repo. What it has to meet: [CONSTRAINTS.md](../CONSTR
 
 ## Review before every PR
 
+**First, the `verify` skill**, when a screen changed: it runs the app on iOS, Android and web.
+
 **The `review-before-pr` skill:**
 
 1. **Simplify** the change, when code changed.
