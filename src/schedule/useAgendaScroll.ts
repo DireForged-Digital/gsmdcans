@@ -106,6 +106,7 @@ export function useAgendaScroll(days: AgendaDay[], now: string) {
     pinned: pinned && { ...pinned, pushedUp },
     scrollProps: {
       ref: list,
+      ...(Platform.OS === "web" && keyboardCanScroll),
       // Holds what's being read in place on iOS and Android. holdPlace does it on web.
       maintainVisibleContentPosition: { minIndexForVisible: 0 },
       style: Platform.OS === "web" && webStyle,
@@ -123,11 +124,16 @@ export const dayKey = (date: string) => `day ${date}`;
 /** Includes the time, so an event that moves gets a new card. With the same key, the list would scroll to follow it. */
 export const cardKey = (event: ScheduleEvent) => `event ${event.id} ${event.startsAt}`;
 
+// Safari's keyboard can't reach a list with nothing to tap in it. Remove this once cards are links.
+const keyboardCanScroll = { tabIndex: 0, role: "region", "aria-label": "Schedule" } as const;
+
 // React Native's types don't have these web styles.
 const webStyle = {
   flexGrow: 1,
   // Without this, the browser and holdPlace both scroll.
   overflowAnchor: "none",
+  // Draws the keyboard focus outline inside the list, where it isn't cut off.
+  outlineOffset: -3,
 };
 
 /** Undefined means the top of the list. */

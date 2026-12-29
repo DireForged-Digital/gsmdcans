@@ -34,7 +34,7 @@ export function DayHeader({ date, left, right, ref, pinned }: Props) {
   const place = isWide
     ? { marginLeft: left, width: dayColumn * fontScale, height, marginBottom: -height }
     : { paddingLeft: left, paddingRight: right };
-  const style = [styles.day, { backgroundColor: colors.surface }, place];
+  const style = [styles.day, place];
   const words = isWide ? day.replace(", ", ",\n") : day.replace(/ (\d+)$/, "\u00a0$1");
   const wordStyle = [text.sectionTitle, { color: colors.ink }];
 
@@ -47,6 +47,7 @@ export function DayHeader({ date, left, right, ref, pinned }: Props) {
         style={[
           style,
           styles.pinned,
+          { backgroundColor: colors.surface },
           !isWide && styles.fullWidth,
           pinned.hasLine && { boxShadow: `0 1px 0 ${colors.line}` },
           { transform: [{ translateY: pinned.pushedUp }] },

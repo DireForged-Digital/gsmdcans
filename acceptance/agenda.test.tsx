@@ -421,6 +421,15 @@ describe("looks and accessibility", () => {
     os.restore();
   });
 
+  test("SCH-36: on web, the keyboard can reach the list to scroll it", async () => {
+    const os = jest.replaceProperty(Platform, "OS", "web");
+    await openApp([rally]);
+
+    expect(screen.getByTestId("agenda")).toHaveProp("tabIndex", 0);
+    expect(screen.getByTestId("agenda")).toHaveProp("aria-label", "Schedule");
+    os.restore();
+  });
+
   test("SCH-34: Android keeps the views that announce changes", async () => {
     await openApp([rally]);
 
