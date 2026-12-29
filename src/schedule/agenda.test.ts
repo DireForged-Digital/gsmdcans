@@ -5,7 +5,7 @@ import type { ScheduleEvent } from "./event";
 
 function event(title: string, startsAt: string, more: Partial<ScheduleEvent> = {}): ScheduleEvent {
   const id = `${startsAt.slice(0, 4)}-${title.toLowerCase().replaceAll(" ", "-")}`;
-  return { id, title, kind: "working", startsAt, status: "scheduled", ...more };
+  return { id, title, startsAt, status: "scheduled", ...more };
 }
 
 const setup = event("Setup", "2027-11-13T08:00", { endsAt: "2027-11-13T17:00" });
@@ -159,7 +159,7 @@ describe("for any schedule", () => {
     })
     .map(({ id, title, times, hasEnd, status }): ScheduleEvent => {
       const [startsAt = "", endsAt] = times;
-      return { id, title, kind: "special", startsAt, endsAt: hasEnd ? endsAt : undefined, status };
+      return { id, title, startsAt, endsAt: hasEnd ? endsAt : undefined, status };
     });
   const anyEvents = fc.uniqueArray(anyEvent, { selector: ({ id }) => id });
 

@@ -1,6 +1,6 @@
 import type { ExpoConfig } from "expo/config";
 
-import appConfig from "./app.config";
+import appConfig from "../app.config";
 
 const realId = "digital.direforged.gsmdcans";
 const realConfig: ExpoConfig = {

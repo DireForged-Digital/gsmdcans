@@ -19,7 +19,7 @@ Events here are made up. Unless a test says otherwise, it's Tuesday, November 16
 | SCH-05 | It's noon | I scroll up | Rally is still listed, and says "Ended" | Jest |
 | SCH-06 | RV parking starts at 8:00 AM with no end time | I look at it at noon, then the next day | No label at noon. "Ended" the next day | Jest |
 | SCH-07 | Rally is cancelled, and it's 9:30 AM | I open the app | Rally is in its usual place and says "Cancelled", not "In progress" | Jest |
-| SCH-08 | An event has a kind the app doesn't know | I open the app | The event shows like any other | Jest |
+| SCH-08 | An event has a detail this version of the app doesn't know | I open the app | The event shows like any other | Jest |
 | SCH-09 | 2027 and 2028 events are both stored | I open the app | Only 2028's events | Jest |
 
 ## Where the agenda opens

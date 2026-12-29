@@ -6,7 +6,7 @@
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "bundleIdentifier": "digital.direforged.gsmdcans",
       "supportsTablet": true
@@ -27,6 +27,7 @@
     "plugins": [
       "expo-router",
       "expo-localization",
+      "expo-font",
       "@react-native-firebase/app",
       ["expo-build-properties", { "ios": { "useFrameworks": "dynamic" } }]
     ]

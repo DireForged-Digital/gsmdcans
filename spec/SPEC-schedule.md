@@ -24,16 +24,37 @@ Anyone with the app can see what's happening at the Specialty, when and where, a
 - An event with an end time says "In progress" between its start and end. One without an end time never says so.
 - Past events stay in the list, marked with the word "Ended", in a quieter style that still meets the contrast rule. An event is past after its end time, or after its day if it has no end time.
 - While the app is open, "In progress", past events and the next event update at least once a minute, and right away when someone returns to the app. The list doesn't scroll by itself, and screen readers read the new label when someone reaches it instead of interrupting.
-- An event whose time changes moves to its new place right away. What's on screen stays put when something above it changes. Nothing marks the event as changed: announcements cover that.
+- An event whose time changes moves to its new place right away. What's on screen stays put when something above it changes. If the top event is the one that moves, the list doesn't follow it. Nothing marks the event as changed: announcements cover that.
 - Cancelled events stay in place, marked with the word "Cancelled". They're never "In progress" or the next event.
 
 ### Event screen
 
 - Shows title, day, time and status, plus end time, location, judge and description when there are any.
 - Everything on it updates while open, including the time and status. Screen readers announce a new time or "Cancelled".
+- Leaves room for the event's results. They show below the other details once they're entered, after the event ends. The `results` module adds them, and its spec covers what they show.
 - An unknown event ID shows "Event not found" and a way back to the agenda.
 
 With no events published, the agenda says "The schedule isn't posted yet".
+
+### Look
+
+Approved by the user on 2026-12-25. The same on iOS, Android and web, using this year's Secretariat theme from the [sponsorship site](https://sponsors-gsmdcans.com/).
+
+- **Status colors:** each event is a card. Its color and words show its status:
+
+| Status | Card | Words |
+| --- | --- | --- |
+| Not started, or started with no end time | White, or navy in dark mode | None |
+| In progress | Green | "In progress" |
+| Ended | Gray, with lighter text | "Ended" |
+| Cancelled | Red | "Cancelled" |
+
+- **Agenda cards:** time on the left, then title, status and location. At large text sizes, the time moves above the title. No arrows or icons.
+- **Day headers:** the day stays at the top while its events scroll, until the next day pushes it away. It has a line under it only while it's pinned. The app's header scrolls away. If the day needs more than a fifth of the screen's height, such as on a phone in landscape with 200% text, it scrolls away too, to leave room for events.
+- **Offline note:** stays at the bottom of the screen, because the agenda often opens partway down.
+- **Wide screens:** the day stays on the left, beside its events, with no line.
+- **Event screen:** the title and status sit above the Blue Ridge mountains. Day, time, location and judge each have an icon and a bold label, with the detail under it in regular text. Then the description under "About", then results.
+- **Fonts:** Source Serif 4 for headings, Atkinson Hyperlegible for everything else.
 
 ## Data
 
@@ -44,23 +65,12 @@ Events from past years stay in the collection for the archive. An event's year c
 | Field | Type | Required |
 | --- | --- | --- |
 | `title` | Text | Yes |
-| `kind` | `conformation`, `working`, `special`, `social` or `setup`. The app still shows events with a kind it doesn't know | Yes |
 | `startsAt` | Venue local date and time as text, such as `2027-11-16T08:00` | Yes |
 | `endsAt` | Same form, after `startsAt` | No |
 | `location` | Text | No |
 | `judge` | Text. Public, like every field here | No |
 | `description` | Text | No |
 | `status` | `scheduled` or `cancelled` | Yes |
-
-`kind` is the type of event, not who runs it:
-
-| Kind | Examples |
-| --- | --- |
-| `conformation` | Sweepstakes, Veterans, Independent Specialty |
-| `working` | Obedience, Rally, Scent Work, Draft, Herding, Weight Pull, Pack Hike |
-| `special` | Puppy Match, Top 20 Judging, Health Seminar |
-| `social` | Welcome Party, Awards Banquet, Top 20 Dinner |
-| `setup` | Show site setup |
 
 **Rules:** anyone can read `events`. Nobody can write from the app.
 
@@ -95,7 +105,7 @@ src/app/events/[id].tsx    Event screen
 
 ## Out of scope (deferred)
 
-- **Filter by event kind:** wait until the real schedule shows it's needed.
+- **Event types:** no color, label or filter. The user decided on 2026-12-25 that status is more useful, so events don't store a type.
 - **Favoriting an event to get its notifications:** the top stretch goal after the MVP. Needs push notifications from `announcements` first.
 - **Archive:** after the Specialty, the app shows that year's results instead of the agenda, and people can browse and search past years. Gets its own module and spec, because it needs `results`.
 - **Adding events to a phone calendar:** personal schedules aren't in the MVP.

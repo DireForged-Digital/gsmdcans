@@ -47,9 +47,11 @@ fail() {
 }
 
 # Runs check.sh and compares the checks it lists as failed, comma-separated, with the expected ones.
+# Anything after those goes to check.sh.
 expect_failed() {
   local test_name="$1" expected="$2" code want_code=0 actual
-  output="$(./scripts/check.sh 2>&1)"
+  shift 2
+  output="$(./scripts/check.sh "$@" 2>&1)"
   code=$?
   actual="$(printf '%s\n' "$output" | sed -n '/^FAILED:$/,$s/^  - //p' | paste -sd, -)"
   if [ -n "$expected" ]; then want_code=1; fi
@@ -108,6 +110,50 @@ expect_failed "unfinished work fails" "Floor"
 new_repo
 printf 'export const clean = 2;\n' > index.ts
 expect_failed "failing app test fails" "Tests"
+expect_failed "--quick leaves out the tests" "" --quick
+
+new_repo
+printf 'export type Count = Missing;\n' > "bad type.ts"
+expect_failed "--quick still finds a type error" "Types" --quick
+
+new_repo
+mkdir acceptance
+printf 'test("SCH-01", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.test.ts
+expect_failed "failing acceptance test fails" "Acceptance tests"
+
+# Every name Jest accepts has to run, or a failing test could go unnoticed. The passing one is there
+# because a folder with no tests fails anyway.
+for name in broken.spec.ts spec.ts __tests__/broken.ts; do
+  new_repo
+  mkdir -p acceptance/__tests__
+  printf 'test("SCH-01", () => {\n  expect(1).toBe(1);\n});\n' > acceptance/good.test.ts
+  printf 'test("SCH-02", () => {\n  expect(1).toBe(2);\n});\n' > "acceptance/$name"
+  expect_failed "failing acceptance/$name fails" "Acceptance tests"
+done
+
+# Jest skips a misspelled name. In a small change, Coverage notices the file too.
+new_repo
+mkdir acceptance
+printf 'test("SCH-01", () => {\n  expect(1).toBe(1);\n});\n' > acceptance/good.test.ts
+printf 'test("SCH-02", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.tests.ts
+expect_failed "misspelled acceptance test name fails" "Acceptance tests,Coverage"
+
+# Enough covered lines hide the file from Coverage.
+for i in $(seq 30); do printf 'export const line%s = %s;\n' "$i" "$i"; done > many.ts
+add_test many line1 1
+expect_failed "misspelled acceptance test name fails in a large change" "Acceptance tests"
+
+new_repo
+mkdir acceptance
+printf '# Nothing here\n' > acceptance/README.md
+expect_failed "acceptance folder with no tests fails" "Acceptance tests"
+
+# Acceptance tests count toward coverage too.
+new_repo
+mkdir acceptance
+printf 'export const seen = 1;\n' > seen.ts
+printf 'import { seen } from "../seen";\n\ntest("SCH-01", () => {\n  expect(seen).toBe(1);\n});\n' > acceptance/seen.test.ts
+expect_failed "code only acceptance tests cover passes" ""
 
 for extension in ts js mts; do
   new_repo

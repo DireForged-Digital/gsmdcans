@@ -1,7 +1,7 @@
 import { parseArgs } from "node:util";
 
 import { parseEvent } from "../src/firebase/parseEvent.ts";
-import { eventKinds, type ScheduleEvent } from "../src/schedule/event.ts";
+import type { ScheduleEvent } from "../src/schedule/event.ts";
 
 export type StoredEvent = { id: string; data: unknown };
 
@@ -96,9 +96,6 @@ function readFile(file: unknown): { events: ScheduleEvent[]; problems: string[] 
 function findMistake(event: ScheduleEvent, data: object): string | undefined {
   const unknownField = Object.keys(data).find((field) => !(field in event));
   if (unknownField) return `"${unknownField}" isn't a field`;
-  if (!eventKinds.includes(event.kind)) {
-    return `"${event.kind}" isn't a kind. Use ${eventKinds.join(", ")}`;
-  }
   if (!event.id.startsWith(`${yearOf(event)}-`)) return `ID must start with ${yearOf(event)}-`;
   return undefined;
 }

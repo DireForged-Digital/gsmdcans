@@ -63,7 +63,7 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 
 ### Task 6: Define an event and check its shape
 
-- [x] Accepts every valid event in the spec, including an unknown `kind`
+- [x] Accepts every valid event in the spec, including ones with fields the app doesn't know
 - [x] Rejects missing or wrong fields, impossible dates, and an `endsAt` that isn't after `startsAt`
 - [x] Property tests show it never throws, whatever it's given
 
@@ -103,61 +103,61 @@ A task is done when its boxes are checked with evidence, and it meets the agent-
 ### Checkpoint: Data
 
 - [x] The example schedule publishes to the emulator, and web and mobile can read it
-- [ ] User reviews before screens
+- [x] User reviews before screens
 
 ## Phase 3: Design
 
 ### Task 11: Design the agenda and event screen
 
-- [ ] Covers light and dark, phone-sized and wide, and every loading, offline, empty and error state
-- [ ] Sets the color for each event kind, and settles whether to use icons
-- [ ] Meets `docs/accessibility.md`
+- [x] Covers light and dark, phone-sized and wide, and every loading, offline, empty and error state
+- [x] Sets the color for each status, and settles whether to use icons
+- [x] Meets `docs/accessibility.md`
 
 **Verify:** the user approves it. **Depends on:** nothing. **Files:** none in the app.
 
 ### Checkpoint: Design
 
-- [ ] User approves the design. No screen work starts before this
+- [x] User approves the design. No screen work starts before this
 
 ## Phase 4: Screens
 
 ### Task 12: Add the shared colors
 
-- [ ] Light and dark colors match the design, and follow the device's setting
-- [ ] A test checks the contrast of every text and background pair
+- [x] Light and dark colors match the design, and follow the device's setting
+- [x] A test checks the contrast of every text and background pair
 
 **Verify:** `pnpm test`, then switch each platform to dark. **Depends on:** 11. **Files:** `src/theme/colors.ts`, its test, `app.json`, `package.json`.
 
 ### Task 13: Show the agenda
 
-- [ ] First, a rough list proves the screen stays put when an event above it moves, on iOS, Android and web
-- [ ] Shows every event by day, with "In progress", "Ended" and "Cancelled"
-- [ ] Screen readers get each row as one clear sentence, and day headers as headings
-- [ ] `App.tsx` and `App.test.tsx` are gone, with the `Floor-approved` line in the commit
-- [ ] Acceptance tests are their own check in `check.sh`, replacing its note, and `CONSTRAINTS.md` lists them under "Enforced"
+- [x] First, a rough list proves the screen stays put when an event above it moves, on iOS, Android and web
+- [x] Shows every event by day, with "In progress", "Ended" and "Cancelled"
+- [x] Screen readers get each row as one clear sentence, and day headers as headings
+- [x] `App.tsx` and `App.test.tsx` are gone, with the `Floor-approved` line in the commit
+- [x] Acceptance tests are their own check in `check.sh`, replacing its note, and `CONSTRAINTS.md` lists them under "Enforced"
 
-**Verify:** `pnpm test`, then all three platforms with the example schedule. **Depends on:** 3, 8, 9, 10, 12. **Files:** `src/app/index.tsx`, `src/schedule/Agenda.tsx`, `src/schedule/EventRow.tsx`, a test, plus the two deleted.
+**Verify:** `pnpm test`, then all three platforms with the example schedule. **Depends on:** 3, 8, 9, 10, 12. **Files:** `src/app/index.tsx`, `src/schedule/AgendaList.tsx`, `src/schedule/EventCard.tsx`, tests, plus the two deleted.
 
 ### Task 14: Add the `verify` skill
 
-- [ ] Launches the app, tries a change, tries something that should fail, and takes a screenshot
-- [ ] Repeats at 200% text size and in landscape
+- [x] Launches the app, tries a change, tries something that should fail, and takes a screenshot
+- [x] Repeats at 200% text size and in landscape
 
 **Verify:** run it on the agenda. **Depends on:** 13. **Files:** `.claude/skills/verify/SKILL.md`, `CONSTRAINTS.md`.
 
 ### Task 15: Handle loading, offline and errors
 
-- [ ] Every row of the table in `SPEC-app.md` has a passing test
+- [x] Every row of the table in `SPEC-app.md` has a passing test
 - [ ] Changes are announced on iOS and Android
 
-**Verify:** `pnpm test`, then airplane mode with a restart on mobile. **Depends on:** 13. **Files:** `src/app/index.tsx`, `src/schedule/AgendaStatus.tsx`, a test.
+**Verify:** `pnpm test`, then airplane mode with a restart on mobile. **Depends on:** 13. **Files:** `src/app/index.tsx`, `src/schedule/AgendaMessage.tsx`, a test.
 
 ### Task 16: Open at the right place and stay current
 
-- [ ] Opens where the spec says before, during and after the Specialty
-- [ ] Labels update within a minute, and right away on return to the app, without scrolling
+- [x] Opens where the spec says before, during and after the Specialty
+- [x] Labels update within a minute, and right away on return to the app, without scrolling
 
-**Verify:** `pnpm test`, then watch an event start and end in the emulator. **Depends on:** 13. **Files:** `src/schedule/Agenda.tsx`, `src/schedule/useVenueNow.ts`, tests.
+**Verify:** `pnpm test`, then watch an event start and end in the emulator. **Depends on:** 13. **Files:** `src/schedule/AgendaList.tsx`, `src/schedule/useVenueNow.ts`, tests.
 
 ### Task 17: Show an event
 

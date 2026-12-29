@@ -4,7 +4,6 @@ import { parseEvent } from "./parseEvent";
 
 const rally = {
   title: "Rally",
-  kind: "working",
   startsAt: "2027-11-16T08:00",
   status: "scheduled",
 };
@@ -21,7 +20,6 @@ describe("accepts", () => {
     ["only the required fields", rally],
     ["every field", everyDetail],
     ["a cancelled event", { ...rally, status: "cancelled" }],
-    ["a kind the app doesn't know", { ...rally, kind: "parade" }],
     ["an event that ends the next day", { ...rally, endsAt: "2027-11-17T00:30" }],
     ["a leap day", { ...rally, startsAt: "2028-02-29T08:00" }],
   ])("%s", (_, data) => {
@@ -36,13 +34,13 @@ describe("accepts", () => {
 });
 
 describe("rejects, and names the field", () => {
-  test.each(["title", "kind", "startsAt", "status"])("no %s", (field) => {
+  test.each(["title", "startsAt", "status"])("no %s", (field) => {
     expect(parseEvent("2027-rally", { ...rally, [field]: undefined })).toEqual({
       problem: expect.stringContaining(field),
     });
   });
 
-  test.each(["title", "kind", "location", "judge", "description"])(
+  test.each(["title", "location", "judge", "description"])(
     "%s that's blank or not text",
     (field) => {
       for (const wrong of ["", "  ", 5, null, ["Rally"]]) {

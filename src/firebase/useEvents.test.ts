@@ -8,7 +8,6 @@ jest.mock("./events", () => ({ watchEvents: jest.fn() }));
 
 const rally = {
   title: "Rally",
-  kind: "working",
   startsAt: "2027-11-16T08:00",
   status: "scheduled",
 };

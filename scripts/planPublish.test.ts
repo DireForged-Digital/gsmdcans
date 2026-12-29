@@ -1,10 +1,9 @@
-import example from "../schedule.example.json";
 import { describePlan, planPublish, readOptions, readProjectId } from "./planPublish";
+import example from "./schedule.example.json";
 
 const rally = {
   id: "2027-rally",
   title: "Rally",
-  kind: "working",
   startsAt: "2027-11-16T08:00",
   endsAt: "2027-11-16T11:00",
   location: "Ring 1",
@@ -59,7 +58,6 @@ describe("what it refuses, publishing nothing", () => {
     ["no start time", { ...rally, startsAt: undefined }, "2027-rally: startsAt"],
     ["an end before its start", { ...rally, endsAt: "2027-11-16T07:00" }, "2027-rally: endsAt"],
     ["a misspelled field", { ...rally, locaton: "Ring 2" }, '2027-rally: "locaton"'],
-    ["a misspelled kind", { ...rally, kind: "socail" }, '2027-rally: "socail"'],
     ["another year in its ID", { ...rally, id: "2026-rally" }, "2026-rally: ID"],
     ["no year in its ID", { ...rally, id: "rally" }, "rally: ID"],
     ["an ID that can't go in a link", { ...rally, id: "2027-rally/1" }, "2027-rally/1: ID"],

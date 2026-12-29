@@ -15,7 +15,7 @@ Checked by `scripts/floor-guard.mjs`, on what changed since `main`. It catches t
 
 ## Enforced
 
-All of these block. `scripts/check.sh` runs when Claude finishes a task, before each push and in CI.
+All of these block. All of `scripts/check.sh` runs before each push and in CI. When Claude finishes a task, only its quick checks run, not the tests or coverage, and only if something changed since they last passed.
 
 | Dimension | Rule | Checked by | Runs at |
 | --- | --- | --- | --- |
@@ -30,12 +30,15 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 | Secrets marked to be skipped | None: skip comments don't count in commits or history | `betterleaks git --ignore-gitleaks-allow` | commit, push, CI |
 | Secrets pushed to GitHub | None in a format GitHub blocks, unless the pusher gives a reason to bypass it | GitHub push protection, a repo setting | push |
 | App tests | All pass | `pnpm test` | `check.sh` |
+| Acceptance tests | What people see and do, from `spec/ACCEPTANCE-*.md`, passes. Ones that need a device run by hand or in end-to-end tests | `pnpm test` | `check.sh` |
+| Color contrast | Every text and background pair meets the contrast rule, in light and dark mode | `pnpm test` | `check.sh` |
 | Firestore rules | Allow and deny tests pass in the emulator, never the live project | `pnpm test:emulator` | CI |
 | Firestore reads and writes | Tests of our code pass in the emulator, never the live project | `pnpm test:emulator` | CI |
 | Firebase imports | Only in `src/firebase/`, scripts and emulator tests, so document shapes are checked in one place | `pnpm lint` | `check.sh` |
 | Tricky logic, such as schedules | Property tests that generate many inputs pass | `pnpm test` | `check.sh` |
-| Test coverage | At least 80% of changed lines, except in `.mjs` and `.cjs` tooling, and `index.ts`, which only starts the app. High enough to force a test, low enough to allow a config line | `diff-cover` | `check.sh` |
+| Test coverage | At least 80% of changed lines, except in `.mjs` and `.cjs` tooling. High enough to force a test, low enough to allow a config line | `diff-cover` | `check.sh` |
 | Accessibility | Every screen meets WCAG 2.2 AA and the rules in [docs/accessibility.md](docs/accessibility.md) | `pnpm lint` for some, `review-before-pr` for the rest | `check.sh`, before each PR |
+| Screens in the running app | Changed screens work on iOS, Android and web, at 200% text size and in landscape | `verify` skill | before each PR |
 | Check scripts | Every `*.test.sh` passes | `.github/workflows/check.yml` | CI |
 | Commit messages and PR titles | Conventional Commits | `commitlint` | commit, CI |
 
@@ -53,22 +56,12 @@ All of these block. `scripts/check.sh` runs when Claude finishes a task, before 
 
 No placeholder checks for code that doesn't exist yet. Move each one to "Enforced" when it runs.
 
-- **First screen:**
-  - Tests that find controls by role and label. The lint rules miss unlabeled inputs and icon buttons.
-  - A `verify` skill that:
-    - Launches the app
-    - Tries the change
-    - Tries something that should fail
-    - Takes a screenshot
-    - Repeats it at 200% text size, and in landscape
-- **First colors:** a test that every text and background pair meets the contrast rule.
 - **First release to testers:** a pass by hand with VoiceOver and TalkBack, Google's Accessibility Scanner and Xcode's Accessibility Inspector, plus a few real attendees with a range of ages and app experience.
 - **First user flow:** an end-to-end test.
 - **First rewrite of tricky logic:** differential tests that run the old and new versions on the same inputs and compare results.
 - **First few real features:** a bundle size limit, measured with `expo export`.
 - **First slow screen:** render performance tests with Reassure.
 - **First deploy key:** a GitHub environment that only `main` can use. Never the PR workflow.
-- **Each feature:** acceptance tests, written first and reviewed by a person.
 
 ## Exceptions
 

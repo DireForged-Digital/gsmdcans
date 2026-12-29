@@ -2,7 +2,7 @@
   "name": "gsmdcans",
   "version": "1.0.0",
   "private": true,
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
     "android": "expo run:android",
@@ -17,19 +17,22 @@
     "firebase:local": "mise exec java@temurin-25.0.5+8.0.LTS -- firebase",
     "schedule:publish": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/publish-schedule.mts",
     "emulator": "pnpm firebase:local emulators:start --only firestore --project demo-gsmdcans",
-    "test:emulator": "pnpm firebase:local emulators:exec --only firestore --project demo-gsmdcans 'jest --config jest.emulator.config.cjs'"
+    "test:emulator": "pnpm firebase:local emulators:exec --only firestore --project demo-gsmdcans 'jest --config firestore/jest.emulator.config.cjs'"
   },
   "dependencies": {
+    "@expo-google-fonts/atkinson-hyperlegible": "^0.4.1",
+    "@expo-google-fonts/source-serif-4": "^0.4.2",
     "@expo/metro-runtime": "~58.0.19",
     "@react-native-firebase/app": "^27.2.0",
     "@react-native-firebase/firestore": "^27.2.0",
     "expo": "~58.1.4",
     "expo-build-properties": "~58.0.12",
     "expo-constants": "~58.0.16",
+    "expo-font": "~58.0.12",
     "expo-linking": "~58.0.18",
     "expo-localization": "~58.0.5",
     "expo-router": "~58.1.2",
-    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
     "firebase": "^13.5.1",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -60,8 +63,10 @@
   "jest": {
     "collectCoverageFrom": [
       "**/*.{js,jsx,ts,tsx,mts,cts}",
-      "!index.ts",
-      "!**/*.emulator.test.ts"
+      "!acceptance/**/__tests__/**",
+      "!acceptance/**/{test,spec}.{ts,tsx}",
+      "!acceptance/**/*.spec.{ts,tsx}",
+      "!**/*.test.{ts,tsx}"
     ],
     "coverageReporters": [
       "lcovonly"

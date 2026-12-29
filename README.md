@@ -4,7 +4,7 @@
 
 App for attendees and organizers of the GSMDCA National Specialty.
 
-**Status:** early setup. The app is a placeholder screen.
+**Status:** early. The agenda works with a local copy of the database. The screen for each event comes next.
 
 ## Stack
 
@@ -53,8 +53,8 @@ App for attendees and organizers of the GSMDCA National Specialty.
 6. Publish the example schedule to the emulator. Keep `pnpm emulator` running in one terminal, and in another:
 
    ```sh
-   pnpm schedule:publish schedule.example.json --dry-run
-   pnpm schedule:publish schedule.example.json
+   pnpm schedule:publish scripts/schedule.example.json --dry-run
+   pnpm schedule:publish scripts/schedule.example.json
    ```
 
    Git ignores the real schedule, `schedule.json`, because it names real people.
