@@ -37,6 +37,7 @@ How we verify work in this repo. What it has to meet: [CONSTRAINTS.md](../CONSTR
 | Claude finishes a task | `scripts/check.sh --quick`: everything except tests and coverage. Skipped if nothing changed since it last passed | `.claude/hooks/on-stop.sh` |
 | Commit | Secret scan of the staged changes | `lefthook.yml` |
 | Commit message | Conventional Commits check | `lefthook.yml`, `commitlint.config.mjs` |
+| Claude opens a PR | Blocked until the simplify skill (when code changed) and the code reviewer have run on the branch. It can't tell if the review finished, or if code changed after it | `.claude/hooks/before-pr.sh` |
 | Push | All of `scripts/check.sh` and a secret scan of the whole git history | `lefthook.yml` |
 
 **When Claude finishes a task and a quick check fails:**
