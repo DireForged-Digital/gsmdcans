@@ -15,7 +15,7 @@ Checked by `scripts/floor-guard.mjs`, on what changed since `main`. It catches t
 
 ## Enforced
 
-All of these block. `scripts/check.sh` runs when Claude finishes a task, before each push and in CI.
+All of these block. All of `scripts/check.sh` runs before each push and in CI. When Claude finishes a task, only its quick checks run, not the tests or coverage, and only if something changed since they last passed.
 
 | Dimension | Rule | Checked by | Runs at |
 | --- | --- | --- | --- |

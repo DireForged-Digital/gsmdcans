@@ -47,9 +47,11 @@ fail() {
 }
 
 # Runs check.sh and compares the checks it lists as failed, comma-separated, with the expected ones.
+# Anything after those goes to check.sh.
 expect_failed() {
   local test_name="$1" expected="$2" code want_code=0 actual
-  output="$(./scripts/check.sh 2>&1)"
+  shift 2
+  output="$(./scripts/check.sh "$@" 2>&1)"
   code=$?
   actual="$(printf '%s\n' "$output" | sed -n '/^FAILED:$/,$s/^  - //p' | paste -sd, -)"
   if [ -n "$expected" ]; then want_code=1; fi
@@ -108,6 +110,11 @@ expect_failed "unfinished work fails" "Floor"
 new_repo
 printf 'export const clean = 2;\n' > index.ts
 expect_failed "failing app test fails" "Tests"
+expect_failed "--quick leaves out the tests" "" --quick
+
+new_repo
+printf 'export type Count = Missing;\n' > "bad type.ts"
+expect_failed "--quick still finds a type error" "Types" --quick
 
 new_repo
 mkdir acceptance
