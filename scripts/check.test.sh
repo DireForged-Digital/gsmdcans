@@ -131,12 +131,17 @@ for name in broken.spec.ts spec.ts __tests__/broken.ts; do
   expect_failed "failing acceptance/$name fails" "Acceptance tests"
 done
 
-# Jest skips a misspelled name, so Coverage has to notice the file.
+# Jest skips a misspelled name. In a small change, Coverage notices the file too.
 new_repo
 mkdir acceptance
 printf 'test("SCH-01", () => {\n  expect(1).toBe(1);\n});\n' > acceptance/good.test.ts
 printf 'test("SCH-02", () => {\n  expect(1).toBe(2);\n});\n' > acceptance/broken.tests.ts
-expect_failed "misspelled acceptance test name fails" "Coverage"
+expect_failed "misspelled acceptance test name fails" "Acceptance tests,Coverage"
+
+# Enough covered lines hide the file from Coverage.
+for i in $(seq 30); do printf 'export const line%s = %s;\n' "$i" "$i"; done > many.ts
+add_test many line1 1
+expect_failed "misspelled acceptance test name fails in a large change" "Acceptance tests"
 
 new_repo
 mkdir acceptance

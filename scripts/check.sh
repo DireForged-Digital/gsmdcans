@@ -97,8 +97,23 @@ unit_tests() {
 check "Tests" unit_tests
 
 # Acceptance tests (Jest): what people see and do, from spec/ACCEPTANCE-*.md. Ones that need a device run elsewhere.
-acceptance() { jest coverage/acceptance --testPathPatterns /acceptance/ || [ ! -d acceptance ]; }
+acceptance() {
+  jest coverage/acceptance --testPathPatterns /acceptance/ || [ ! -d acceptance ] || return 1
+  [ ! -d acceptance ] || no_skipped_files
+}
 
+# Jest skips a file with a misspelled name, such as agenda.tests.ts, so a failing test could go unnoticed.
+no_skipped_files() {
+  local listed file code=0
+  listed="$(mise exec -- pnpm test --listTests --testPathPatterns /acceptance/)" || return 1
+  while IFS= read -r -d '' file; do
+    if ! grep -qF "/$file" <<< "$listed"; then
+      echo "Jest doesn't run $file. Name it like agenda.test.tsx, or move it out of acceptance/."
+      code=1
+    fi
+  done < <(repo_files 'acceptance/*.ts' 'acceptance/*.tsx' 'acceptance/*.js' 'acceptance/*.jsx' 'acceptance/*.[cm][jt]s')
+  return "$code"
+}
 check "Acceptance tests" acceptance
 
 # Coverage (diff-cover): enough of the lines changed since main ran in the tests (limit in --fail-under)
