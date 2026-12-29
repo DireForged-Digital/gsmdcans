@@ -3,9 +3,9 @@ import { useCalendars } from "expo-localization";
 import { renderRouter } from "expo-router/testing-library";
 import {
   AccessibilityInfo,
-  Platform,
   AppState,
   type AppStateStatus,
+  Platform,
   ScrollView,
   StyleSheet,
   useColorScheme,

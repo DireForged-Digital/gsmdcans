@@ -43,7 +43,6 @@ const dark: Colors = {
 
 export const palettes = { light, dark };
 
-/** The colors for the device's light or dark setting. */
 export function useColors(): Colors {
   return useColorScheme() === "dark" ? dark : light;
 }

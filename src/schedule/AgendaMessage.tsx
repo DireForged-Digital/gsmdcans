@@ -51,8 +51,6 @@ function messageFor(state: EventsState): Message | undefined {
   }
 }
 
-const loaded = "Schedule loaded";
-
 /** What to show in place of the schedule, if anything. */
 export function AgendaMessage({ state, retry }: { state: EventsState; retry: () => void }) {
   const colors = useColors();
@@ -61,9 +59,7 @@ export function AgendaMessage({ state, retry }: { state: EventsState; retry: () 
 
   return (
     <View>
-      <Announced words={message ? `${message.title}. ${message.body}` : loaded}>
-        {/* Browsers only say what's on the page, so this is there but can't be seen. */}
-        {!message && Platform.OS === "web" && <Text style={styles.unseen}>{loaded}</Text>}
+      <Announced words={message ? `${message.title}. ${message.body}` : "Schedule loaded"}>
         {message && (
           <View
             testID="message"
@@ -136,19 +132,25 @@ export function OfflineNote({ state }: { state: EventsState }) {
   );
 }
 
-/** Screen readers say what's inside when it changes. Always on screen, so they notice the change. */
+/**
+ * Screen readers say the words when they change. Always on screen, so they notice the change.
+ * With no children, the words are only heard.
+ */
 function Announced({ words, children }: { words: string | undefined; children: ReactNode }) {
+  const isOnlyHeard = !children;
   useEffect(() => {
     // Android and web use aria-live, which iOS doesn't have. Android can't use it for words that don't show.
-    if (words && (Platform.OS === "ios" || (Platform.OS === "android" && words === loaded))) {
+    if (words && (Platform.OS === "ios" || (Platform.OS === "android" && isOnlyHeard))) {
       AccessibilityInfo.announceForAccessibility(words);
     }
-  }, [words]);
+  }, [words, isOnlyHeard]);
 
   // Android drops plain views, and what they announce, unless collapsable is false.
   return (
     <View testID="announced" aria-live="polite" collapsable={false}>
       {children}
+      {/* Browsers only say what's on the page, so this is there but can't be seen. */}
+      {isOnlyHeard && words && Platform.OS === "web" && <Text style={styles.unseen}>{words}</Text>}
     </View>
   );
 }
