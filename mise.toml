@@ -1,5 +1,5 @@
 [tools]
-betterleaks = "1.10.1"
+betterleaks = "2.0.3"
 lefthook = "2.3.3"
 node = "26.15.1"
 "pipx:diff-cover" = "12.0.0"
